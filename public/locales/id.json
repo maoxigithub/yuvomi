@@ -2532,7 +2532,8 @@
             "dashboard": "Ringkasan",
             "search": "Cari",
             "inventory": "Inventaris",
-            "waste": "Pengumpulan sampah"
+            "waste": "Pengumpulan sampah",
+            "insurance": "Asuransi"
         },
         "ics": {
             "title": "Langganan ICS",

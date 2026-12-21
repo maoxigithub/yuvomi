@@ -15,9 +15,12 @@ import { t } from '/i18n.js';
 import { api } from '/api.js';
 import { draw } from '/utils/lit-draw.ts';
 import { showToast } from '/utils/toast-show.js';
-import { confirmModal } from '/components/modal.js';
+import { confirmModal, reportFieldErrors } from '/components/modal.js';
 import { reloadAfterSave } from '/utils/reload-after-save.js';
 import { todayKey } from '/shared/date.js';
+import { amountAttrs } from '/utils/amount-attrs.ts';
+import { amountFieldError } from '/utils/amount-field.js';
+import { parseAmountInput, usableCurrency } from '/utils/money.js';
 import {
   filterInsurancePolicies,
   insuranceStatus,
@@ -144,6 +147,7 @@ function fieldTemplate(labelKey: string, input: any) {
 function formTemplate() {
   const p = state.editing;
   const value = (v: unknown) => (v === null || v === undefined ? '' : String(v));
+  const currency = usableCurrency('');
   return html`
     <form class="insurance-form" id="insurance-form" novalidate>
       <h2 class="insurance-form__title">${p && p.id ? t('insurance.edit') : t('insurance.add')}</h2>
@@ -154,11 +158,11 @@ function formTemplate() {
         ${fieldTemplate('insurance.field.policyType', html`<input class="form-input" name="policy_type" type="text" .value=${live(value(p?.policy_type))} />`)}
         ${fieldTemplate('insurance.field.holderName', html`<input class="form-input" name="holder_name" type="text" .value=${live(value(p?.holder_name))} />`)}
         ${fieldTemplate('insurance.field.insuredName', html`<input class="form-input" name="insured_name" type="text" .value=${live(value(p?.insured_name))} />`)}
-        ${fieldTemplate('insurance.field.coverageAmount', html`<input class="form-input" name="coverage_amount" type="number" step="any" min="0" .value=${live(value(p?.coverage_amount))} />`)}
-        ${fieldTemplate('insurance.field.premium', html`<input class="form-input" name="premium" type="number" step="any" min="0" .value=${live(value(p?.premium))} />`)}
+        ${fieldTemplate('insurance.field.coverageAmount', html`<input class="form-input" name="coverage_amount" ${amountAttrs(currency, p?.coverage_amount)} />`)}
+        ${fieldTemplate('insurance.field.premium', html`<input class="form-input" name="premium" ${amountAttrs(currency, p?.premium)} />`)}
         ${fieldTemplate('insurance.field.paymentFrequency', html`<input class="form-input" name="payment_frequency" type="text" .value=${live(value(p?.payment_frequency))} />`)}
-        ${fieldTemplate('insurance.field.startDate', html`<input class="form-input" name="start_date" type="date" .value=${live(value(p?.start_date))} />`)}
-        ${fieldTemplate('insurance.field.endDate', html`<input class="form-input" name="end_date" type="date" .value=${live(value(p?.end_date))} />`)}
+        ${fieldTemplate('insurance.field.startDate', html`<yuvomi-datepicker id="insurance-start-date" name="start_date" type="date" label="${t('insurance.field.startDate')}" value="${value(p?.start_date)}"></yuvomi-datepicker>`)}
+        ${fieldTemplate('insurance.field.endDate', html`<yuvomi-datepicker id="insurance-end-date" name="end_date" type="date" label="${t('insurance.field.endDate')}" value="${value(p?.end_date)}"></yuvomi-datepicker>`)}
         ${fieldTemplate('insurance.field.renewalReminderDays', html`<input class="form-input" name="renewal_reminder_days" type="number" step="1" min="0" max="365" placeholder="30" .value=${live(value(p?.renewal_reminder_days))} />`)}
         ${fieldTemplate('common.visibility.label', html`<select class="form-input insurance-select" name="visibility" id="insurance-visibility">
           <option value="family" ?selected=${p?.visibility !== 'private'}>${t('common.visibility.all')}</option>
@@ -243,6 +247,23 @@ async function saveForm(form: HTMLFormElement) {
   const data = new FormData(form);
   const text = (key: string) => String(data.get(key) ?? '').trim();
   const numOrNull = (key: string) => (text(key) === '' ? null : Number(text(key)));
+  const currency = usableCurrency('');
+  const amountField = (key: string) => form.querySelector<HTMLInputElement>(`input[name="${key}"]`);
+  const amountOrNull = (key: string) => (text(key) === '' ? null : parseAmountInput(text(key)));
+  // D1: "1.200" wird am Feld benannt statt still zu 1,2 zu werden; ein
+  // unangetasteter Bestandswert bleibt speicherbar. Die Route nimmt Zahlen/null.
+  const editing = state.editing;
+  if (reportFieldErrors([
+    amountFieldError(amountField('coverage_amount'), currency, { sign: 'nonNegative', original: editing?.coverage_amount ?? null }),
+    amountFieldError(amountField('premium'), currency, { sign: 'nonNegative', original: editing?.premium ?? null }),
+  ])) return;
+  // Der Kanon-Datepicker ist form-associated und liefert ISO per name; sein
+  // .value bleibt der verlaessliche Weg, auch wenn das Element noch nicht
+  // aufgebaut ist (FormData kennt es dann nicht).
+  const dateOrNull = (key: string) => {
+    const picker = form.querySelector<HTMLElement & { value?: string }>(`yuvomi-datepicker[name="${key}"]`);
+    return (picker?.value ?? text(key)).trim() || null;
+  };
   const body: Record<string, unknown> = {
     name: text('name'),
     policy_number: text('policy_number') || null,
@@ -250,17 +271,16 @@ async function saveForm(form: HTMLFormElement) {
     policy_type: text('policy_type') || null,
     holder_name: text('holder_name') || null,
     insured_name: text('insured_name') || null,
-    coverage_amount: numOrNull('coverage_amount'),
-    premium: numOrNull('premium'),
+    coverage_amount: amountOrNull('coverage_amount'),
+    premium: amountOrNull('premium'),
     payment_frequency: text('payment_frequency') || null,
-    start_date: text('start_date') || null,
-    end_date: text('end_date') || null,
+    start_date: dateOrNull('start_date'),
+    end_date: dateOrNull('end_date'),
     renewal_reminder_days: numOrNull('renewal_reminder_days'),
     note: text('note') || null,
     document_id: numOrNull('document_id'),
     visibility: text('visibility') || 'family',
   };
-  const editing = state.editing;
   try {
     if (editing && editing.id) await api.patch(`/insurance/policies/${editing.id}`, body);
     else await api.post('/insurance/policies', body);

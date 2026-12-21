@@ -2367,7 +2367,8 @@
             "dashboard": "Accueil",
             "search": "Recherche",
             "inventory": "Inventaire",
-            "waste": "Collecte des déchets"
+            "waste": "Collecte des déchets",
+            "insurance": "Assurance"
         },
         "ics": {
             "title": "Abonnements ICS",

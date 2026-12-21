@@ -2569,7 +2569,8 @@
             "dashboard": "Pangkalahatang-tanaw",
             "search": "Paghahanap",
             "inventory": "Imbentaryo",
-            "waste": "Koleksyon ng basura"
+            "waste": "Koleksyon ng basura",
+            "insurance": "Seguro"
         },
         "ics": {
             "title": "Mga ICS Subscription",

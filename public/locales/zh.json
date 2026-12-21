@@ -2367,7 +2367,8 @@
             "dashboard": "概览",
             "search": "搜索",
             "inventory": "物品",
-            "waste": "垃圾收集"
+            "waste": "垃圾收集",
+            "insurance": "家庭保险"
         },
         "ics": {
             "title": "ICS 订阅",

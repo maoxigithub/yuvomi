@@ -2484,7 +2484,8 @@
             "dashboard": "Overzicht",
             "search": "Zoeken",
             "inventory": "Inventaris",
-            "waste": "Afvalinzameling"
+            "waste": "Afvalinzameling",
+            "insurance": "Verzekering"
         },
         "ics": {
             "title": "ICS-abonnementen",

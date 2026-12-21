@@ -2367,7 +2367,8 @@
             "dashboard": "Genel Bakış",
             "search": "Ara",
             "inventory": "Envanter",
-            "waste": "Atık toplama"
+            "waste": "Atık toplama",
+            "insurance": "Sigorta"
         },
         "ics": {
             "title": "ICS Abonelikleri",

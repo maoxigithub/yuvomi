@@ -2367,7 +2367,8 @@
             "dashboard": "डैशबोर्ड",
             "search": "खोज",
             "inventory": "इन्वेंटरी",
-            "waste": "कचरा संग्रहण"
+            "waste": "कचरा संग्रहण",
+            "insurance": "बीमा"
         },
         "ics": {
             "title": "ICS सदस्यताएं",

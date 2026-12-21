@@ -2484,7 +2484,8 @@
             "dashboard": "Tổng quan",
             "search": "Tìm kiếm",
             "inventory": "Tài sản",
-            "waste": "Thu gom rác"
+            "waste": "Thu gom rác",
+            "insurance": "Bảo hiểm"
         },
         "ics": {
             "title": "Đăng ký ICS",

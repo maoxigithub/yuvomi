@@ -2532,7 +2532,8 @@
             "dashboard": "개요",
             "search": "검색",
             "inventory": "소지품",
-            "waste": "쓰레기 수거"
+            "waste": "쓰레기 수거",
+            "insurance": "보험"
         },
         "ics": {
             "title": "ICS 구독",

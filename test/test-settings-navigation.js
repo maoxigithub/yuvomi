@@ -6044,9 +6044,9 @@ test('Live-folder settings follow DMS administration and expose personal credent
 test('#2406: Modulfarben - eine zugeklappte Zeile je Modul, kein zweiter Zuruecksetzen-Weg', async () => {
   const html = await renderAppearance({ ...APPEARANCE_PREFS, module_colors: { tasks: { light: '#B91C1C' } } });
   const toggles = html.match(/class="settings-module-color__toggle"/g) ?? [];
-  assert.equal(toggles.length, 15, 'ein Knopf je eingebautem Modul, die Kueche als eines');
+  assert.equal(toggles.length, 16, 'ein Knopf je eingebautem Modul, die Kueche als eines');
   const panels = html.match(/<div class="settings-module-color" id="module-color-[a-z]+-panel"[^>]*>/g) ?? [];
-  assert.equal(panels.length, 15);
+  assert.equal(panels.length, 16);
   assert.ok(panels.every((p) => /\shidden(\s|>)/.test(p)), 'jedes Feld startet zugeklappt');
   assert.match(html, /id="module-color-tasks-toggle"[\s\S]*?data-side="light" style="--swatch:#B91C1C"/, 'der Punkt zeigt die eigene Farbe');
   assert.doesNotMatch(html, /module-color-[a-z]+-reset/, 'kein eigener Zuruecksetzen-Knopf');

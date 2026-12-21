@@ -2367,7 +2367,8 @@
             "dashboard": "概覽",
             "search": "搜尋",
             "inventory": "物品",
-            "waste": "垃圾收集"
+            "waste": "垃圾收集",
+            "insurance": "家庭保險"
         },
         "ics": {
             "title": "ICS 訂閱",

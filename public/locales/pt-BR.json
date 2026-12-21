@@ -2367,7 +2367,8 @@
             "dashboard": "Painel",
             "search": "Pesquisar",
             "inventory": "Inventário",
-            "waste": "Coleta de lixo"
+            "waste": "Coleta de lixo",
+            "insurance": "Seguro"
         },
         "ics": {
             "title": "Assinaturas ICS",

@@ -2569,7 +2569,8 @@
             "dashboard": "Übersicht",
             "search": "Suche",
             "inventory": "Inventar",
-            "waste": "Entsorgung"
+            "waste": "Entsorgung",
+            "insurance": "Versicherung"
         },
         "ics": {
             "title": "ICS-Abonnements",

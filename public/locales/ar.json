@@ -2641,7 +2641,8 @@
             "dashboard": "لوحة التحكم",
             "search": "بحث",
             "inventory": "المقتنيات",
-            "waste": "جمع النفايات"
+            "waste": "جمع النفايات",
+            "insurance": "تأمين"
         },
         "ics": {
             "title": "اشتراكات ICS",

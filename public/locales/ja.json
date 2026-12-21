@@ -2367,7 +2367,8 @@
             "dashboard": "ダッシュボード",
             "search": "検索",
             "inventory": "持ち物",
-            "waste": "ゴミ収集"
+            "waste": "ゴミ収集",
+            "insurance": "保険"
         },
         "ics": {
             "title": "ICSサブスクリプション",

@@ -2532,7 +2532,8 @@
             "dashboard": "نمای کلی",
             "search": "جستجو",
             "inventory": "اموال",
-            "waste": "جمع‌آوری زباله"
+            "waste": "جمع‌آوری زباله",
+            "insurance": "بیمه"
         },
         "ics": {
             "title": "اشتراک‌های ICS",

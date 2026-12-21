@@ -2716,7 +2716,8 @@
             "dashboard": "Pulpit",
             "search": "Szukaj",
             "inventory": "Inwentarz",
-            "waste": "Odbiór odpadów"
+            "waste": "Odbiór odpadów",
+            "insurance": "Ubezpieczenie"
         },
         "ics": {
             "title": "Subskrypcje ICS",

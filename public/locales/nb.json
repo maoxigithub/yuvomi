@@ -2521,7 +2521,8 @@
             "dashboard": "Oversikt",
             "search": "Søk",
             "inventory": "Inventar",
-            "waste": "Avfallshåndtering"
+            "waste": "Avfallshåndtering",
+            "insurance": "Forsikring"
         },
         "ics": {
             "title": "ICS-abonnementer",

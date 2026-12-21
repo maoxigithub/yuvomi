@@ -2609,7 +2609,8 @@
             "dashboard": "Přehled",
             "search": "Hledat",
             "inventory": "Inventář",
-            "waste": "Svoz odpadu"
+            "waste": "Svoz odpadu",
+            "insurance": "Pojištění"
         },
         "ics": {
             "title": "ICS odběry",

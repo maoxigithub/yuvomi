@@ -2521,7 +2521,8 @@
             "dashboard": "Overview",
             "search": "Search",
             "inventory": "Inventory",
-            "waste": "Waste collection"
+            "waste": "Waste collection",
+            "insurance": "Insurance"
         },
         "ics": {
             "title": "ICS Subscriptions",

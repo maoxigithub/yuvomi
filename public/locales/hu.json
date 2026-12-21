@@ -2484,7 +2484,8 @@
             "dashboard": "Áttekintés",
             "search": "Keresés",
             "inventory": "Leltár",
-            "waste": "Hulladékgyűjtés"
+            "waste": "Hulladékgyűjtés",
+            "insurance": "Biztosítás"
         },
         "ics": {
             "title": "ICS Feliratkozások",
