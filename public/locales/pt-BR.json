@@ -6339,7 +6339,9 @@
         "errorLocationExists": "Este local já existe aqui. Escolha outro nome.",
         "errorLocationGone": "Este local não existe mais.",
         "errorCategoryGone": "Esta categoria não existe mais.",
-        "editItem": "Editar item"
+        "editItem": "Editar item",
+        "barcodeLabel": "Código de barras",
+        "barcodePlaceholder": "Escaneie ou digite um código de barras"
     },
     "join": {
         "title": "Configure sua conta",
@@ -6529,7 +6531,16 @@
         "moreDetailsHint": "Estoque mínimo, notas",
         "errorLocationGone": "Este local de armazenamento não existe mais.",
         "errorLocationExists": "Este local de armazenamento já existe. Escolha outro nome.",
-        "errorLocationLast": "O último local de armazenamento não pode ser excluído. Adicione outro primeiro."
+        "errorLocationLast": "O último local de armazenamento não pode ser excluído. Adicione outro primeiro.",
+        "barcodeLabel": "Código de barras",
+        "barcodePlaceholder": "Escaneie ou digite um código de barras",
+        "barcodeScanHint": "Escaneie com um leitor USB/Bluetooth ou digite o código e pressione Enter.",
+        "barcodeCameraAction": "Escanear com a câmera",
+        "barcodeCameraStarting": "Iniciando a câmera…",
+        "barcodeCameraUnsupported": "A leitura pela câmera não está disponível aqui (requer HTTPS e BarcodeDetector). Digite o código de barras manualmente.",
+        "barcodeCameraError": "Não foi possível abrir a câmera. Verifique a permissão ou digite o código manualmente.",
+        "barcodeNotFound": "Esta casa ainda não tem registro deste código de barras.",
+        "errorBarcodeTaken": "Este código de barras já pertence a outro produto."
     },
     "rewards": {
         "title": "Recompensas",

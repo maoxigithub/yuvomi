@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Asgari stok, notlar",
         "errorLocationGone": "Bu saklama yeri artık yok.",
         "errorLocationExists": "Bu saklama yeri zaten var. Başka bir ad seçin.",
-        "errorLocationLast": "Son saklama yeri silinemez. Önce başka bir tane ekleyin."
+        "errorLocationLast": "Son saklama yeri silinemez. Önce başka bir tane ekleyin.",
+        "barcodeLabel": "Barkod",
+        "barcodePlaceholder": "Barkodu tarayın veya yazın",
+        "barcodeScanHint": "USB/Bluetooth tarayıcıyla tarayın ya da kodu yazıp Enter'a basın.",
+        "barcodeCameraAction": "Kamerayla tara",
+        "barcodeCameraStarting": "Kamera başlatılıyor…",
+        "barcodeCameraUnsupported": "Kamera taraması burada kullanılamıyor (HTTPS ve BarcodeDetector gerekir). Barkodu elle yazın.",
+        "barcodeCameraError": "Kamera açılamadı. İzni kontrol edin ya da barkodu elle yazın.",
+        "barcodeNotFound": "Bu evde bu barkodun kaydı henüz yok.",
+        "errorBarcodeTaken": "Bu barkod zaten başka bir ürüne ait."
     },
     "inventory": {
         "title": "Envanter",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Bu konum burada zaten var. Başka bir ad seçin.",
         "errorLocationGone": "Bu konum artık yok.",
         "errorCategoryGone": "Bu kategori artık yok.",
-        "editItem": "Eşyayı düzenle"
+        "editItem": "Eşyayı düzenle",
+        "barcodeLabel": "Barkod",
+        "barcodePlaceholder": "Barkodu tarayın veya yazın"
     },
     "documentAttach": {
         "label": "Ekler",

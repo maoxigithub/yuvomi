@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "न्यूनतम स्टॉक, नोट",
         "errorLocationGone": "यह भंडारण स्थान अब मौजूद नहीं है।",
         "errorLocationExists": "यह भंडारण स्थान पहले से मौजूद है। कोई दूसरा नाम चुनें।",
-        "errorLocationLast": "अंतिम भंडारण स्थान हटाया नहीं जा सकता। पहले कोई दूसरा जोड़ें।"
+        "errorLocationLast": "अंतिम भंडारण स्थान हटाया नहीं जा सकता। पहले कोई दूसरा जोड़ें।",
+        "barcodeLabel": "बारकोड",
+        "barcodePlaceholder": "बारकोड स्कैन करें या टाइप करें",
+        "barcodeScanHint": "USB/ब्लूटूथ स्कैनर से स्कैन करें या कोड टाइप करके Enter दबाएँ।",
+        "barcodeCameraAction": "कैमरे से स्कैन करें",
+        "barcodeCameraStarting": "कैमरा शुरू हो रहा है…",
+        "barcodeCameraUnsupported": "यहाँ कैमरा स्कैन उपलब्ध नहीं है (HTTPS और BarcodeDetector आवश्यक)। बारकोड हाथ से टाइप करें।",
+        "barcodeCameraError": "कैमरा नहीं खुल सका। अनुमति जाँचें या बारकोड हाथ से टाइप करें।",
+        "barcodeNotFound": "इस परिवार में इस बारकोड का अभी कोई रिकॉर्ड नहीं है।",
+        "errorBarcodeTaken": "यह बारकोड पहले से किसी अन्य उत्पाद का है।"
     },
     "inventory": {
         "title": "इन्वेंटरी",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "यह स्थान यहाँ पहले से मौजूद है। कोई दूसरा नाम चुनें।",
         "errorLocationGone": "यह स्थान अब मौजूद नहीं है।",
         "errorCategoryGone": "यह श्रेणी अब मौजूद नहीं है।",
-        "editItem": "चीज़ संपादित करें"
+        "editItem": "चीज़ संपादित करें",
+        "barcodeLabel": "बारकोड",
+        "barcodePlaceholder": "बारकोड स्कैन करें या टाइप करें"
     },
     "documentAttach": {
         "label": "अनुलग्नक",

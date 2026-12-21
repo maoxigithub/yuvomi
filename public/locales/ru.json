@@ -6999,7 +6999,16 @@
         "moreDetailsHint": "Минимальный запас, заметки",
         "errorLocationGone": "Этого места хранения больше нет.",
         "errorLocationExists": "Такое место хранения уже есть. Выберите другое название.",
-        "errorLocationLast": "Последнее место хранения нельзя удалить. Сначала добавьте другое."
+        "errorLocationLast": "Последнее место хранения нельзя удалить. Сначала добавьте другое.",
+        "barcodeLabel": "Штрихкод",
+        "barcodePlaceholder": "Отсканируйте или введите штрихкод",
+        "barcodeScanHint": "Отсканируйте сканером USB/Bluetooth или введите код и нажмите Enter.",
+        "barcodeCameraAction": "Сканировать камерой",
+        "barcodeCameraStarting": "Запуск камеры…",
+        "barcodeCameraUnsupported": "Сканирование камерой здесь недоступно (нужны HTTPS и BarcodeDetector). Введите штрихкод вручную.",
+        "barcodeCameraError": "Не удалось открыть камеру. Проверьте разрешение или введите штрихкод вручную.",
+        "barcodeNotFound": "В этом доме пока нет записи с таким штрихкодом.",
+        "errorBarcodeTaken": "Этот штрихкод уже принадлежит другому продукту."
     },
     "inventory": {
         "title": "Инвентарь",
@@ -7158,7 +7167,9 @@
         "errorLocationExists": "Такое место здесь уже есть. Выберите другое название.",
         "errorLocationGone": "Этого места больше нет.",
         "errorCategoryGone": "Этой категории больше нет.",
-        "editItem": "Изменить предмет"
+        "editItem": "Изменить предмет",
+        "barcodeLabel": "Штрихкод",
+        "barcodePlaceholder": "Отсканируйте или введите штрихкод"
     },
     "documentAttach": {
         "label": "Вложения",

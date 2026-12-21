@@ -7167,7 +7167,16 @@
         "moreDetailsHint": "الحد الأدنى للمخزون، ملاحظات",
         "errorLocationGone": "لم يعد مكان التخزين هذا موجودًا.",
         "errorLocationExists": "مكان التخزين هذا موجود بالفعل. اختر اسمًا آخر.",
-        "errorLocationLast": "لا يمكن حذف آخر مكان تخزين. أضف مكانًا آخر أولًا."
+        "errorLocationLast": "لا يمكن حذف آخر مكان تخزين. أضف مكانًا آخر أولًا.",
+        "barcodeLabel": "الباركود",
+        "barcodePlaceholder": "امسح أو اكتب الباركود",
+        "barcodeScanHint": "امسح باستخدام ماسح USB/بلوتوث أو اكتب الرمز واضغط Enter.",
+        "barcodeCameraAction": "المسح بالكاميرا",
+        "barcodeCameraStarting": "جارٍ تشغيل الكاميرا…",
+        "barcodeCameraUnsupported": "مسح الكاميرا غير متاح هنا (يلزم HTTPS وBarcodeDetector). اكتب الباركود يدويًا.",
+        "barcodeCameraError": "تعذّر فتح الكاميرا. تحقق من الإذن أو اكتب الباركود يدويًا.",
+        "barcodeNotFound": "لا يوجد حتى الآن سجل لهذا الباركود في هذه الأسرة.",
+        "errorBarcodeTaken": "هذا الباركود مسجّل بالفعل لمنتج آخر."
     },
     "inventory": {
         "title": "المقتنيات",
@@ -7331,7 +7340,9 @@
         "errorLocationExists": "هذا الموقع موجود هنا بالفعل. اختر اسمًا آخر.",
         "errorLocationGone": "هذا الموقع لم يعد موجودًا.",
         "errorCategoryGone": "هذه الفئة لم تعد موجودة.",
-        "editItem": "تعديل الغرض"
+        "editItem": "تعديل الغرض",
+        "barcodeLabel": "الباركود",
+        "barcodePlaceholder": "امسح أو اكتب الباركود"
     },
     "documentAttach": {
         "label": "المرفقات",

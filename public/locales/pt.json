@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Stock mínimo, notas",
         "errorLocationGone": "Este local de armazenamento já não existe.",
         "errorLocationExists": "Este local de armazenamento já existe. Escolha outro nome.",
-        "errorLocationLast": "O último local de armazenamento não pode ser eliminado. Adicione outro primeiro."
+        "errorLocationLast": "O último local de armazenamento não pode ser eliminado. Adicione outro primeiro.",
+        "barcodeLabel": "Código de barras",
+        "barcodePlaceholder": "Digitalize ou introduza um código de barras",
+        "barcodeScanHint": "Digitalize com um leitor USB/Bluetooth ou introduza o código e pressione Enter.",
+        "barcodeCameraAction": "Digitalizar com a câmara",
+        "barcodeCameraStarting": "A iniciar a câmara…",
+        "barcodeCameraUnsupported": "A leitura por câmara não está disponível aqui (requer HTTPS e BarcodeDetector). Introduza o código de barras à mão.",
+        "barcodeCameraError": "Não foi possível abrir a câmara. Verifique a permissão ou introduza o código à mão.",
+        "barcodeNotFound": "Esta casa ainda não tem registo deste código de barras.",
+        "errorBarcodeTaken": "Este código de barras já pertence a outro produto."
     },
     "inventory": {
         "title": "Inventário",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Esta localização já existe aqui. Escolha outro nome.",
         "errorLocationGone": "Esta localização já não existe.",
         "errorCategoryGone": "Esta categoria já não existe.",
-        "editItem": "Editar objeto"
+        "editItem": "Editar objeto",
+        "barcodeLabel": "Código de barras",
+        "barcodePlaceholder": "Digitalize ou introduza um código de barras"
     },
     "documentAttach": {
         "label": "Anexos",

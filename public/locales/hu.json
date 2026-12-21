@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Minimális készlet, jegyzetek",
         "errorLocationGone": "Ez a tárolási hely már nem létezik.",
         "errorLocationExists": "Ez a tárolási hely már létezik. Válassz másik nevet.",
-        "errorLocationLast": "Az utolsó tárolási hely nem törölhető. Előbb adj hozzá egy másikat."
+        "errorLocationLast": "Az utolsó tárolási hely nem törölhető. Előbb adj hozzá egy másikat.",
+        "barcodeLabel": "Vonalkód",
+        "barcodePlaceholder": "Olvasson be vagy írjon be vonalkódot",
+        "barcodeScanHint": "Olvassa be USB/Bluetooth szkennerrel, vagy írja be a kódot, majd nyomja meg az Entert.",
+        "barcodeCameraAction": "Szkenner kamerával",
+        "barcodeCameraStarting": "Kamera indítása…",
+        "barcodeCameraUnsupported": "A kamerás szkennelés itt nem elérhető (HTTPS és BarcodeDetector szükséges). Írja be kézzel a vonalkódot.",
+        "barcodeCameraError": "Nem sikerült megnyitni a kamerát. Ellenőrizze az engedélyt, vagy írja be kézzel a vonalkódot.",
+        "barcodeNotFound": "Ennek a háztartásnak még nincs bejegyzése erről a vonalkódról.",
+        "errorBarcodeTaken": "Ez a vonalkód már egy másik termékhez tartozik."
     },
     "inventory": {
         "title": "Leltár",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Ez a hely már létezik itt. Válassz másik nevet.",
         "errorLocationGone": "Ez a hely már nem létezik.",
         "errorCategoryGone": "Ez a kategória már nem létezik.",
-        "editItem": "Tárgy szerkesztése"
+        "editItem": "Tárgy szerkesztése",
+        "barcodeLabel": "Vonalkód",
+        "barcodePlaceholder": "Olvasson be vagy írjon be vonalkódot"
     },
     "documentAttach": {
         "label": "Mellékletek",

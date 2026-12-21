@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Pinakamababang stock, mga tala",
         "errorLocationGone": "Wala na ang lugar ng imbakang ito.",
         "errorLocationExists": "Umiiral na ang lugar ng imbakang ito. Pumili ng ibang pangalan.",
-        "errorLocationLast": "Hindi mabubura ang huling lugar ng imbakan. Magdagdag muna ng iba."
+        "errorLocationLast": "Hindi mabubura ang huling lugar ng imbakan. Magdagdag muna ng iba.",
+        "barcodeLabel": "Barcode",
+        "barcodePlaceholder": "I-scan o i-type ang barcode",
+        "barcodeScanHint": "I-scan gamit ang USB/Bluetooth scanner o i-type ang code at pindutin ang Enter.",
+        "barcodeCameraAction": "I-scan gamit ang camera",
+        "barcodeCameraStarting": "Sinisimulan ang camera…",
+        "barcodeCameraUnsupported": "Hindi available ang camera scanning dito (kailangan ng HTTPS at BarcodeDetector). I-type nang manu-mano ang barcode.",
+        "barcodeCameraError": "Hindi mabuksan ang camera. Tingnan ang pahintulot o i-type nang manu-mano ang barcode.",
+        "barcodeNotFound": "Wala pang tala ang sambahayang ito para sa barcode na ito.",
+        "errorBarcodeTaken": "Ang barcode na ito ay pagmamay-ari na ng ibang produkto."
     },
     "inventory": {
         "title": "Imbentaryo",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Umiiral na ang lokasyong ito rito. Pumili ng ibang pangalan.",
         "errorLocationGone": "Wala na ang lokasyong ito.",
         "errorCategoryGone": "Wala na ang kategoryang ito.",
-        "editItem": "I-edit ang gamit"
+        "editItem": "I-edit ang gamit",
+        "barcodeLabel": "Barcode",
+        "barcodePlaceholder": "I-scan o i-type ang barcode"
     },
     "documentAttach": {
         "label": "Mga kalakip",

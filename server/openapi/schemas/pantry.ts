@@ -26,6 +26,7 @@ const PANTRY_ITEM = {
     category: { type: 'string' },
     expires_on: { type: ['string', 'null'], description: '`YYYY-MM-DD`, null without one.' },
     min_quantity: { type: ['number', 'null'], description: 'Deprecated, see the operation. The minimum of the product this item belongs to.' },
+    barcode: { type: ['string', 'null'], description: 'The barcode of the product this item belongs to (null without one).' },
     notes: { type: ['string', 'null'] },
     created_by: { type: ['integer', 'null'], description: 'Null when the member who created it was later removed.' },
     created_at: { type: 'string' },
@@ -34,7 +35,7 @@ const PANTRY_ITEM = {
   },
   required: [
     'id', 'name', 'quantity', 'unit', 'location_id', 'location_name', 'location_icon',
-    'category', 'expires_on', 'min_quantity', 'notes', 'created_by', 'created_at', 'updated_at', 'product_id',
+    'category', 'expires_on', 'min_quantity', 'barcode', 'notes', 'created_by', 'created_at', 'updated_at', 'product_id',
   ],
 };
 
@@ -47,11 +48,12 @@ const PANTRY_PRODUCT = {
     unit: { type: 'string' },
     category: { type: 'string' },
     min_quantity: { type: ['number', 'null'] },
+    barcode: { type: ['string', 'null'] },
     batch_count: { type: 'integer' },
     total_quantity: { type: 'number' },
     match_count: { type: 'integer' },
   },
-  required: ['id', 'name', 'unit', 'category', 'min_quantity', 'batch_count', 'total_quantity', 'match_count'],
+  required: ['id', 'name', 'unit', 'category', 'min_quantity', 'barcode', 'batch_count', 'total_quantity', 'match_count'],
 };
 
 const PANTRY_LOCATION = {

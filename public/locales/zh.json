@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "最低库存、备注",
         "errorLocationGone": "该存放位置已不存在。",
         "errorLocationExists": "已有同名存放位置。请换一个名称。",
-        "errorLocationLast": "最后一个存放位置无法删除。请先添加另一个。"
+        "errorLocationLast": "最后一个存放位置无法删除。请先添加另一个。",
+        "barcodeLabel": "条码",
+        "barcodePlaceholder": "扫描或输入条码",
+        "barcodeScanHint": "用 USB/蓝牙扫码枪扫描，或输入条码后按回车。",
+        "barcodeCameraAction": "摄像头扫码",
+        "barcodeCameraStarting": "正在启动摄像头…",
+        "barcodeCameraUnsupported": "此环境无法使用摄像头扫码（需要 HTTPS 和 BarcodeDetector），请手动输入条码。",
+        "barcodeCameraError": "无法打开摄像头，请检查权限或手动输入条码。",
+        "barcodeNotFound": "本户还没有这个条码的记录。",
+        "errorBarcodeTaken": "该条码已属于另一件产品。"
     },
     "inventory": {
         "title": "物品",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "此处已有同名位置。请换一个名称。",
         "errorLocationGone": "这个位置已不存在。",
         "errorCategoryGone": "这个类别已不存在。",
-        "editItem": "编辑物品"
+        "editItem": "编辑物品",
+        "barcodeLabel": "条码",
+        "barcodePlaceholder": "扫描或输入条码"
     },
     "documentAttach": {
         "label": "附件",

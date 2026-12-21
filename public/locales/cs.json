@@ -6848,7 +6848,16 @@
         "moreDetailsHint": "Minimální zásoba, poznámky",
         "errorLocationGone": "Toto místo uložení už neexistuje.",
         "errorLocationExists": "Toto místo uložení již existuje. Zvolte jiný název.",
-        "errorLocationLast": "Poslední místo uložení nelze smazat. Nejdříve přidejte jiné."
+        "errorLocationLast": "Poslední místo uložení nelze smazat. Nejdříve přidejte jiné.",
+        "barcodeLabel": "Čárový kód",
+        "barcodePlaceholder": "Naskenujte nebo zadejte čárový kód",
+        "barcodeScanHint": "Naskenujte čtečkou USB/Bluetooth nebo zadejte kód a stiskněte Enter.",
+        "barcodeCameraAction": "Skenovat kamerou",
+        "barcodeCameraStarting": "Spouští se kamera…",
+        "barcodeCameraUnsupported": "Skenování kamerou zde není k dispozici (vyžaduje HTTPS a BarcodeDetector). Zadejte čárový kód ručně.",
+        "barcodeCameraError": "Kameru se nepodařilo otevřít. Zkontrolujte oprávnění nebo zadejte kód ručně.",
+        "barcodeNotFound": "Tato domácnost zatím nemá záznam o tomto čárovém kódu.",
+        "errorBarcodeTaken": "Tento čárový kód už patří jinému produktu."
     },
     "inventory": {
         "title": "Inventář",
@@ -7002,7 +7011,9 @@
         "errorLocationExists": "Toto místo tu již existuje. Zvolte jiný název.",
         "errorLocationGone": "Toto místo už neexistuje.",
         "errorCategoryGone": "Tato kategorie už neexistuje.",
-        "editItem": "Upravit věc"
+        "editItem": "Upravit věc",
+        "barcodeLabel": "Čárový kód",
+        "barcodePlaceholder": "Naskenujte nebo zadejte čárový kód"
     },
     "documentAttach": {
         "label": "Přílohy",

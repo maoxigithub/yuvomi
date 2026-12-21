@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Mindestbestand, Notizen",
         "errorLocationGone": "Diesen Lagerort gibt es nicht mehr.",
         "errorLocationExists": "Diesen Lagerort gibt es schon. Wähle einen anderen Namen.",
-        "errorLocationLast": "Der letzte Lagerort lässt sich nicht löschen. Lege zuerst einen anderen an."
+        "errorLocationLast": "Der letzte Lagerort lässt sich nicht löschen. Lege zuerst einen anderen an.",
+        "barcodeLabel": "Barcode",
+        "barcodePlaceholder": "Barcode scannen oder eingeben",
+        "barcodeScanHint": "Mit USB-/Bluetooth-Scanner scannen oder den Code eingeben und Enter drücken.",
+        "barcodeCameraAction": "Mit Kamera scannen",
+        "barcodeCameraStarting": "Kamera wird gestartet…",
+        "barcodeCameraUnsupported": "Kamera-Scan ist hier nicht verfügbar (HTTPS und BarcodeDetector nötig). Barcode bitte von Hand eingeben.",
+        "barcodeCameraError": "Die Kamera konnte nicht geöffnet werden. Berechtigung prüfen oder den Barcode von Hand eingeben.",
+        "barcodeNotFound": "Für diesen Barcode gibt es im Haushalt noch keinen Eintrag.",
+        "errorBarcodeTaken": "Dieser Barcode gehört bereits zu einem anderen Produkt."
     },
     "inventory": {
         "title": "Inventar",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Diesen Ort gibt es hier schon. Wähle einen anderen Namen.",
         "errorLocationGone": "Diesen Ort gibt es nicht mehr.",
         "errorCategoryGone": "Diese Kategorie gibt es nicht mehr.",
-        "editItem": "Gegenstand bearbeiten"
+        "editItem": "Gegenstand bearbeiten",
+        "barcodeLabel": "Barcode",
+        "barcodePlaceholder": "Barcode scannen oder eingeben"
     },
     "documentAttach": {
         "label": "Anhänge",

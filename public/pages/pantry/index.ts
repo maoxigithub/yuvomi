@@ -15,6 +15,7 @@ import { renderSkeletonList } from '/utils/skeleton.js';
 import { renderPageSearch, wirePageSearch } from '/utils/page-search.js';
 import { pageToolsMenuHtml, installPopoverMenus } from '/utils/popover-menu.js';
 import { mountLoadError } from '/utils/empty-state.js';
+import { showToast } from '/utils/toast-show.js';
 import { todayKey } from '/shared/date.js';
 import { pantryFilterFromSearch } from '/utils/pantry-status.js';
 import { pantryMod, pantryHooks, state, expandedProducts } from './state.ts';
@@ -24,6 +25,7 @@ import { replayParkedSteps } from './stock.ts';
 import { renderFilters } from './views/filters.ts';
 import { openItemModal } from './dialogs/item.ts';
 import { openLocationManager } from './dialogs/locations.ts';
+import { wireBarcodeScanInput, resolveBarcodeScan, startCameraBarcodeScan } from './barcode.ts';
 import { onListClick } from './events.ts';
 import { renderList } from './views/list.ts';
 
@@ -79,6 +81,23 @@ export async function render(container: HTMLElement, { user }: { user?: { id?: u
       }))}
     </div>`;
 
+  // FR-03 barcode quick entry, above the list. A plain type="text" field: a
+  // USB/Bluetooth scanner is a keyboard that types digits and presses Enter -
+  // Enter runs the lookup (wireBarcodeScanInput). Finding a code only looks at
+  // this household's own pantry_products.barcode, never an outside database.
+  const barcodeBar = html`<div class="pantry-barcode-bar">
+    <label class="form-label pantry-barcode-bar__label" for="pantry-barcode-scan">${t('pantry.barcodeLabel')}</label>
+    <div class="pantry-barcode-bar__row">
+      <input id="pantry-barcode-scan" class="form-input pantry-barcode-scan" type="text"
+             placeholder="${t('pantry.barcodePlaceholder')}" autocomplete="off" spellcheck="false"
+             inputmode="numeric" aria-describedby="pantry-barcode-hint">
+      <button type="button" class="btn btn--secondary btn--sm" id="pantry-barcode-camera">
+        <i data-lucide="camera" aria-hidden="true"></i>${t('pantry.barcodeCameraAction')}
+      </button>
+    </div>
+    <p class="form-hint pantry-barcode-hint" id="pantry-barcode-hint">${t('pantry.barcodeScanHint')}</p>
+  </div>`;
+
   // Die Teile der Seite, in der Reihenfolge des Markups:
   //
   // Die Ueberschrift ist sr-only: die Küchen-Tab-Leiste benennt das Modul
@@ -113,7 +132,7 @@ export async function render(container: HTMLElement, { user }: { user?: { id?: u
   // auf dem Lesemass wie in jeder Breite.
   const [page] = elementsOf(html`<div class="pantry-page app-page app-page--reading page-measure--narrow" data-composition="reading"><h1 class="sr-only">${t('nav.pantry')}</h1><div id="pantry-live" class="sr-only" role="status" aria-live="polite"></div><div class="page-toolbar page-toolbar--in-group">
     ${foreign(search)}
-    ${tools}</div><div class="pantry-body"><div class="list-scroller page-scrollport pantry-list" data-scroll-port="pantry" id="pantry-list" aria-busy="true"><div class="page-chip-row pantry-filters" id="pantry-filters" role="group" aria-label="${t('common.filters')}" hidden></div>${foreign(renderSkeletonList({ rows: 6, lines: 2 }))}</div></div><button class="page-fab" type="button" id="fab-new-pantry-item" aria-label="${t('pantry.addItem')}" data-dock-label="${t('newLabel.pantry')}"><i data-lucide="plus" aria-hidden="true"></i></button></div>`, container.ownerDocument);
+    ${tools}</div>${barcodeBar}<div class="pantry-body"><div class="list-scroller page-scrollport pantry-list" data-scroll-port="pantry" id="pantry-list" aria-busy="true"><div class="page-chip-row pantry-filters" id="pantry-filters" role="group" aria-label="${t('common.filters')}" hidden></div>${foreign(renderSkeletonList({ rows: 6, lines: 2 }))}</div></div><button class="page-fab" type="button" id="fab-new-pantry-item" aria-label="${t('pantry.addItem')}" data-dock-label="${t('newLabel.pantry')}"><i data-lucide="plus" aria-hidden="true"></i></button></div>`, container.ownerDocument);
   const toolbar = page.querySelector<HTMLElement>('.page-toolbar')!;
   const list = page.querySelector<HTMLElement>('#pantry-list')!;
   const filters = page.querySelector<HTMLElement>('#pantry-filters')!;
@@ -149,6 +168,40 @@ export async function render(container: HTMLElement, { user }: { user?: { id?: u
       renderList();
     },
   });
+
+  // FR-03: Enter in the barcode field resolves the code against this
+  // household's own products: a hit opens that batch (one) or its product's
+  // expanded row (several), a miss opens the create dialog with the barcode
+  // already in the field. A product without batches opens create prefilled.
+  const handleBarcodeScan = (code: string) => {
+    const hit = resolveBarcodeScan(state.products, state.items, code);
+    if (hit.kind === 'empty') return;
+    if (hit.kind === 'miss') {
+      // In read-only the create dialog opens as nothing; do not promise an add.
+      if (!readOnly()) showToast(t('pantry.barcodeNotFound'), 'info');
+      openItemModal('create', null, { barcode: hit.code });
+      return;
+    }
+    if (hit.items.length === 1) {
+      openItemModal('edit', hit.items[0]);
+    } else if (hit.items.length > 1) {
+      expandedProducts.add(`p${hit.product.id}`);
+      state.query = '';
+      state.filter = 'all';
+      pantryMod._search?.clear();
+      renderFilters();
+      renderList();
+    } else {
+      openItemModal('create', null, {
+        name: hit.product.name,
+        unit: hit.product.unit,
+        category: hit.product.category,
+        barcode: hit.product.barcode,
+      });
+    }
+  };
+  wireBarcodeScanInput(page.querySelector<HTMLInputElement>('#pantry-barcode-scan')!, handleBarcodeScan);
+  page.querySelector('#pantry-barcode-camera')!.addEventListener('click', () => { void startCameraBarcodeScan(handleBarcodeScan); });
 
   installPopoverMenus(toolbar);
   toolbar.querySelector('[data-action="manage-locations"]')?.addEventListener('click', openLocationManager);

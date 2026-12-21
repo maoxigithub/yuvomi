@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Scorta minima, note",
         "errorLocationGone": "Questo luogo di conservazione non esiste più.",
         "errorLocationExists": "Questo luogo di conservazione esiste già. Scegli un altro nome.",
-        "errorLocationLast": "L’ultimo luogo di conservazione non può essere eliminato. Aggiungine prima un altro."
+        "errorLocationLast": "L’ultimo luogo di conservazione non può essere eliminato. Aggiungine prima un altro.",
+        "barcodeLabel": "Codice a barre",
+        "barcodePlaceholder": "Scansiona o digita un codice a barre",
+        "barcodeScanHint": "Scansiona con un lettore USB/Bluetooth o digita il codice e premi Invio.",
+        "barcodeCameraAction": "Scansiona con la fotocamera",
+        "barcodeCameraStarting": "Avvio della fotocamera…",
+        "barcodeCameraUnsupported": "La scansione con fotocamera non è disponibile qui (servono HTTPS e BarcodeDetector). Digita il codice a barre a mano.",
+        "barcodeCameraError": "Impossibile aprire la fotocamera. Controlla il permesso o digita il codice a mano.",
+        "barcodeNotFound": "Questa famiglia non ha ancora alcuna registrazione di questo codice a barre.",
+        "errorBarcodeTaken": "Questo codice a barre appartiene già a un altro prodotto."
     },
     "inventory": {
         "title": "Inventario",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Questa posizione esiste già qui. Scegli un altro nome.",
         "errorLocationGone": "Questa posizione non esiste più.",
         "errorCategoryGone": "Questa categoria non esiste più.",
-        "editItem": "Modifica oggetto"
+        "editItem": "Modifica oggetto",
+        "barcodeLabel": "Codice a barre",
+        "barcodePlaceholder": "Scansiona o digita un codice a barre"
     },
     "documentAttach": {
         "label": "Allegati",

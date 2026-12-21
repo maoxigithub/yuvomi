@@ -35,13 +35,37 @@ import { withTx } from '../db/tx.ts';
 import { str, oneOf, date, id as idParam, collectErrors, MAX_TITLE, MAX_TEXT, MAX_SHORT } from '../api/formats.ts';
 import { normalizePantryUnit, normalizePantryQuantity, convertPantryQuantity, MAX_PANTRY_QUANTITY } from '../../public/shared/pantry-units.js';
 import { syncPantryExpiryReminder, resolvePantryAccess } from '../services/pantry-reminders.js';
-import { assignPantryProduct, productKey, writeMinimumThrough } from '../services/pantry-products.js';
+import { assignPantryProduct, productKey, writeMinimumThrough, writeBarcodeThrough } from '../services/pantry-products.js';
 import { restoreTakenFromPantry } from '../services/pantry-take.js';
 import { todayKey as householdToday } from '../utils/timezone.js';
 import { mayReadModule } from '../authorize/index.ts';
 import { validateRequest } from '../api/validate-request.ts';
 
 const router = express.Router();
+
+/** A barcode already names another household product (FR-03). Thrown inside the transaction so the write rolls back. */
+class BarcodeTakenError extends Error {}
+
+/** A barcode write found no batch/product at all (FR-03), so nothing could be stored. */
+class BarcodeMissingError extends Error {}
+
+/** The barcode the validator put on `values`, without tripping over its `object` type. @param {any} values */
+function barcodeOf(values) {
+  return values.barcode;
+}
+
+/**
+ * FR-03: `undefined` = not sent, leave the product's barcode alone; a set
+ * value (including null/'' after str()) = an explicit write, so a missing
+ * product is not a silent success.
+ * @param {any} database @param {number|bigint} itemId @param {string|null|undefined} barcode
+ */
+function writeBarcodeOrThrow(database, itemId, barcode) {
+  if (barcode === undefined) return;
+  const outcome = writeBarcodeThrough(database, itemId, barcode);
+  if (outcome === 'taken') throw new BarcodeTakenError();
+  if (outcome === 'missing') throw new BarcodeMissingError();
+}
 
 // --------------------------------------------------------
 // Hilfsfunktionen
@@ -65,7 +89,7 @@ function loadLocations() {
  */
 function loadProducts() {
   return db.get().prepare(`
-    SELECT p.id, p.name, p.unit, p.category, p.min_quantity,
+    SELECT p.id, p.name, p.unit, p.category, p.min_quantity, p.barcode,
            COUNT(pi.id) AS batch_count, ROUND(COALESCE(SUM(pi.quantity), 0), 2) AS total_quantity,
            (SELECT COUNT(*) FROM pantry_product_matches m WHERE m.product_id = p.id) AS match_count
     FROM pantry_products p
@@ -93,7 +117,7 @@ const MIRRORED_MIN = 'CASE WHEN pi.product_id IS NULL THEN pi.min_quantity ELSE 
 
 function getItem(itemId) {
   return db.get().prepare(`
-    SELECT pi.*, ${MIRRORED_MIN}
+    SELECT pi.*, ${MIRRORED_MIN}, pp.barcode AS barcode
     FROM pantry_items pi LEFT JOIN pantry_products pp ON pp.id = pi.product_id
     WHERE pi.id = ?
   `).get(itemId);
@@ -119,7 +143,7 @@ function syncReminder(item, access = null, today = null) {
  */
 function loadItems() {
   return db.get().prepare(`
-    SELECT pi.*, ${MIRRORED_MIN}, pl.name AS location_name, pl.icon AS location_icon
+    SELECT pi.*, ${MIRRORED_MIN}, pp.barcode AS barcode, pl.name AS location_name, pl.icon AS location_icon
     FROM pantry_items pi
     LEFT JOIN pantry_products pp ON pp.id = pi.product_id
     LEFT JOIN pantry_locations pl ON pl.id = pi.location_id
@@ -201,6 +225,17 @@ function validateItemFields(body, { partial = false, current = null } = {}) {
     const vNotes = str(body.notes, 'notes', { max: MAX_TEXT, required: false });
     results.push(vNotes);
     values.notes = vNotes.value;
+  }
+
+  // FR-03: the barcode belongs to the product (pantry_products.barcode), not
+  // to the batch; sent on a write it goes through to the product the batch
+  // belongs to (writeBarcodeThrough), as min_quantity does. Only looked at
+  // when the field is sent: a create or replace without it leaves the
+  // product's code alone instead of clearing it.
+  if (body.barcode !== undefined) {
+    const vBarcode = str(body.barcode, 'barcode', { max: MAX_SHORT, required: false });
+    results.push(vBarcode);
+    values.barcode = vBarcode.value;
   }
 
   return { values, errors: collectErrors(results) };
@@ -647,25 +682,36 @@ router.post('/', validateRequest(), (req, res) => {
   // Schreiben und Erinnerung in EINER Transaktion, wie in
   // server/routes/inventory/items.js: sonst kann der Artikel stehen und die
   // Erinnerung fehlen, ohne dass die Antwort davon erzählt.
-  const created = withTx(db.get(), () => {
-    const result = db.get().prepare(`
-      INSERT INTO pantry_items
-        (name, quantity, unit, location_id, category, expires_on, min_quantity, notes, created_by)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(
-      values.name, values.quantity, values.unit, values.location_id,
-      values.category, values.expires_on, values.min_quantity ?? null, values.notes,
-      req.authUserId || req.session.userId
-    );
-    assignPantryProduct(db.get(), result.lastInsertRowid, { userId: req.authUserId || req.session.userId });
-    // A new batch sets its product's minimum only with a number: a create
-    // without one (or with an empty field) leaves the minimum of an existing
-    // product alone, it cannot know better than the product.
-    if (values.min_quantity != null) writeMinimumThrough(db.get(), result.lastInsertRowid, values.min_quantity);
-    const item = getItem(result.lastInsertRowid);
-    syncReminder(item);
-    return item;
-  });
+  let created;
+  try {
+    created = withTx(db.get(), () => {
+      const result = db.get().prepare(`
+        INSERT INTO pantry_items
+          (name, quantity, unit, location_id, category, expires_on, min_quantity, notes, created_by)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        values.name, values.quantity, values.unit, values.location_id,
+        values.category, values.expires_on, values.min_quantity ?? null, values.notes,
+        req.authUserId || req.session.userId
+      );
+      assignPantryProduct(db.get(), result.lastInsertRowid, { userId: req.authUserId || req.session.userId });
+      // A new batch sets its product's minimum only with a number: a create
+      // without one (or with an empty field) leaves the minimum of an existing
+      // product alone, it cannot know better than the product.
+      if (values.min_quantity != null) writeMinimumThrough(db.get(), result.lastInsertRowid, values.min_quantity);
+      // FR-03: sent, the barcode goes to the product the batch belongs to.
+      writeBarcodeOrThrow(db.get(), result.lastInsertRowid, barcodeOf(values));
+      const item = getItem(result.lastInsertRowid);
+      syncReminder(item);
+      return item;
+    });
+  } catch (err) {
+    if (err instanceof BarcodeTakenError) {
+      return res.status(409).json({ error: 'This barcode already belongs to another product.', code: 409, reason: 'pantry_barcode_taken' });
+    }
+    if (err instanceof BarcodeMissingError) return res.status(404).json({ error: 'Item not found.', code: 404 });
+    throw err;
+  }
 
   res.status(201).json({ data: created });
 });
@@ -686,30 +732,41 @@ router.put('/:itemId', validateRequest(), (req, res) => {
   if (errors.length) return res.status(400).json({ error: errors.join(' '), code: 400 });
   const minGiven = 'min_quantity' in values;
 
-  const updated = withTx(db.get(), () => {
-    db.get().prepare(`
-      UPDATE pantry_items
-      SET name = ?, quantity = ?, unit = ?, location_id = ?, category = ?,
-          expires_on = ?, min_quantity = CASE WHEN ? THEN ? ELSE min_quantity END, notes = ?
-      WHERE id = ?
-    `).run(
-      values.name, values.quantity, values.unit, values.location_id,
-      values.category, values.expires_on, minGiven ? 1 : 0, values.min_quantity ?? null, values.notes, item.id
-    );
-    // A changed name or unit moves the batch to the matching product (#1448).
-    // The category reaches the product only when this edit changed it: the
-    // form sends every field, and an expiry edit must not push the batch's
-    // old category over one set later through another batch.
-    assignPantryProduct(db.get(), item.id, {
-      userId: req.authUserId || req.session.userId,
-      syncCategory: values.category !== item.category,
+  let updated;
+  try {
+    updated = withTx(db.get(), () => {
+      db.get().prepare(`
+        UPDATE pantry_items
+        SET name = ?, quantity = ?, unit = ?, location_id = ?, category = ?,
+            expires_on = ?, min_quantity = CASE WHEN ? THEN ? ELSE min_quantity END, notes = ?
+        WHERE id = ?
+      `).run(
+        values.name, values.quantity, values.unit, values.location_id,
+        values.category, values.expires_on, minGiven ? 1 : 0, values.min_quantity ?? null, values.notes, item.id
+      );
+      // A changed name or unit moves the batch to the matching product (#1448).
+      // The category reaches the product only when this edit changed it: the
+      // form sends every field, and an expiry edit must not push the batch's
+      // old category over one set later through another batch.
+      assignPantryProduct(db.get(), item.id, {
+        userId: req.authUserId || req.session.userId,
+        syncCategory: values.category !== item.category,
+      });
+      // Sent, the minimum goes to the product the batch belongs to now.
+      if (minGiven) writeMinimumThrough(db.get(), item.id, values.min_quantity);
+      // FR-03: sent, the barcode goes to the product the batch belongs to now.
+      writeBarcodeOrThrow(db.get(), item.id, barcodeOf(values));
+      const fresh = getItem(item.id);
+      syncReminder(fresh);
+      return fresh;
     });
-    // Sent, the minimum goes to the product the batch belongs to now.
-    if (minGiven) writeMinimumThrough(db.get(), item.id, values.min_quantity);
-    const fresh = getItem(item.id);
-    syncReminder(fresh);
-    return fresh;
-  });
+  } catch (err) {
+    if (err instanceof BarcodeTakenError) {
+      return res.status(409).json({ error: 'This barcode already belongs to another product.', code: 409, reason: 'pantry_barcode_taken' });
+    }
+    if (err instanceof BarcodeMissingError) return res.status(404).json({ error: 'Item not found.', code: 404 });
+    throw err;
+  }
 
   res.json({ data: updated });
 });
@@ -732,31 +789,50 @@ router.patch('/:itemId', validateRequest(), (req, res) => {
 
   // Die Spaltennamen stammen aus dem festen Schlüsselvorrat von
   // validateItemFields, nicht aus dem Request-Body - kein Injection-Pfad.
-  const fields = Object.keys(values);
-  if (!fields.length) return res.json({ data: item });
+  // `barcode` is the product's (pantry_products.barcode), not a column of
+  // pantry_items: it is taken out of the generic SET and written through.
+  const barcodeValue = barcodeOf(values);
+  const barcodeGiven = barcodeValue !== undefined;
+  const fields = Object.keys(values).filter((f) => f !== 'barcode');
+  if (!fields.length && !barcodeGiven) return res.json({ data: item });
 
-  const updated = withTx(db.get(), () => {
-    db.get().prepare(`
-      UPDATE pantry_items SET ${fields.map((f) => `${f} = ?`).join(', ')} WHERE id = ?
-    `).run(...fields.map((f) => values[f]), item.id);
+  let updated;
+  try {
+    updated = withTx(db.get(), () => {
+      if (fields.length) {
+        db.get().prepare(`
+          UPDATE pantry_items SET ${fields.map((f) => `${f} = ?`).join(', ')} WHERE id = ?
+        `).run(...fields.map((f) => values[f]), item.id);
+      }
 
-    // The stepper writes only the quantity and leaves the product alone. A
-    // name or unit moves the batch to the matching product, a category is
-    // the product's too (#1448).
-    if (fields.some((f) => f === 'name' || f === 'unit' || f === 'category')) {
-      assignPantryProduct(db.get(), item.id, {
-        userId: req.authUserId || req.session.userId,
-        syncCategory: fields.includes('category') && values.category !== item.category,
-      });
+      // The stepper writes only the quantity and leaves the product alone. A
+      // name or unit moves the batch to the matching product, a category is
+      // the product's too (#1448).
+      if (fields.some((f) => f === 'name' || f === 'unit' || f === 'category')) {
+        assignPantryProduct(db.get(), item.id, {
+          userId: req.authUserId || req.session.userId,
+          syncCategory: fields.includes('category') && values.category !== item.category,
+        });
+      }
+      if (fields.includes('min_quantity')) writeMinimumThrough(db.get(), item.id, values.min_quantity);
+      // A barcode-only PATCH may meet an orphan batch (older versions wrote
+      // batches without a product); give it one before storing the code.
+      if (barcodeGiven) assignPantryProduct(db.get(), item.id, { userId: req.authUserId || req.session.userId });
+      writeBarcodeOrThrow(db.get(), item.id, barcodeGiven ? barcodeValue : undefined);
+
+      // Auch der ±-Stepper landet hier: wer den letzten Joghurt ausbucht, soll
+      // nicht in fünf Tagen an sein Ablaufdatum erinnert werden.
+      const fresh = getItem(item.id);
+      syncReminder(fresh);
+      return fresh;
+    });
+  } catch (err) {
+    if (err instanceof BarcodeTakenError) {
+      return res.status(409).json({ error: 'This barcode already belongs to another product.', code: 409, reason: 'pantry_barcode_taken' });
     }
-    if (fields.includes('min_quantity')) writeMinimumThrough(db.get(), item.id, values.min_quantity);
-
-    // Auch der ±-Stepper landet hier: wer den letzten Joghurt ausbucht, soll
-    // nicht in fünf Tagen an sein Ablaufdatum erinnert werden.
-    const fresh = getItem(item.id);
-    syncReminder(fresh);
-    return fresh;
-  });
+    if (err instanceof BarcodeMissingError) return res.status(404).json({ error: 'Item not found.', code: 404 });
+    throw err;
+  }
 
   res.json({ data: updated });
 });

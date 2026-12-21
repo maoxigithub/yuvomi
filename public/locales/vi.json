@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Tồn kho tối thiểu, ghi chú",
         "errorLocationGone": "Nơi cất giữ này không còn tồn tại.",
         "errorLocationExists": "Nơi cất giữ này đã có. Hãy chọn tên khác.",
-        "errorLocationLast": "Không thể xóa nơi cất giữ cuối cùng. Hãy thêm một nơi khác trước."
+        "errorLocationLast": "Không thể xóa nơi cất giữ cuối cùng. Hãy thêm một nơi khác trước.",
+        "barcodeLabel": "Mã vạch",
+        "barcodePlaceholder": "Quét hoặc nhập mã vạch",
+        "barcodeScanHint": "Quét bằng đầu đọc USB/Bluetooth hoặc nhập mã rồi nhấn Enter.",
+        "barcodeCameraAction": "Quét bằng camera",
+        "barcodeCameraStarting": "Đang khởi động camera…",
+        "barcodeCameraUnsupported": "Quét bằng camera không khả dụng ở đây (cần HTTPS và BarcodeDetector). Hãy nhập mã vạch bằng tay.",
+        "barcodeCameraError": "Không thể mở camera. Hãy kiểm tra quyền hoặc nhập mã vạch bằng tay.",
+        "barcodeNotFound": "Hộ gia đình này chưa có bản ghi nào cho mã vạch này.",
+        "errorBarcodeTaken": "Mã vạch này đã thuộc về một sản phẩm khác."
     },
     "inventory": {
         "title": "Tài sản",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Vị trí này đã có ở đây. Hãy chọn tên khác.",
         "errorLocationGone": "Vị trí này không còn tồn tại.",
         "errorCategoryGone": "Danh mục này không còn tồn tại.",
-        "editItem": "Sửa món đồ"
+        "editItem": "Sửa món đồ",
+        "barcodeLabel": "Mã vạch",
+        "barcodePlaceholder": "Quét hoặc nhập mã vạch"
     },
     "documentAttach": {
         "label": "Tệp đính kèm",

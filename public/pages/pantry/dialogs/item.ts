@@ -44,6 +44,7 @@ export function itemReadMarkup(item: PantryItem): Markup {
     <div class="pantry-item-read detail-view" data-view="read" data-item-id="${item.id}">
       <div class="detail-view__rows">
         ${foreign(readRowHtml({ icon: 'hash', label: t('pantry.quantityLabel'), value: amount(item.quantity) }))}
+        ${foreign(readRowHtml({ icon: 'scan-barcode', label: t('pantry.barcodeLabel'), value: item.barcode || '' }))}
         ${foreign(readRowHtml({ icon: 'map-pin', label: t('pantry.locationLabel'), value: item.location_name ? locationLabel(item.location_name) : t('pantry.unlocated') }))}
         ${foreign(readRowHtml({ icon: 'tag', label: t('pantry.categoryLabel'), value: item.category ? categoryLabel(item.category) : '' }))}
         ${foreign(readRowHtml({ icon: 'calendar', label: t('pantry.expiresLabel'), value: item.expires_on ? dateText(item.expires_on) : '' }))}
@@ -61,7 +62,15 @@ export function openItemReadModal(item: PantryItem) {
   });
 }
 
-export function openItemModal(mode: 'create' | 'edit', item: PantryItem | null = null) {
+/** What a barcode scan puts into a create dialog's fields. */
+export interface PantryItemPrefill {
+  name?: string;
+  unit?: string;
+  category?: string;
+  barcode?: string | null;
+}
+
+export function openItemModal(mode: 'create' | 'edit', item: PantryItem | null = null, prefill: PantryItemPrefill = {}) {
   const isEdit = mode === 'edit';
   // Der Riegel steht VOR jeder Vorbereitung, und er steht HIER, weil Liste,
   // FAB und Leerzustand alle diesen Weg nehmen: bei `read` geht
@@ -97,6 +106,11 @@ export function openItemModal(mode: 'create' | 'edit', item: PantryItem | null =
         <label class="form-label" for="pantry-name">${t('common.nameLabel')}${foreign(REQUIRED_MARK)}</label>
         <input id="pantry-name" class="form-input" type="text" required
                placeholder="${t('pantry.namePlaceholder')}">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="pantry-barcode">${t('pantry.barcodeLabel')}</label>
+        <input id="pantry-barcode" class="form-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+               placeholder="${t('pantry.barcodePlaceholder')}">
       </div>
       <div class="form-pair">
         <div class="form-group">
@@ -146,13 +160,22 @@ export function openItemModal(mode: 'create' | 'edit', item: PantryItem | null =
         <button type="button" class="btn btn--primary" id="pantry-save">${isEdit ? t('common.save') : t('common.add')}</button>
       </div>`),
     onSave(panel: HTMLElement) {
-      panel.querySelector<HTMLInputElement>('#pantry-name')!.value = isEdit ? item!.name : '';
+      panel.querySelector<HTMLInputElement>('#pantry-name')!.value = isEdit ? item!.name : (prefill.name ?? '');
       panel.querySelector<HTMLInputElement>('#pantry-quantity')!.value = isEdit ? String(item!.quantity) : '1';
-      panel.querySelector<HTMLSelectElement>('#pantry-unit')!.value = isEdit ? item!.unit : 'pcs';
+      panel.querySelector<HTMLSelectElement>('#pantry-unit')!.value = isEdit ? item!.unit : (prefill.unit ?? 'pcs');
       panel.querySelector<HTMLSelectElement>('#pantry-location')!.value = isEdit && item!.location_id ? String(item!.location_id) : '';
       panel.querySelector<HTMLSelectElement>('#pantry-category')!.value = isEdit
         ? item!.category
-        : (categories.find((c) => c.name === DEFAULT_CATEGORY_NAME)?.name ?? categories[0]?.name ?? DEFAULT_CATEGORY_NAME);
+        : (prefill.category && categories.some((c) => c.name === prefill.category)
+          ? prefill.category
+          : (categories.find((c) => c.name === DEFAULT_CATEGORY_NAME)?.name ?? categories[0]?.name ?? DEFAULT_CATEGORY_NAME));
+      const barcodeInput = panel.querySelector<HTMLInputElement>('#pantry-barcode')!;
+      barcodeInput.value = isEdit ? (item!.barcode ?? '') : (prefill.barcode ?? '');
+      // FR-03: the barcode belongs to the product, not the batch. Remember the
+      // shown value: an untouched field must NOT send `barcode` (sending null
+      // would clear the code of the product a new batch joins). On create a
+      // scanned/prefilled code counts as an edit, so it does get sent.
+      barcodeInput.dataset.initial = isEdit ? (item!.barcode ?? '') : '';
       // The product's minimum (the API returns it on the batch). Remembered as
       // shown, so a save sends it only when it was changed (saveItem).
       const minInput = panel.querySelector<HTMLInputElement>('#pantry-min')!;
@@ -187,6 +210,8 @@ export async function saveItem(panel: HTMLElement, mode: 'create' | 'edit', item
 
   const minInput = panel.querySelector<HTMLInputElement>('#pantry-min')!;
   const minRaw = minInput.value.trim();
+  const barcodeInput = panel.querySelector<HTMLInputElement>('#pantry-barcode')!;
+  const barcodeRaw = barcodeInput.value.trim();
   const payload: PantryItemPayload = {
     name,
     quantity: normalizePantryQuantity(panel.querySelector<HTMLInputElement>('#pantry-quantity')!.value, { fallback: 1 }),
@@ -197,6 +222,13 @@ export async function saveItem(panel: HTMLElement, mode: 'create' | 'edit', item
     expires_on: panel.querySelector<HTMLElement & { value: string }>('#pantry-expires')!.value || null,
     notes: panel.querySelector<HTMLTextAreaElement>('#pantry-notes')!.value.trim() || null,
   };
+  // THE BARCODE IS THE PRODUCT'S (FR-03): sent only when the user actually
+  // edited the field. `undefined` = leave alone, `null`/empty = clear it
+  // deliberately. A create that leaves the blank field alone sends none, so a
+  // second batch of a coded product keeps that product's code.
+  if (barcodeRaw !== (barcodeInput.dataset.initial ?? '').trim()) {
+    payload.barcode = barcodeRaw === '' ? null : barcodeRaw;
+  }
   // THE MINIMUM IS THE PRODUCT'S (#1448, step 3): sent only when the field was
   // changed. A new batch of a product, or an edit that moves a batch to
   // another product by its name, must not overwrite that product's minimum

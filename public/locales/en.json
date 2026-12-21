@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Minimum stock, notes",
         "errorLocationGone": "This storage location no longer exists.",
         "errorLocationExists": "This storage location already exists. Choose a different name.",
-        "errorLocationLast": "The last storage location cannot be deleted. Add another one first."
+        "errorLocationLast": "The last storage location cannot be deleted. Add another one first.",
+        "barcodeLabel": "Barcode",
+        "barcodePlaceholder": "Scan or type a barcode",
+        "barcodeScanHint": "Scan with a USB/Bluetooth scanner or type the code and press Enter.",
+        "barcodeCameraAction": "Scan with camera",
+        "barcodeCameraStarting": "Starting the camera…",
+        "barcodeCameraUnsupported": "Camera scanning is not available here (HTTPS and BarcodeDetector required). Type the barcode by hand.",
+        "barcodeCameraError": "Could not open the camera. Check the permission, or type the barcode by hand.",
+        "barcodeNotFound": "This household has no record of this barcode yet.",
+        "errorBarcodeTaken": "This barcode already belongs to another product."
     },
     "inventory": {
         "title": "Inventory",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "This location already exists here. Choose a different name.",
         "errorLocationGone": "This location no longer exists.",
         "errorCategoryGone": "This category no longer exists.",
-        "editItem": "Edit item"
+        "editItem": "Edit item",
+        "barcodeLabel": "Barcode",
+        "barcodePlaceholder": "Scan or type a barcode"
     },
     "documentAttach": {
         "label": "Attachments",

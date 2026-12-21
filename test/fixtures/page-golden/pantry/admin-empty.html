@@ -83,6 +83,22 @@
         </button>
       </div>
     </div>
+    <div class="pantry-barcode-bar">
+      <label class="form-label pantry-barcode-bar__label" for="pantry-barcode-scan">
+        Barcode
+      </label>
+      <div class="pantry-barcode-bar__row">
+        <input :value aria-describedby="pantry-barcode-hint" autocomplete="off" class="form-input pantry-barcode-scan" id="pantry-barcode-scan" inputmode="numeric" placeholder="Barcode scannen oder eingeben" spellcheck="false" type="text">
+        <button class="btn btn--secondary btn--sm" id="pantry-barcode-camera" type="button">
+          <i aria-hidden="true" data-lucide="camera">
+          </i>
+          Mit Kamera scannen
+        </button>
+      </div>
+      <p class="form-hint pantry-barcode-hint" id="pantry-barcode-hint">
+        Mit USB-/Bluetooth-Scanner scannen oder den Code eingeben und Enter drücken.
+      </p>
+    </div>
     <div class="pantry-body">
       <div class="list-scroller page-scrollport pantry-list" data-popover-menus="true" data-scroll-port="pantry" id="pantry-list">
         <div aria-label="Filter" class="page-chip-row pantry-filters u-scroll-fade" data-fade-wired="true" hidden id="pantry-filters" role="group">

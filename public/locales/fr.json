@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Stock minimum, notes",
         "errorLocationGone": "Ce lieu de stockage n’existe plus.",
         "errorLocationExists": "Ce lieu de stockage existe déjà. Choisissez un autre nom.",
-        "errorLocationLast": "Le dernier lieu de stockage ne peut pas être supprimé. Ajoutez-en d’abord un autre."
+        "errorLocationLast": "Le dernier lieu de stockage ne peut pas être supprimé. Ajoutez-en d’abord un autre.",
+        "barcodeLabel": "Code-barres",
+        "barcodePlaceholder": "Scannez ou saisissez un code-barres",
+        "barcodeScanHint": "Scannez avec un lecteur USB/Bluetooth ou saisissez le code puis appuyez sur Entrée.",
+        "barcodeCameraAction": "Scanner avec la caméra",
+        "barcodeCameraStarting": "Démarrage de la caméra…",
+        "barcodeCameraUnsupported": "Le scan par caméra n'est pas disponible ici (HTTPS et BarcodeDetector requis). Saisissez le code-barres à la main.",
+        "barcodeCameraError": "Impossible d'ouvrir la caméra. Vérifiez l'autorisation ou saisissez le code-barres à la main.",
+        "barcodeNotFound": "Ce foyer n'a pas encore d'entrée pour ce code-barres.",
+        "errorBarcodeTaken": "Ce code-barres appartient déjà à un autre produit."
     },
     "inventory": {
         "title": "Inventaire",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Cet emplacement existe déjà ici. Choisissez un autre nom.",
         "errorLocationGone": "Cet emplacement n’existe plus.",
         "errorCategoryGone": "Cette catégorie n’existe plus.",
-        "editItem": "Modifier l’objet"
+        "editItem": "Modifier l’objet",
+        "barcodeLabel": "Code-barres",
+        "barcodePlaceholder": "Scannez ou saisissez un code-barres"
     },
     "documentAttach": {
         "label": "Pièces jointes",

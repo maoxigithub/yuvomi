@@ -12,7 +12,7 @@ import type { InventoryItem, InventoryLocation, ItemGroup } from './types.ts';
 function matchesQuery(item: InventoryItem) {
   if (!state.query) return true;
   const q = state.query.toLowerCase();
-  return [item.name, item.brand, item.model, item.serial_number]
+  return [item.name, item.brand, item.model, item.serial_number, item.barcode]
     .some((v) => v && String(v).toLowerCase().includes(q));
 }
 

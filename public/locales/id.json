@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Stok minimum, catatan",
         "errorLocationGone": "Tempat penyimpanan ini sudah tidak ada.",
         "errorLocationExists": "Tempat penyimpanan ini sudah ada. Pilih nama lain.",
-        "errorLocationLast": "Tempat penyimpanan terakhir tidak dapat dihapus. Tambahkan yang lain terlebih dahulu."
+        "errorLocationLast": "Tempat penyimpanan terakhir tidak dapat dihapus. Tambahkan yang lain terlebih dahulu.",
+        "barcodeLabel": "Kode batang",
+        "barcodePlaceholder": "Pindai atau ketik kode batang",
+        "barcodeScanHint": "Pindai dengan pemindai USB/Bluetooth atau ketik kodenya lalu tekan Enter.",
+        "barcodeCameraAction": "Pindai dengan kamera",
+        "barcodeCameraStarting": "Menyalakan kamera…",
+        "barcodeCameraUnsupported": "Pemindaian kamera tidak tersedia di sini (perlu HTTPS dan BarcodeDetector). Ketik kode batang secara manual.",
+        "barcodeCameraError": "Kamera tidak dapat dibuka. Periksa izin atau ketik kode batang secara manual.",
+        "barcodeNotFound": "Rumah tangga ini belum memiliki catatan untuk kode batang ini.",
+        "errorBarcodeTaken": "Kode batang ini sudah terdaftar pada produk lain."
     },
     "inventory": {
         "title": "Inventaris",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Lokasi ini sudah ada di sini. Pilih nama lain.",
         "errorLocationGone": "Lokasi ini sudah tidak ada.",
         "errorCategoryGone": "Kategori ini sudah tidak ada.",
-        "editItem": "Ubah barang"
+        "editItem": "Ubah barang",
+        "barcodeLabel": "Kode batang",
+        "barcodePlaceholder": "Pindai atau ketik kode batang"
     },
     "documentAttach": {
         "label": "Lampiran",

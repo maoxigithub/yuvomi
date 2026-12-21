@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "最低在庫・メモ",
         "errorLocationGone": "この保管場所はもう存在しません。",
         "errorLocationExists": "この保管場所はすでにあります。別の名前を選んでください。",
-        "errorLocationLast": "最後の保管場所は削除できません。先に別の保管場所を追加してください。"
+        "errorLocationLast": "最後の保管場所は削除できません。先に別の保管場所を追加してください。",
+        "barcodeLabel": "バーコード",
+        "barcodePlaceholder": "バーコードをスキャンまたは入力",
+        "barcodeScanHint": "USB／Bluetooth スキャナーでスキャンするか、コードを入力して Enter を押してください。",
+        "barcodeCameraAction": "カメラでスキャン",
+        "barcodeCameraStarting": "カメラを起動しています…",
+        "barcodeCameraUnsupported": "この環境ではカメラスキャンを使えません（HTTPS と BarcodeDetector が必要です）。バーコードを手入力してください。",
+        "barcodeCameraError": "カメラを開けませんでした。権限を確認するか、バーコードを手入力してください。",
+        "barcodeNotFound": "この世帯にはこのバーコードの記録がまだありません。",
+        "errorBarcodeTaken": "このバーコードはすでに別の商品に登録されています。"
     },
     "inventory": {
         "title": "持ち物",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "この場所はすでにここにあります。別の名前を選んでください。",
         "errorLocationGone": "この場所はもう存在しません。",
         "errorCategoryGone": "このカテゴリーはもう存在しません。",
-        "editItem": "持ち物を編集"
+        "editItem": "持ち物を編集",
+        "barcodeLabel": "バーコード",
+        "barcodePlaceholder": "バーコードをスキャンまたは入力"
     },
     "documentAttach": {
         "label": "添付",

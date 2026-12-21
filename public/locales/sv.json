@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Minsta lager, anteckningar",
         "errorLocationGone": "Förvaringsplatsen finns inte längre.",
         "errorLocationExists": "Den här förvaringsplatsen finns redan. Välj ett annat namn.",
-        "errorLocationLast": "Den sista förvaringsplatsen kan inte tas bort. Lägg till en annan först."
+        "errorLocationLast": "Den sista förvaringsplatsen kan inte tas bort. Lägg till en annan först.",
+        "barcodeLabel": "Streckkod",
+        "barcodePlaceholder": "Skanna eller skriv en streckkod",
+        "barcodeScanHint": "Skanna med en USB-/Bluetooth-skanner eller skriv koden och tryck på Enter.",
+        "barcodeCameraAction": "Skanna med kamera",
+        "barcodeCameraStarting": "Kameran startar…",
+        "barcodeCameraUnsupported": "Kameraskanning finns inte här (HTTPS och BarcodeDetector krävs). Skriv streckkoden för hand.",
+        "barcodeCameraError": "Kunde inte öppna kameran. Kontrollera behörigheten eller skriv streckkoden för hand.",
+        "barcodeNotFound": "Det här hushållet har ännu ingen post för den här streckkoden.",
+        "errorBarcodeTaken": "Den här streckkoden tillhör redan en annan produkt."
     },
     "inventory": {
         "title": "Inventarier",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Den här platsen finns redan här. Välj ett annat namn.",
         "errorLocationGone": "Den här platsen finns inte längre.",
         "errorCategoryGone": "Den här kategorin finns inte längre.",
-        "editItem": "Redigera föremål"
+        "editItem": "Redigera föremål",
+        "barcodeLabel": "Streckkod",
+        "barcodePlaceholder": "Skanna eller skriv en streckkod"
     },
     "documentAttach": {
         "label": "Bilagor",

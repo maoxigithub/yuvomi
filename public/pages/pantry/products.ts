@@ -41,6 +41,7 @@ export function visibleItems(): PantryItem[] {
     if (place != null ? item.location_id !== place : !matchesPantryFilter(item, state.filter, state.todayKey, stock as any)) return false;
     if (!q) return true;
     return item.name?.toLowerCase().includes(q)
+      || item.barcode?.toLowerCase().includes(q)
       || item.notes?.toLowerCase().includes(q)
       || (item.location_name && locationLabel(item.location_name).toLowerCase().includes(q));
   });
@@ -177,6 +178,7 @@ export function lowProducts(): PantryProductEntry[] {
   const q = state.query.toLowerCase();
   const matching = state.items.map(withIntent).filter((item) => !q
     || item.name?.toLowerCase().includes(q)
+    || item.barcode?.toLowerCase().includes(q)
     || item.notes?.toLowerCase().includes(q)
     || (item.location_name && locationLabel(item.location_name).toLowerCase().includes(q)));
   const nameOrder = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'base' });
@@ -202,7 +204,7 @@ function productEntries(matching: PantryItem[]): PantryProductEntry[] {
   const keys = new Set(matching.map(productKeyOf));
   for (const p of state.products) {
     if (pendingProductDeletes.has(p.id)) continue;
-    if (!byProduct.has(`p${p.id}`) && (!q || p.name?.toLowerCase().includes(q))) keys.add(`p${p.id}`);
+    if (!byProduct.has(`p${p.id}`) && (!q || p.name?.toLowerCase().includes(q) || p.barcode?.toLowerCase().includes(q))) keys.add(`p${p.id}`);
   }
 
   const placeOrder = new Map<number, number>(state.locations.map((loc, idx): [number, number] => [loc.id, idx]));

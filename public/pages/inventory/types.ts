@@ -63,6 +63,7 @@ export interface InventoryItem {
   brand?: string | null;
   model?: string | null;
   serial_number?: string | null;
+  barcode?: string | null;
   vendor?: string | null;
   account_username?: string | null;
   purchase_date?: string | null;

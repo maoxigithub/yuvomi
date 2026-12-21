@@ -186,9 +186,9 @@ function loadItems({ category, locationId, status, q } = {}, budget, viewer) {
     // account_username ist mitgesucht (#1004): das Feld traegt kein Geheimnis,
     // und "wo ist das Geraet, das unter dieser Adresse laeuft" ist genau die
     // Frage, fuer die es angelegt wurde.
-    clauses.push('(ii.name LIKE ? OR ii.brand LIKE ? OR ii.model LIKE ? OR ii.serial_number LIKE ? OR ii.account_username LIKE ?)');
+    clauses.push('(ii.name LIKE ? OR ii.brand LIKE ? OR ii.model LIKE ? OR ii.serial_number LIKE ? OR ii.barcode LIKE ? OR ii.account_username LIKE ?)');
     const like = `%${q}%`;
-    params.push(like, like, like, like, like);
+    params.push(like, like, like, like, like, like);
   }
   const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
   const rows = db.get().prepare(`
@@ -250,6 +250,12 @@ function validateItemFields(body) {
   const vSerial = str(body.serial_number, 'serial_number', { max: MAX_SHORT, required: false });
   results.push(vSerial);
   values.serial_number = vSerial.value;
+
+  // FR-03: the item's barcode is plain optional text and may repeat (an asset
+  // has no product layer like the pantry's pantry_products).
+  const vBarcode = str(body.barcode, 'barcode', { max: MAX_SHORT, required: false });
+  results.push(vBarcode);
+  values.barcode = vBarcode.value;
 
   const categoryKeys = validCategoryKeys();
   const vCategory = oneOf(body.category || 'other', categoryKeys, 'category');
@@ -442,12 +448,12 @@ router.post('/', validateRequest(), (req, res) => {
     const result = withTx(db.get(), () => {
       const inserted = db.get().prepare(`
         INSERT INTO inventory_items
-          (name, brand, model, serial_number, category, location_id, purchase_date,
+          (name, brand, model, serial_number, barcode, category, location_id, purchase_date,
            purchase_price, currency, vendor, warranty_months, condition,
            status, notes, photo_data, account_username, odometer, odometer_unit, odometer_on, created_by)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).run(
-        values.name, values.brand, values.model, values.serial_number, values.category,
+        values.name, values.brand, values.model, values.serial_number, values.barcode, values.category,
         values.location_id, values.purchase_date, values.purchase_price,
         values.currency, values.vendor, values.warranty_months, values.condition, values.status,
         values.notes, values.photo_data, values.account_username,
@@ -521,13 +527,13 @@ router.put('/:id', validateRequest(), (req, res) => {
     withTx(db.get(), () => {
       db.get().prepare(`
         UPDATE inventory_items
-        SET name = ?, brand = ?, model = ?, serial_number = ?, category = ?, location_id = ?,
+        SET name = ?, brand = ?, model = ?, serial_number = ?, barcode = ?, category = ?, location_id = ?,
             purchase_date = ?, purchase_price = ?, currency = ?, vendor = ?,
             warranty_months = ?, condition = ?, status = ?, notes = ?, photo_data = ?,
             account_username = ?, odometer = ?, odometer_unit = ?, odometer_on = ?
         WHERE id = ?
       `).run(
-        values.name, values.brand, values.model, values.serial_number, values.category,
+        values.name, values.brand, values.model, values.serial_number, values.barcode, values.category,
         values.location_id, values.purchase_date, values.purchase_price,
         values.currency, values.vendor, values.warranty_months, values.condition, values.status,
         values.notes, values.photo_data, values.account_username,

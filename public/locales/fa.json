@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "حداقل موجودی، یادداشت",
         "errorLocationGone": "این محل نگهداری دیگر وجود ندارد.",
         "errorLocationExists": "این محل نگهداری از قبل وجود دارد. نام دیگری انتخاب کنید.",
-        "errorLocationLast": "آخرین محل نگهداری را نمی‌توان حذف کرد. ابتدا محل دیگری اضافه کنید."
+        "errorLocationLast": "آخرین محل نگهداری را نمی‌توان حذف کرد. ابتدا محل دیگری اضافه کنید.",
+        "barcodeLabel": "بارکد",
+        "barcodePlaceholder": "بارکد را اسکن یا تایپ کنید",
+        "barcodeScanHint": "با اسکنر USB/بلوتوث اسکن کنید یا کد را تایپ کرده و Enter بزنید.",
+        "barcodeCameraAction": "اسکن با دوربین",
+        "barcodeCameraStarting": "دوربین در حال راه‌اندازی است…",
+        "barcodeCameraUnsupported": "اسکن با دوربین اینجا در دسترس نیست (به HTTPS و BarcodeDetector نیاز است). بارکد را دستی تایپ کنید.",
+        "barcodeCameraError": "دوربین باز نشد. مجوز را بررسی کنید یا بارکد را دستی تایپ کنید.",
+        "barcodeNotFound": "هنوز در این خانه سابقه‌ای از این بارکد ثبت نشده است.",
+        "errorBarcodeTaken": "این بارکد قبلاً به محصول دیگری اختصاص یافته است."
     },
     "inventory": {
         "title": "اموال",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "این محل از قبل اینجا وجود دارد. نام دیگری انتخاب کنید.",
         "errorLocationGone": "این محل دیگر وجود ندارد.",
         "errorCategoryGone": "این دسته دیگر وجود ندارد.",
-        "editItem": "ویرایش وسیله"
+        "editItem": "ویرایش وسیله",
+        "barcodeLabel": "بارکد",
+        "barcodePlaceholder": "بارکد را اسکن یا تایپ کنید"
     },
     "documentAttach": {
         "label": "پیوست‌ها",

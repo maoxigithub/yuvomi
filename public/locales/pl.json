@@ -6999,7 +6999,16 @@
         "moreDetailsHint": "Minimalny zapas, notatki",
         "errorLocationGone": "To miejsce przechowywania już nie istnieje.",
         "errorLocationExists": "To miejsce przechowywania już istnieje. Wybierz inną nazwę.",
-        "errorLocationLast": "Ostatniego miejsca przechowywania nie można usunąć. Najpierw dodaj inne."
+        "errorLocationLast": "Ostatniego miejsca przechowywania nie można usunąć. Najpierw dodaj inne.",
+        "barcodeLabel": "Kod kreskowy",
+        "barcodePlaceholder": "Zeskanuj lub wpisz kod kreskowy",
+        "barcodeScanHint": "Zeskanuj czytnikiem USB/Bluetooth lub wpisz kod i naciśnij Enter.",
+        "barcodeCameraAction": "Skanuj kamerą",
+        "barcodeCameraStarting": "Uruchamianie kamery…",
+        "barcodeCameraUnsupported": "Skanowanie kamerą nie jest tu dostępne (wymaga HTTPS i BarcodeDetector). Wpisz kod kreskowy ręcznie.",
+        "barcodeCameraError": "Nie udało się otworzyć kamery. Sprawdź uprawnienia lub wpisz kod ręcznie.",
+        "barcodeNotFound": "W tym gospodarstwie nie ma jeszcze wpisu z tym kodem kreskowym.",
+        "errorBarcodeTaken": "Ten kod kreskowy należy już do innego produktu."
     },
     "inventory": {
         "title": "Inwentarz",
@@ -7158,7 +7167,9 @@
         "errorLocationExists": "To miejsce już tu istnieje. Wybierz inną nazwę.",
         "errorLocationGone": "To miejsce już nie istnieje.",
         "errorCategoryGone": "Ta kategoria już nie istnieje.",
-        "editItem": "Edytuj przedmiot"
+        "editItem": "Edytuj przedmiot",
+        "barcodeLabel": "Kod kreskowy",
+        "barcodePlaceholder": "Zeskanuj lub wpisz kod kreskowy"
     },
     "documentAttach": {
         "label": "Załączniki",

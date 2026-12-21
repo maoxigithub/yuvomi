@@ -6667,7 +6667,16 @@
         "moreDetailsHint": "Minimumsbeholdning, notater",
         "errorLocationGone": "Dette lagringsstedet eksisterer ikke lenger.",
         "errorLocationExists": "Dette lagringsstedet finnes allerede. Velg et annet navn.",
-        "errorLocationLast": "Det siste lagringsstedet kan ikke slettes. Legg til et annet først."
+        "errorLocationLast": "Det siste lagringsstedet kan ikke slettes. Legg til et annet først.",
+        "barcodeLabel": "Strekkode",
+        "barcodePlaceholder": "Skann eller skriv inn en strekkode",
+        "barcodeScanHint": "Skann med en USB-/Bluetooth-skanner eller skriv koden og trykk Enter.",
+        "barcodeCameraAction": "Skann med kamera",
+        "barcodeCameraStarting": "Kameraen starter…",
+        "barcodeCameraUnsupported": "Kameraskanning er ikke tilgjengelig her (HTTPS og BarcodeDetector kreves). Skriv strekkoden for hånd.",
+        "barcodeCameraError": "Kunne ikke åpne kameraet. Sjekk tillatelsen eller skriv strekkoden for hånd.",
+        "barcodeNotFound": "Denne husstanden har ingen registrering av denne strekkoden ennå.",
+        "errorBarcodeTaken": "Denne strekkoden tilhører allerede et annet produkt."
     },
     "inventory": {
         "title": "Inventar",
@@ -6816,7 +6825,9 @@
         "errorLocationExists": "Denne lokasjonen finnes allerede her. Velg et annet navn.",
         "errorLocationGone": "Denne lokasjonen finnes ikke lenger.",
         "errorCategoryGone": "Denne kategorien finnes ikke lenger.",
-        "editItem": "Rediger element"
+        "editItem": "Rediger element",
+        "barcodeLabel": "Strekkode",
+        "barcodePlaceholder": "Skann eller skriv inn en strekkode"
     },
     "documentAttach": {
         "label": "Vedlegg",
