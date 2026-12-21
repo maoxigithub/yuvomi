@@ -180,7 +180,8 @@
         "rewards": "Ödüller",
         "pantry": "Kiler",
         "inventory": "Envanter",
-        "schedule": "Vardiya planı"
+        "schedule": "Vardiya planı",
+        "insurance": "Sigorta"
     },
     "dashboard": {
         "title": "Genel Bakış",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO girişi bağlandı.",
         "oidc_unlinked": "SSO bağlantısı kaldırıldı.",
         "byAdmin": "Bir yönetici tarafından"
+    },
+    "insurance": {
+        "title": "Sigorta",
+        "add": "Sigorta ekle",
+        "edit": "Sigortayı düzenle",
+        "empty": "Henüz sigorta yok.",
+        "loadError": "Sigortalar yüklenemedi.",
+        "saveFailed": "Sigorta kaydedilemedi.",
+        "deleteFailed": "Sigorta silinemedi.",
+        "deleteConfirm": "Bu sigorta silinsin mi?",
+        "deleted": "Sigorta silindi.",
+        "search": "Poliçe numarası ara",
+        "noResults": "Eşleşen sigorta yok.",
+        "all": "Tümü",
+        "optional": "İsteğe bağlı",
+        "days": "gün",
+        "status": {
+            "expired": "Süresi dolmuş",
+            "expiring": "Yakında dolacak",
+            "valid": "Geçerli",
+            "noEndDate": "Bitiş tarihi yok"
+        },
+        "field": {
+            "name": "Ad",
+            "policyNumber": "Poliçe numarası",
+            "insurer": "Sigorta şirketi",
+            "policyType": "Sigorta türü",
+            "holderName": "Sigorta ettiren",
+            "insuredName": "Sigortalı",
+            "coverageAmount": "Teminat",
+            "premium": "Prim",
+            "paymentFrequency": "Ödeme sıklığı",
+            "startDate": "Başlangıç",
+            "endDate": "Bitiş",
+            "renewalReminderDays": "Hatırlatma günleri",
+            "note": "Not",
+            "document": "Belge",
+            "documentHelp": "Belgeler modülünden belge kimliği"
+        },
+        "filter": {
+            "status": "Durum",
+            "insurer": "Sigorta şirketi",
+            "type": "Sigorta türü"
+        }
     }
 }

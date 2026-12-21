@@ -180,7 +180,8 @@
         "rewards": "Hadiah",
         "pantry": "Persediaan",
         "inventory": "Inventaris",
-        "schedule": "Jadwal shift"
+        "schedule": "Jadwal shift",
+        "insurance": "Asuransi"
     },
     "search": {
         "emptyHint": "Ketik untuk membuka bagian atau membuat sesuatu. Mulai 2 karakter, entri kamu juga ditemukan, bahkan dengan potongan kata.",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "Masuk dengan SSO ditautkan.",
         "oidc_unlinked": "Tautan SSO diputuskan.",
         "byAdmin": "Oleh administrator"
+    },
+    "insurance": {
+        "title": "Asuransi",
+        "add": "Tambah polis",
+        "edit": "Edit polis",
+        "empty": "Belum ada polis.",
+        "loadError": "Gagal memuat polis.",
+        "saveFailed": "Gagal menyimpan polis.",
+        "deleteFailed": "Gagal menghapus polis.",
+        "deleteConfirm": "Hapus polis ini?",
+        "deleted": "Polis dihapus.",
+        "search": "Cari nomor polis",
+        "noResults": "Tidak ada polis yang cocok.",
+        "all": "Semua",
+        "optional": "Opsional",
+        "days": "hari",
+        "status": {
+            "expired": "Kedaluwarsa",
+            "expiring": "Segera berakhir",
+            "valid": "Berlaku",
+            "noEndDate": "Tanpa tanggal akhir"
+        },
+        "field": {
+            "name": "Nama",
+            "policyNumber": "Nomor polis",
+            "insurer": "Perusahaan asuransi",
+            "policyType": "Jenis polis",
+            "holderName": "Pemegang",
+            "insuredName": "Tertanggung",
+            "coverageAmount": "Nilai pertanggungan",
+            "premium": "Premi",
+            "paymentFrequency": "Frekuensi pembayaran",
+            "startDate": "Mulai",
+            "endDate": "Selesai",
+            "renewalReminderDays": "Hari pengingat",
+            "note": "Catatan",
+            "document": "Dokumen",
+            "documentHelp": "ID dokumen dari modul Dokumen"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Perusahaan asuransi",
+            "type": "Jenis polis"
+        }
     }
 }

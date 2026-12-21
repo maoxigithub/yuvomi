@@ -180,7 +180,8 @@
         "rewards": "Ricompense",
         "pantry": "Dispensa",
         "inventory": "Inventario",
-        "schedule": "Turni"
+        "schedule": "Turni",
+        "insurance": "Assicurazione"
     },
     "dashboard": {
         "title": "Panoramica",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "Accesso SSO collegato.",
         "oidc_unlinked": "Collegamento SSO rimosso.",
         "byAdmin": "Da un amministratore"
+    },
+    "insurance": {
+        "title": "Assicurazione",
+        "add": "Aggiungi polizza",
+        "edit": "Modifica polizza",
+        "empty": "Ancora nessuna polizza.",
+        "loadError": "Impossibile caricare le polizze.",
+        "saveFailed": "Impossibile salvare la polizza.",
+        "deleteFailed": "Impossibile eliminare la polizza.",
+        "deleteConfirm": "Eliminare questa polizza?",
+        "deleted": "Polizza eliminata.",
+        "search": "Cerca numero di polizza",
+        "noResults": "Nessuna polizza corrispondente.",
+        "all": "Tutti",
+        "optional": "Facoltativo",
+        "days": "giorni",
+        "status": {
+            "expired": "Scaduta",
+            "expiring": "In scadenza",
+            "valid": "Valida",
+            "noEndDate": "Senza data di fine"
+        },
+        "field": {
+            "name": "Nome",
+            "policyNumber": "Numero di polizza",
+            "insurer": "Assicuratore",
+            "policyType": "Tipo di polizza",
+            "holderName": "Contraente",
+            "insuredName": "Assicurato",
+            "coverageAmount": "Massimale",
+            "premium": "Premio",
+            "paymentFrequency": "Frequenza di pagamento",
+            "startDate": "Inizio",
+            "endDate": "Fine",
+            "renewalReminderDays": "Giorni di avviso",
+            "note": "Nota",
+            "document": "Documento",
+            "documentHelp": "ID documento dal modulo Documenti"
+        },
+        "filter": {
+            "status": "Stato",
+            "insurer": "Assicuratore",
+            "type": "Tipo di polizza"
+        }
     }
 }

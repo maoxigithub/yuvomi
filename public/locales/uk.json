@@ -198,7 +198,8 @@
         "rewards": "Нагороди",
         "pantry": "Запаси",
         "inventory": "Інвентар",
-        "schedule": "Графік змін"
+        "schedule": "Графік змін",
+        "insurance": "Страхування"
     },
     "dashboard": {
         "title": "Огляд",
@@ -7541,5 +7542,49 @@
         "oidc_linked": "Вхід через SSO приєднано.",
         "oidc_unlinked": "Приєднання SSO скасовано.",
         "byAdmin": "Адміністратором"
+    },
+    "insurance": {
+        "title": "Страхування",
+        "add": "Додати поліс",
+        "edit": "Редагувати поліс",
+        "empty": "Полісів ще немає.",
+        "loadError": "Не вдалося завантажити поліси.",
+        "saveFailed": "Не вдалося зберегти поліс.",
+        "deleteFailed": "Не вдалося видалити поліс.",
+        "deleteConfirm": "Видалити цей поліс?",
+        "deleted": "Поліс видалено.",
+        "search": "Пошук номера поліса",
+        "noResults": "Відповідних полісів немає.",
+        "all": "Усі",
+        "optional": "Необов'язково",
+        "days": "дні",
+        "status": {
+            "expired": "Прострочений",
+            "expiring": "Скоро спливає",
+            "valid": "Дійсний",
+            "noEndDate": "Без дати закінчення"
+        },
+        "field": {
+            "name": "Назва",
+            "policyNumber": "Номер поліса",
+            "insurer": "Страховик",
+            "policyType": "Тип поліса",
+            "holderName": "Страхувальник",
+            "insuredName": "Застрахований",
+            "coverageAmount": "Страхова сума",
+            "premium": "Внесок",
+            "paymentFrequency": "Періодичність оплати",
+            "startDate": "Початок",
+            "endDate": "Кінець",
+            "renewalReminderDays": "Дні нагадування",
+            "note": "Нотатка",
+            "document": "Документ",
+            "documentHelp": "ID документа з модуля Документи"
+        },
+        "filter": {
+            "status": "Статус",
+            "insurer": "Страховик",
+            "type": "Тип поліса"
+        }
     }
 }

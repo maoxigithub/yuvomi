@@ -180,7 +180,8 @@
         "rewards": "보상",
         "pantry": "재고",
         "inventory": "소지품",
-        "schedule": "근무표"
+        "schedule": "근무표",
+        "insurance": "보험"
     },
     "search": {
         "emptyHint": "입력해서 영역으로 이동하거나 새로 만드세요. 2자부터는 내 항목도 찾을 수 있고, 단어의 일부로도 됩니다.",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO 로그인을 연결했습니다.",
         "oidc_unlinked": "SSO 연결을 해제했습니다.",
         "byAdmin": "관리자에 의해"
+    },
+    "insurance": {
+        "title": "보험",
+        "add": "보험 추가",
+        "edit": "보험 수정",
+        "empty": "아직 보험이 없습니다.",
+        "loadError": "보험을 불러오지 못했습니다.",
+        "saveFailed": "보험을 저장하지 못했습니다.",
+        "deleteFailed": "보험을 삭제하지 못했습니다.",
+        "deleteConfirm": "이 보험을 삭제할까요?",
+        "deleted": "보험이 삭제되었습니다.",
+        "search": "증권번호 검색",
+        "noResults": "일치하는 보험이 없습니다.",
+        "all": "전체",
+        "optional": "선택",
+        "days": "일",
+        "status": {
+            "expired": "만료됨",
+            "expiring": "곧 만료",
+            "valid": "유효",
+            "noEndDate": "만료일 없음"
+        },
+        "field": {
+            "name": "보험명",
+            "policyNumber": "증권번호",
+            "insurer": "보험사",
+            "policyType": "보험 종류",
+            "holderName": "계약자",
+            "insuredName": "피보험자",
+            "coverageAmount": "보장금액",
+            "premium": "보험료",
+            "paymentFrequency": "납입주기",
+            "startDate": "시작일",
+            "endDate": "종료일",
+            "renewalReminderDays": "갱신 알림 일수",
+            "note": "메모",
+            "document": "서류",
+            "documentHelp": "문서 모듈의 문서 ID"
+        },
+        "filter": {
+            "status": "상태",
+            "insurer": "보험사",
+            "type": "보험 종류"
+        }
     }
 }

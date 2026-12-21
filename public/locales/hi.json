@@ -180,7 +180,8 @@
         "rewards": "पुरस्कार",
         "pantry": "भंडार",
         "inventory": "इन्वेंटरी",
-        "schedule": "शिफ़्ट शेड्यूल"
+        "schedule": "शिफ़्ट शेड्यूल",
+        "insurance": "बीमा"
     },
     "dashboard": {
         "title": "डैशबोर्ड",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO साइन-इन जोड़ा गया।",
         "oidc_unlinked": "SSO का जोड़ हटाया गया।",
         "byAdmin": "व्यवस्थापक द्वारा"
+    },
+    "insurance": {
+        "title": "बीमा",
+        "add": "पॉलिसी जोड़ें",
+        "edit": "पॉलिसी संपादित करें",
+        "empty": "अभी कोई पॉलिसी नहीं।",
+        "loadError": "पॉलिसियाँ लोड नहीं हो सकीं।",
+        "saveFailed": "पॉलिसी सहेजी नहीं जा सकी।",
+        "deleteFailed": "पॉलिसी हटाई नहीं जा सकी।",
+        "deleteConfirm": "यह पॉलिसी हटाएँ?",
+        "deleted": "पॉलिसी हटा दी गई।",
+        "search": "पॉलिसी नंबर खोजें",
+        "noResults": "कोई मेल खाती पॉलिसी नहीं।",
+        "all": "सभी",
+        "optional": "वैकल्पिक",
+        "days": "दिन",
+        "status": {
+            "expired": "समाप्त",
+            "expiring": "जल्द समाप्त",
+            "valid": "वैध",
+            "noEndDate": "कोई अंत तिथि नहीं"
+        },
+        "field": {
+            "name": "नाम",
+            "policyNumber": "पॉलिसी नंबर",
+            "insurer": "बीमा कंपनी",
+            "policyType": "पॉलिसी प्रकार",
+            "holderName": "धारक",
+            "insuredName": "बीमित",
+            "coverageAmount": "कवरेज राशि",
+            "premium": "प्रीमियम",
+            "paymentFrequency": "भुगतान आवृत्ति",
+            "startDate": "प्रारंभ",
+            "endDate": "समाप्ति",
+            "renewalReminderDays": "रिमाइंडर दिन",
+            "note": "नोट",
+            "document": "दस्तावेज़",
+            "documentHelp": "दस्तावेज़ मॉड्यूल से दस्तावेज़ ID"
+        },
+        "filter": {
+            "status": "स्थिति",
+            "insurer": "बीमा कंपनी",
+            "type": "पॉलिसी प्रकार"
+        }
     }
 }

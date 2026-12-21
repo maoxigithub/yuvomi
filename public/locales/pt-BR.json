@@ -180,7 +180,8 @@
         "rewards": "Recompensas",
         "pantry": "Despensa",
         "inventory": "Inventário",
-        "schedule": "Turnos"
+        "schedule": "Turnos",
+        "insurance": "Seguro"
     },
     "dashboard": {
         "title": "Painel",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "Login com SSO vinculado.",
         "oidc_unlinked": "Vínculo com SSO removido.",
         "byAdmin": "Por um administrador"
+    },
+    "insurance": {
+        "title": "Seguro",
+        "add": "Adicionar apólice",
+        "edit": "Editar apólice",
+        "empty": "Ainda não há apólices.",
+        "loadError": "Não foi possível carregar as apólices.",
+        "saveFailed": "Não foi possível salvar a apólice.",
+        "deleteFailed": "Não foi possível excluir a apólice.",
+        "deleteConfirm": "Excluir esta apólice?",
+        "deleted": "Apólice excluída.",
+        "search": "Buscar número da apólice",
+        "noResults": "Nenhuma apólice correspondente.",
+        "all": "Todos",
+        "optional": "Opcional",
+        "days": "dias",
+        "status": {
+            "expired": "Vencida",
+            "expiring": "Vencendo em breve",
+            "valid": "Válida",
+            "noEndDate": "Sem data de término"
+        },
+        "field": {
+            "name": "Nome",
+            "policyNumber": "Número da apólice",
+            "insurer": "Seguradora",
+            "policyType": "Tipo de apólice",
+            "holderName": "Titular",
+            "insuredName": "Segurado",
+            "coverageAmount": "Cobertura",
+            "premium": "Prêmio",
+            "paymentFrequency": "Frequência de pagamento",
+            "startDate": "Início",
+            "endDate": "Fim",
+            "renewalReminderDays": "Dias de aviso",
+            "note": "Nota",
+            "document": "Documento",
+            "documentHelp": "ID do documento do módulo Documentos"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Seguradora",
+            "type": "Tipo de apólice"
+        }
     }
 }

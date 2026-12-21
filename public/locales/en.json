@@ -180,7 +180,8 @@
         "rewards": "Rewards",
         "pantry": "Pantry",
         "inventory": "Inventory",
-        "schedule": "Schedule"
+        "schedule": "Schedule",
+        "insurance": "Insurance"
     },
     "dashboard": {
         "title": "Overview",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO sign-in linked.",
         "oidc_unlinked": "SSO link removed.",
         "byAdmin": "By an administrator"
+    },
+    "insurance": {
+        "title": "Insurance",
+        "add": "Add policy",
+        "edit": "Edit policy",
+        "empty": "No insurance policies yet.",
+        "loadError": "Could not load insurance policies.",
+        "saveFailed": "Could not save the policy.",
+        "deleteFailed": "Could not delete the policy.",
+        "deleteConfirm": "Delete this policy?",
+        "deleted": "Policy deleted.",
+        "search": "Search policy number",
+        "noResults": "No matching policies.",
+        "all": "All",
+        "optional": "Optional",
+        "days": "days",
+        "status": {
+            "expired": "Expired",
+            "expiring": "Expiring soon",
+            "valid": "Valid",
+            "noEndDate": "No end date"
+        },
+        "field": {
+            "name": "Name",
+            "policyNumber": "Policy number",
+            "insurer": "Insurance company",
+            "policyType": "Policy type",
+            "holderName": "Policy holder",
+            "insuredName": "Insured person",
+            "coverageAmount": "Coverage amount",
+            "premium": "Premium",
+            "paymentFrequency": "Payment frequency",
+            "startDate": "Start date",
+            "endDate": "End date",
+            "renewalReminderDays": "Remind days before",
+            "note": "Note",
+            "document": "Document",
+            "documentHelp": "Document ID from the Documents module"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Insurance company",
+            "type": "Policy type"
+        }
     }
 }

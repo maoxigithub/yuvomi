@@ -198,7 +198,8 @@
         "rewards": "Награды",
         "pantry": "Запасы",
         "inventory": "Инвентарь",
-        "schedule": "График смен"
+        "schedule": "График смен",
+        "insurance": "Страхование"
     },
     "dashboard": {
         "title": "Обзор",
@@ -7541,5 +7542,49 @@
         "oidc_linked": "Вход через SSO связан.",
         "oidc_unlinked": "Связь с SSO удалена.",
         "byAdmin": "Администратором"
+    },
+    "insurance": {
+        "title": "Страхование",
+        "add": "Добавить полис",
+        "edit": "Изменить полис",
+        "empty": "Полисов пока нет.",
+        "loadError": "Не удалось загрузить полисы.",
+        "saveFailed": "Не удалось сохранить полис.",
+        "deleteFailed": "Не удалось удалить полис.",
+        "deleteConfirm": "Удалить этот полис?",
+        "deleted": "Полис удалён.",
+        "search": "Поиск номера полиса",
+        "noResults": "Подходящих полисов нет.",
+        "all": "Все",
+        "optional": "Необязательно",
+        "days": "дни",
+        "status": {
+            "expired": "Просрочен",
+            "expiring": "Скоро истекает",
+            "valid": "Действует",
+            "noEndDate": "Без даты окончания"
+        },
+        "field": {
+            "name": "Название",
+            "policyNumber": "Номер полиса",
+            "insurer": "Страховщик",
+            "policyType": "Тип полиса",
+            "holderName": "Страхователь",
+            "insuredName": "Застрахованный",
+            "coverageAmount": "Страховая сумма",
+            "premium": "Взнос",
+            "paymentFrequency": "Периодичность оплаты",
+            "startDate": "Начало",
+            "endDate": "Конец",
+            "renewalReminderDays": "Дни напоминания",
+            "note": "Заметка",
+            "document": "Документ",
+            "documentHelp": "ID документа из модуля Документы"
+        },
+        "filter": {
+            "status": "Статус",
+            "insurer": "Страховщик",
+            "type": "Тип полиса"
+        }
     }
 }

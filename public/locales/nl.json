@@ -180,7 +180,8 @@
         "rewards": "Beloningen",
         "pantry": "Voorraad",
         "inventory": "Inventaris",
-        "schedule": "Dienstrooster"
+        "schedule": "Dienstrooster",
+        "insurance": "Verzekering"
     },
     "dashboard": {
         "title": "Overzicht",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO-aanmelding gekoppeld.",
         "oidc_unlinked": "SSO-koppeling verwijderd.",
         "byAdmin": "Door een beheerder"
+    },
+    "insurance": {
+        "title": "Verzekering",
+        "add": "Polis toevoegen",
+        "edit": "Polis bewerken",
+        "empty": "Nog geen polissen.",
+        "loadError": "Kan polissen niet laden.",
+        "saveFailed": "Kan de polis niet opslaan.",
+        "deleteFailed": "Kan de polis niet verwijderen.",
+        "deleteConfirm": "Deze polis verwijderen?",
+        "deleted": "Polis verwijderd.",
+        "search": "Polisnummer zoeken",
+        "noResults": "Geen overeenkomende polissen.",
+        "all": "Alle",
+        "optional": "Optioneel",
+        "days": "dagen",
+        "status": {
+            "expired": "Verlopen",
+            "expiring": "Bijna verlopen",
+            "valid": "Geldig",
+            "noEndDate": "Geen einddatum"
+        },
+        "field": {
+            "name": "Naam",
+            "policyNumber": "Polisnummer",
+            "insurer": "Verzekeraar",
+            "policyType": "Polissoort",
+            "holderName": "Verzekeringnemer",
+            "insuredName": "Verzekerde",
+            "coverageAmount": "Dekking",
+            "premium": "Premie",
+            "paymentFrequency": "Betaalfrequentie",
+            "startDate": "Start",
+            "endDate": "Einde",
+            "renewalReminderDays": "Dagen herinnering",
+            "note": "Notitie",
+            "document": "Document",
+            "documentHelp": "Document-ID uit de module Documenten"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Verzekeraar",
+            "type": "Polissoort"
+        }
     }
 }

@@ -40,6 +40,7 @@ export const OWNERS = Object.freeze([
   // The fifteen permission modules, in the order of PERMISSION_MODULES.
   'calendar', 'tasks', 'notes', 'contacts', 'meals', 'shopping', 'pantry', 'inventory',
   'budget', 'documents', 'housekeeping', 'waste', 'rewards', 'health', 'schedule',
+  'insurance',
   // The household and the server itself: accounts, schema bookkeeping, sessions, sync
   // settings, the search index, request replay keys.
   'core',
@@ -137,6 +138,7 @@ export const TABLE_OWNERS: Readonly<Record<string, Owner>> = Object.freeze({
   ics_subscription_assignees: 'calendar',
   ics_subscriptions: 'calendar',
   idempotency_keys: 'core', // request replay keys of middleware/idempotency.js
+  insurance_policies: 'insurance',
   inventory_categories: 'inventory',
   inventory_item_dates: 'inventory',
   inventory_item_documents: 'inventory',

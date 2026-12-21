@@ -28,7 +28,7 @@
       "tasks": 10
     },
     "seed_shape": "tasks and events per owner all/private/assignees (all and assignees assigned to one other account via the assignment table, legacy assigned_to NULL); task.admin.private.legacy-assigned-member sets only tasks.assigned_to = member; task.admin.assignees.secondary-member is not seeded because task.admin.assignees already is \"assignment row only\"; event.member.ics-unshared / ics-shared come from two subscriptions of the member; countdown flag on task.member.assignees and event.member.assignees; document expiry (today+10, lead 30 days) on the member's three documents and on document.admin.private; tasks due today, events all-day in two days, budget entries today",
-    "tokens": "minted via POST /auth/api-tokens with subject_user_id = member: {\"token_read\":\"19 scopes, every module read\",\"token_write\":\"19 scopes, every module write\",\"token_unscoped\":\"scopes NULL\"}"
+    "tokens": "minted via POST /auth/api-tokens with subject_user_id = member: {\"token_read\":\"20 scopes, every module read\",\"token_write\":\"20 scopes, every module write\",\"token_unscoped\":\"scopes NULL\"}"
   },
   "cells": {
     "admin": {

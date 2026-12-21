@@ -33,6 +33,7 @@ const SCOPE_MODULES = [
   { key: 'budget',       prefixes: ['budget', 'split-expenses'] },
   { key: 'documents',    prefixes: ['documents'] },
   { key: 'health',       prefixes: ['health'] },
+  { key: 'insurance',    prefixes: ['insurance'] },
   { key: 'rewards',      prefixes: ['rewards'] },
   { key: 'housekeeping', prefixes: ['housekeeping'] },
   { key: 'waste',        prefixes: ['waste'] },

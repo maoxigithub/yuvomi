@@ -180,7 +180,8 @@
         "rewards": "Belöningar",
         "pantry": "Skafferi",
         "inventory": "Inventarier",
-        "schedule": "Skiftschema"
+        "schedule": "Skiftschema",
+        "insurance": "Försäkring"
     },
     "dashboard": {
         "title": "Översikt",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO-inloggning kopplad.",
         "oidc_unlinked": "SSO-koppling borttagen.",
         "byAdmin": "Av en administratör"
+    },
+    "insurance": {
+        "title": "Försäkring",
+        "add": "Lägg till försäkring",
+        "edit": "Redigera försäkring",
+        "empty": "Inga försäkringar ännu.",
+        "loadError": "Kunde inte läsa in försäkringar.",
+        "saveFailed": "Kunde inte spara försäkringen.",
+        "deleteFailed": "Kunde inte ta bort försäkringen.",
+        "deleteConfirm": "Ta bort den här försäkringen?",
+        "deleted": "Försäkringen borttagen.",
+        "search": "Sök försäkringsnummer",
+        "noResults": "Inga matchande försäkringar.",
+        "all": "Alla",
+        "optional": "Valfritt",
+        "days": "dagar",
+        "status": {
+            "expired": "Utgången",
+            "expiring": "Utgår snart",
+            "valid": "Giltig",
+            "noEndDate": "Inget slutdatum"
+        },
+        "field": {
+            "name": "Namn",
+            "policyNumber": "Försäkringsnummer",
+            "insurer": "Försäkringsbolag",
+            "policyType": "Försäkringstyp",
+            "holderName": "Tagare",
+            "insuredName": "Försäkrad",
+            "coverageAmount": "Försäkringsbelopp",
+            "premium": "Premie",
+            "paymentFrequency": "Betalningsfrekvens",
+            "startDate": "Start",
+            "endDate": "Slut",
+            "renewalReminderDays": "Påminnelsedagar",
+            "note": "Anteckning",
+            "document": "Dokument",
+            "documentHelp": "Dokument-ID från modulen Dokument"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Försäkringsbolag",
+            "type": "Försäkringstyp"
+        }
     }
 }

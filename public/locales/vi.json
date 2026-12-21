@@ -180,7 +180,8 @@
         "rewards": "Phần thưởng",
         "pantry": "Kho dự trữ",
         "inventory": "Tài sản",
-        "schedule": "Lịch làm việc"
+        "schedule": "Lịch làm việc",
+        "insurance": "Bảo hiểm"
     },
     "dashboard": {
         "title": "Tổng quan",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "Đã liên kết đăng nhập SSO.",
         "oidc_unlinked": "Đã hủy liên kết SSO.",
         "byAdmin": "Bởi quản trị viên"
+    },
+    "insurance": {
+        "title": "Bảo hiểm",
+        "add": "Thêm hợp đồng",
+        "edit": "Sửa hợp đồng",
+        "empty": "Chưa có hợp đồng nào.",
+        "loadError": "Không tải được hợp đồng.",
+        "saveFailed": "Không lưu được hợp đồng.",
+        "deleteFailed": "Không xóa được hợp đồng.",
+        "deleteConfirm": "Xóa hợp đồng này?",
+        "deleted": "Đã xóa hợp đồng.",
+        "search": "Tìm số hợp đồng",
+        "noResults": "Không có hợp đồng phù hợp.",
+        "all": "Tất cả",
+        "optional": "Tùy chọn",
+        "days": "ngày",
+        "status": {
+            "expired": "Hết hạn",
+            "expiring": "Sắp hết hạn",
+            "valid": "Còn hiệu lực",
+            "noEndDate": "Không có ngày hết hạn"
+        },
+        "field": {
+            "name": "Tên",
+            "policyNumber": "Số hợp đồng",
+            "insurer": "Công ty bảo hiểm",
+            "policyType": "Loại bảo hiểm",
+            "holderName": "Người mua",
+            "insuredName": "Người được bảo hiểm",
+            "coverageAmount": "Số tiền bảo hiểm",
+            "premium": "Phí",
+            "paymentFrequency": "Tần suất thanh toán",
+            "startDate": "Bắt đầu",
+            "endDate": "Kết thúc",
+            "renewalReminderDays": "Số ngày nhắc",
+            "note": "Ghi chú",
+            "document": "Tài liệu",
+            "documentHelp": "ID tài liệu từ mô-đun Tài liệu"
+        },
+        "filter": {
+            "status": "Trạng thái",
+            "insurer": "Công ty bảo hiểm",
+            "type": "Loại bảo hiểm"
+        }
     }
 }

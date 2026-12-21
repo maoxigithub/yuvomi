@@ -32,6 +32,7 @@ export const apiTags = [
       { name: 'Email' },
       { name: 'Notifications' },
       { name: 'Health' },
+      { name: 'Insurance' },
       { name: 'Rewards' },
       { name: 'Schedule' },
       { name: 'Quick links' },

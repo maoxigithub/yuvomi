@@ -1659,7 +1659,7 @@
              in der ersten Zeile. Das Skript hinter dem Hero blendet den Punkt am
              Anfang jeder Zeile aus. -->
         <span class="pi"><span id="gh-stars-proof" data-gh-stars>★ 2.6k</span></span>
-        <span class="pi"><b>20</b> <span data-t="proof_modules">modules</span></span>
+        <span class="pi"><b>21</b> <span data-t="proof_modules">modules</span></span>
         <span class="pi"><b>27</b> <span data-t="proof_langs">languages</span></span>
         <!-- "0 trackers" is the strongest claim on the page for a privacy product and
              stays on phones, where it used to be the one that got dropped. It links
@@ -1796,6 +1796,7 @@
       m_bday_t:'Birthdays', m_bday_d:'Birthday tracker with optional name days, automatic annual calendar events, age display and custom reminders.',
       m_house_t:'Housekeeping', m_house_d:'Manage household staff: schedules, check-in/out, daily or hourly billing, chores and supplies.',
       m_inv_t:'Inventory', m_inv_d:'What you own: brand, model, serial number, storage location, purchase price, warranty and condition, with linked receipts and bookings. Off by default; households turn it on.',
+      m_insurance_t:'Insurance', m_insurance_d:'Household policies: policy number, insurer, policy type, policy holder and insured person, coverage amount, premium, payment frequency, start and end date, a renewal reminder and a document attachment.',
       m_rewards_t:'Rewards', m_rewards_d:'Points on tasks go to whoever did it, with a configurable default for new tasks, a parent-approved catalog, an auditable ledger and pocket money per child.',
       m_recipes_t:'Recipes', m_recipes_d:'Create, duplicate and scale reusable recipes, then pre-fill meal slots or send the ingredients to a shopping list. A self-hosted Mealie or Tandoor instance can be mirrored read-only.',
       m_rem_t:'Reminders', m_rem_d:'Reminders on tasks, events, shifts, subscription renewals, warranties, best-before dates and waste pickups, with an in-app badge, opt-in push notifications and household Gotify, ntfy, webhook or email channels.',
@@ -1936,6 +1937,7 @@
       m_bday_t:'Geburtstage', m_bday_d:'Geburtstags-Tracker mit optionalen Namenstagen, automatischen jährlichen Kalendereinträgen, Altersanzeige und Erinnerungen.',
       m_house_t:'Haushaltshilfe', m_house_d:'Haushaltspersonal verwalten: Pläne, Ein-/Ausstempeln, Tages- oder Stundenabrechnung, Hausarbeiten und Bedarf.',
       m_inv_t:'Inventar', m_inv_d:'Was ihr besitzt: Marke, Modell, Seriennummer, Lagerort, Kaufpreis, Garantie und Zustand, mit verknüpften Belegen und Buchungen. Standardmäßig aus; Haushalte schalten es ein.',
+      m_insurance_t:'Versicherung', m_insurance_d:'Haushaltspolicen: Policennummer, Versicherer, Policeart, Versicherungsnehmer und versicherte Person, Versicherungssumme, Prämie, Zahlungsrhythmus, Beginn und Ablaufdatum, Erneuerungserinnerung und ein Dokumentanhang.',
       m_rewards_t:'Belohnungen', m_rewards_d:'Punkte auf Aufgaben bekommt, wer sie erledigt hat, mit einstellbarem Standardwert für neue Aufgaben, Prämien-Katalog mit Eltern-Freigabe, nachvollziehbarem Punktekonto und Taschengeld je Kind.',
       m_recipes_t:'Rezepte', m_recipes_d:'Wiederverwendbare Rezepte erstellen, duplizieren und skalieren, dann Mahlzeiten vorausfüllen oder die Zutaten auf die Einkaufsliste schicken. Eine selbst gehostete Mealie- oder Tandoor-Instanz lässt sich nur lesend daneben spiegeln.',
       m_rem_t:'Erinnerungen', m_rem_d:'Erinnerungen für Aufgaben, Termine, Schichten, Abo-Verlängerungen, Garantien, Mindesthaltbarkeit und Abfuhrtermine, mit In-App-Badge, optionalen Push-Benachrichtigungen und Gotify-, ntfy-, Webhook- oder E-Mail-Kanälen des Haushalts.',
@@ -2477,7 +2479,10 @@
           <div class="mod-card" style="--m: var(--m-inventory)">
             <h4><span class="mod-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></span><span data-t="m_inv_t">Inventory</span></h4><p data-t="m_inv_d">What you own: brand, model, serial number, storage location, purchase price, warranty and condition, with linked receipts and bookings. Off by default; households turn it on.</p>
           </div>
-          </div>
+
+          <div class="mod-card" style="--m: var(--m-insurance)">
+            <h4><span class="mod-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span data-t="m_insurance_t">Insurance</span></h4><p data-t="m_insurance_d">Household policies: policy number, insurer, policy type, policy holder and insured person, coverage amount, premium, payment frequency, start and end date, a renewal reminder and a document attachment.</p>
+          </div>          </div>
         </div>
       </div>
       <div class="mod-pair">

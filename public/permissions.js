@@ -19,6 +19,7 @@
 // Nav-Module (dashboard, settings) sind nie gesperrt. third-party-{id} ist
 // gated nur wenn das Modul permissionModuleKey deklariert hat und
 // setExtensionNavMap die Karte injiziert hat — sonst fail-open wie zuvor.
+/** @type {Readonly<Record<string, string>>} */
 const NAV_TO_MODULE = Object.freeze({
   calendar: 'calendar',
   schedule: 'schedule',
@@ -37,6 +38,7 @@ const NAV_TO_MODULE = Object.freeze({
   waste: 'waste',
   rewards: 'rewards',
   health: 'health',
+  insurance: 'insurance',
 });
 
 /** third-party-{id} → ext:{id} */

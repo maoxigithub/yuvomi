@@ -190,6 +190,7 @@ const REMINDER_ORIGINS = {
   fasting_goal:            { accent: 'var(--module-health)',    icon: 'timer',         labelKey: 'health.fasting.title', url: '/health/fasting' },
   fasting_next_start:      { accent: 'var(--module-health)',    icon: 'timer',         labelKey: 'health.fasting.title', url: '/health/fasting' },
   medication_expiry:       { accent: 'var(--module-health)',    icon: 'pill',          labelKey: 'health.tabs.meds', url: '/health/meds' },
+  insurance_expiry:        { accent: 'var(--module-insurance)', icon: 'shield',        labelKey: 'nav.insurance', url: '/insurance' },
   // Keine Erinnerung, sondern eine Meldung (#1912): der Toast traegt deshalb
   // den Namen des Moduls statt "Erinnerung" (`toastTitleKey`). Das Ziel setzt
   // der Server (`target_url`, die Liste, auf die der Artikel zurueckging).

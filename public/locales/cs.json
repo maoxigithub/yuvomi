@@ -189,7 +189,8 @@
         "rewards": "Odměny",
         "pantry": "Spíž",
         "inventory": "Inventář",
-        "schedule": "Rozpis směn"
+        "schedule": "Rozpis směn",
+        "insurance": "Pojištění"
     },
     "dashboard": {
         "title": "Přehled",
@@ -7380,5 +7381,49 @@
         "oidc_linked": "Přihlášení přes SSO propojeno.",
         "oidc_unlinked": "Propojení SSO zrušeno.",
         "byAdmin": "Správcem"
+    },
+    "insurance": {
+        "title": "Pojištění",
+        "add": "Přidat pojistku",
+        "edit": "Upravit pojistku",
+        "empty": "Zatím žádné pojistky.",
+        "loadError": "Pojistky se nepodařilo načíst.",
+        "saveFailed": "Pojistku se nepodařilo uložit.",
+        "deleteFailed": "Pojistku se nepodařilo smazat.",
+        "deleteConfirm": "Smazat tuto pojistku?",
+        "deleted": "Pojistka smazána.",
+        "search": "Hledat číslo pojistky",
+        "noResults": "Žádné odpovídající pojistky.",
+        "all": "Vše",
+        "optional": "Nepovinné",
+        "days": "dny",
+        "status": {
+            "expired": "Prošlá",
+            "expiring": "Blíží se konec",
+            "valid": "Platná",
+            "noEndDate": "Bez data konce"
+        },
+        "field": {
+            "name": "Název",
+            "policyNumber": "Číslo pojistky",
+            "insurer": "Pojišťovna",
+            "policyType": "Typ pojistky",
+            "holderName": "Pojistník",
+            "insuredName": "Pojištěný",
+            "coverageAmount": "Krytí",
+            "premium": "Pojistné",
+            "paymentFrequency": "Frekvence plateb",
+            "startDate": "Začátek",
+            "endDate": "Konec",
+            "renewalReminderDays": "Dny upozornění",
+            "note": "Poznámka",
+            "document": "Dokument",
+            "documentHelp": "ID dokumentu z modulu Dokumenty"
+        },
+        "filter": {
+            "status": "Stav",
+            "insurer": "Pojišťovna",
+            "type": "Typ pojistky"
+        }
     }
 }

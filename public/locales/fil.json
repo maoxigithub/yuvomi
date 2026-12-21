@@ -180,7 +180,8 @@
         "rewards": "Mga Gantimpala",
         "pantry": "Paminggalan",
         "inventory": "Imbentaryo",
-        "schedule": "Iskedyul ng shift"
+        "schedule": "Iskedyul ng shift",
+        "insurance": "Seguro"
     },
     "search": {
         "emptyHint": "Mag-type para pumunta sa isang bahagi o gumawa ng bago. Mula 2 karakter, makikita mo rin ang iyong mga entry, pati sa bahagi ng salita.",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "Naka-link ang pag-sign in sa SSO.",
         "oidc_unlinked": "Naalis ang link ng SSO.",
         "byAdmin": "Ng isang administrator"
+    },
+    "insurance": {
+        "title": "Seguro",
+        "add": "Magdagdag ng polisa",
+        "edit": "I-edit ang polisa",
+        "empty": "Wala pang polisa.",
+        "loadError": "Hindi ma-load ang mga polisa.",
+        "saveFailed": "Hindi ma-save ang polisa.",
+        "deleteFailed": "Hindi ma-delete ang polisa.",
+        "deleteConfirm": "Tanggalin ang polisang ito?",
+        "deleted": "Natanggal ang polisa.",
+        "search": "Maghanap ng numero ng polisa",
+        "noResults": "Walang tugmang polisa.",
+        "all": "Lahat",
+        "optional": "Opsyonal",
+        "days": "araw",
+        "status": {
+            "expired": "Expired",
+            "expiring": "Malapit nang mag-expire",
+            "valid": "Valid",
+            "noEndDate": "Walang petsa ng pagtatapos"
+        },
+        "field": {
+            "name": "Pangalan",
+            "policyNumber": "Numero ng polisa",
+            "insurer": "Kumpanya ng seguro",
+            "policyType": "Uri ng polisa",
+            "holderName": "May-hawak",
+            "insuredName": "Seguruhan",
+            "coverageAmount": "Saklaw",
+            "premium": "Premyo",
+            "paymentFrequency": "Dalasan ng bayad",
+            "startDate": "Simula",
+            "endDate": "Katapusan",
+            "renewalReminderDays": "Mga araw ng paalala",
+            "note": "Talaan",
+            "document": "Dokumento",
+            "documentHelp": "ID ng dokumento mula sa module ng Dokumento"
+        },
+        "filter": {
+            "status": "Katayuan",
+            "insurer": "Kumpanya ng seguro",
+            "type": "Uri ng polisa"
+        }
     }
 }

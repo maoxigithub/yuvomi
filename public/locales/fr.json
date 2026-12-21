@@ -180,7 +180,8 @@
         "rewards": "Récompenses",
         "pantry": "Réserve",
         "inventory": "Inventaire",
-        "schedule": "Planning"
+        "schedule": "Planning",
+        "insurance": "Assurance"
     },
     "dashboard": {
         "title": "Accueil",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "Connexion SSO associée.",
         "oidc_unlinked": "Association SSO supprimée.",
         "byAdmin": "Par un administrateur"
+    },
+    "insurance": {
+        "title": "Assurance",
+        "add": "Ajouter une police",
+        "edit": "Modifier la police",
+        "empty": "Aucune police pour l'instant.",
+        "loadError": "Impossible de charger les polices.",
+        "saveFailed": "Impossible d'enregistrer la police.",
+        "deleteFailed": "Impossible de supprimer la police.",
+        "deleteConfirm": "Supprimer cette police ?",
+        "deleted": "Police supprimée.",
+        "search": "Rechercher un numéro de police",
+        "noResults": "Aucune police correspondante.",
+        "all": "Tout",
+        "optional": "Facultatif",
+        "days": "jours",
+        "status": {
+            "expired": "Expiré",
+            "expiring": "Bientôt expiré",
+            "valid": "Valide",
+            "noEndDate": "Sans date de fin"
+        },
+        "field": {
+            "name": "Nom",
+            "policyNumber": "Numéro de police",
+            "insurer": "Assureur",
+            "policyType": "Type de police",
+            "holderName": "Souscripteur",
+            "insuredName": "Assuré",
+            "coverageAmount": "Montant garanti",
+            "premium": "Prime",
+            "paymentFrequency": "Fréquence de paiement",
+            "startDate": "Début",
+            "endDate": "Fin",
+            "renewalReminderDays": "Jours de rappel",
+            "note": "Note",
+            "document": "Document",
+            "documentHelp": "ID de document du module Documents"
+        },
+        "filter": {
+            "status": "Statut",
+            "insurer": "Assureur",
+            "type": "Type de police"
+        }
     }
 }

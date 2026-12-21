@@ -55,6 +55,7 @@ export { filterVisible, rowVisible, visibleWhere } from './rows/index.ts';
 export { canEditQuickLink } from './rows/quick-links.ts';
 export { normalizeVisibility, VISIBILITY_VALUES } from './rows/assignees.ts';
 export { categoryVisibleTo } from './rows/notes.ts';
+export { insuranceVisibleWhere, insuranceRowVisible, insuranceVisibilityValue } from './rows/insurance.ts';
 export { icsSubscriptionSharedWhere } from './rows/ics-subscriptions.ts';
 export {
   asksHouseholdAudience,

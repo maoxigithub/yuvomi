@@ -207,7 +207,8 @@
         "rewards": "المكافآت",
         "pantry": "المؤن",
         "inventory": "المقتنيات",
-        "schedule": "جدول المناوبات"
+        "schedule": "جدول المناوبات",
+        "insurance": "تأمين"
     },
     "dashboard": {
         "title": "لوحة التحكم",
@@ -7719,5 +7720,49 @@
         "oidc_linked": "تم ربط تسجيل الدخول عبر SSO.",
         "oidc_unlinked": "تم إلغاء ربط SSO.",
         "byAdmin": "بواسطة مسؤول"
+    },
+    "insurance": {
+        "title": "تأمين",
+        "add": "إضافة وثيقة",
+        "edit": "تعديل الوثيقة",
+        "empty": "لا توجد وثائق تأمين بعد.",
+        "loadError": "تعذر تحميل الوثائق.",
+        "saveFailed": "تعذر حفظ الوثيقة.",
+        "deleteFailed": "تعذر حذف الوثيقة.",
+        "deleteConfirm": "حذف هذه الوثيقة؟",
+        "deleted": "تم حذف الوثيقة.",
+        "search": "البحث برقم الوثيقة",
+        "noResults": "لا توجد وثائق مطابقة.",
+        "all": "الكل",
+        "optional": "اختياري",
+        "days": "أيام",
+        "status": {
+            "expired": "منتهية",
+            "expiring": "تنتهي قريباً",
+            "valid": "سارية",
+            "noEndDate": "بلا تاريخ انتهاء"
+        },
+        "field": {
+            "name": "الاسم",
+            "policyNumber": "رقم الوثيقة",
+            "insurer": "شركة التأمين",
+            "policyType": "نوع التأمين",
+            "holderName": "حامل الوثيقة",
+            "insuredName": "المؤمَّن له",
+            "coverageAmount": "مبلغ التغطية",
+            "premium": "القسط",
+            "paymentFrequency": "دورية السداد",
+            "startDate": "البداية",
+            "endDate": "النهاية",
+            "renewalReminderDays": "أيام التذكير",
+            "note": "ملاحظة",
+            "document": "مستند",
+            "documentHelp": "معرّف المستند من وحدة المستندات"
+        },
+        "filter": {
+            "status": "الحالة",
+            "insurer": "شركة التأمين",
+            "type": "نوع التأمين"
+        }
     }
 }

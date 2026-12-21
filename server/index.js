@@ -101,6 +101,7 @@ import pushRouter from './routes/push.js';
 import emailRouter from './routes/email.js';
 import notificationsRouter from './routes/notifications.js';
 import healthRouter from './routes/health.js';
+import insuranceRouter from './routes/insurance.js';
 import rewardsRouter from './routes/rewards.js';
 import permissionsRouter from './routes/permissions.js';
 import changelogRouter from './routes/changelog.js';
@@ -766,6 +767,7 @@ app.use('/api/v1/push', pushRouter);
 app.use('/api/v1/email', emailRouter);
 app.use('/api/v1/notifications', notificationsRouter);
 app.use('/api/v1/health', healthRouter);
+app.use('/api/v1/insurance', insuranceRouter);
 app.use('/api/v1/rewards', rewardsRouter);
 // The specific /schedule/* prefixes must mount before the general /schedule
 // router: schedule.js has no first-segment param route today, so a request

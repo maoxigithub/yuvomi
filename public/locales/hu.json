@@ -180,7 +180,8 @@
         "rewards": "Jutalmak",
         "pantry": "Készlet",
         "inventory": "Leltár",
-        "schedule": "Műszakbeosztás"
+        "schedule": "Műszakbeosztás",
+        "insurance": "Biztosítás"
     },
     "dashboard": {
         "title": "Áttekintés",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO-bejelentkezés összekötve.",
         "oidc_unlinked": "SSO-összekötés megszüntetve.",
         "byAdmin": "Rendszergazda által"
+    },
+    "insurance": {
+        "title": "Biztosítás",
+        "add": "Biztosítás hozzáadása",
+        "edit": "Biztosítás szerkesztése",
+        "empty": "Még nincs biztosítás.",
+        "loadError": "Nem sikerült a biztosítások betöltése.",
+        "saveFailed": "Nem sikerült menteni a biztosítást.",
+        "deleteFailed": "Nem sikerült törölni a biztosítást.",
+        "deleteConfirm": "Törli ezt a biztosítást?",
+        "deleted": "Biztosítás törölve.",
+        "search": "Biztosítási szám keresése",
+        "noResults": "Nincs találat.",
+        "all": "Mind",
+        "optional": "Opcionális",
+        "days": "nap",
+        "status": {
+            "expired": "Lejárt",
+            "expiring": "Hamarosan lejár",
+            "valid": "Érvényes",
+            "noEndDate": "Nincs lejárati dátum"
+        },
+        "field": {
+            "name": "Név",
+            "policyNumber": "Biztosítási szám",
+            "insurer": "Biztosító",
+            "policyType": "Biztosítás típusa",
+            "holderName": "Szerződő",
+            "insuredName": "Biztosított",
+            "coverageAmount": "Fedezet",
+            "premium": "Díj",
+            "paymentFrequency": "Fizetési gyakoriság",
+            "startDate": "Kezdés",
+            "endDate": "Vége",
+            "renewalReminderDays": "Figyelmeztetési napok",
+            "note": "Megjegyzés",
+            "document": "Dokumentum",
+            "documentHelp": "Dokumentumazonosító a Dokumentumok modulból"
+        },
+        "filter": {
+            "status": "Állapot",
+            "insurer": "Biztosító",
+            "type": "Biztosítás típusa"
+        }
     }
 }

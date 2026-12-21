@@ -230,7 +230,7 @@ test('#2406: Standardfarben sind aus tokens.css berechnet, nicht als Konstante k
 test('#2406: jede eingebaute Modulfarbe loest sich je Theme aus tokens.css auf', () => {
   const maps = overrides.themeDeclarations(tokenRules());
   const defaults = overrides.builtinModuleColors(maps);
-  assert.equal(overrides.BUILTIN_COLOR_MODULES.length, 15);
+  assert.equal(overrides.BUILTIN_COLOR_MODULES.length, 16);
   for (const id of overrides.BUILTIN_COLOR_MODULES) {
     assert.match(defaults[id]?.light ?? '', /^#[0-9a-fA-F]{6}$/, `${id} hell`);
     assert.match(defaults[id]?.dark ?? '', /^#[0-9a-fA-F]{6}$/, `${id} dunkel`);

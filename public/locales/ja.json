@@ -180,7 +180,8 @@
         "rewards": "ごほうび",
         "pantry": "在庫",
         "inventory": "持ち物",
-        "schedule": "シフト表"
+        "schedule": "シフト表",
+        "insurance": "保険"
     },
     "dashboard": {
         "title": "ダッシュボード",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO サインインを連携しました。",
         "oidc_unlinked": "SSO の連携を解除しました。",
         "byAdmin": "管理者による"
+    },
+    "insurance": {
+        "title": "保険",
+        "add": "保険を追加",
+        "edit": "保険を編集",
+        "empty": "保険証券はまだありません。",
+        "loadError": "保険証券を読み込めませんでした。",
+        "saveFailed": "保険証券を保存できませんでした。",
+        "deleteFailed": "保険証券を削除できませんでした。",
+        "deleteConfirm": "この保険証券を削除しますか？",
+        "deleted": "保険証券を削除しました。",
+        "search": "保険証券番号を検索",
+        "noResults": "一致する保険証券はありません。",
+        "all": "すべて",
+        "optional": "任意",
+        "days": "日",
+        "status": {
+            "expired": "期限切れ",
+            "expiring": "まもなく期限",
+            "valid": "有効",
+            "noEndDate": "期限なし"
+        },
+        "field": {
+            "name": "保険名",
+            "policyNumber": "保険番号",
+            "insurer": "保険会社",
+            "policyType": "種類",
+            "holderName": "契約者",
+            "insuredName": "被保険者",
+            "coverageAmount": "保険金額",
+            "premium": "保険料",
+            "paymentFrequency": "支払頻度",
+            "startDate": "開始日",
+            "endDate": "終了日",
+            "renewalReminderDays": "更新リマインダー日数",
+            "note": "メモ",
+            "document": "書類",
+            "documentHelp": "書類モジュールの書類 ID"
+        },
+        "filter": {
+            "status": "ステータス",
+            "insurer": "保険会社",
+            "type": "種類"
+        }
     }
 }

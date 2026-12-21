@@ -180,7 +180,8 @@
         "rewards": "پاداش‌ها",
         "pantry": "انبار",
         "inventory": "اموال",
-        "schedule": "برنامه شیفت"
+        "schedule": "برنامه شیفت",
+        "insurance": "بیمه"
     },
     "search": {
         "emptyHint": "بنویس تا به یک بخش بروی یا چیزی بسازی. از ۲ نویسه به بعد ورودی‌هایت را هم پیدا می‌کنی، حتی با بخشی از واژه.",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "ورود با SSO پیوند شد.",
         "oidc_unlinked": "پیوند SSO حذف شد.",
         "byAdmin": "توسط مدیر"
+    },
+    "insurance": {
+        "title": "بیمه",
+        "add": "افزودن بیمه‌نامه",
+        "edit": "ویرایش بیمه‌نامه",
+        "empty": "هنوز بیمه‌نامه‌ای نیست.",
+        "loadError": "بارگذاری بیمه‌نامه‌ها ناموفق بود.",
+        "saveFailed": "ذخیره بیمه‌نامه ناموفق بود.",
+        "deleteFailed": "حذف بیمه‌نامه ناموفق بود.",
+        "deleteConfirm": "این بیمه‌نامه حذف شود؟",
+        "deleted": "بیمه‌نامه حذف شد.",
+        "search": "جستجوی شماره بیمه‌نامه",
+        "noResults": "بیمه‌نامه مطابقی نیست.",
+        "all": "همه",
+        "optional": "اختیاری",
+        "days": "روز",
+        "status": {
+            "expired": "منقضی",
+            "expiring": "به‌زودی منقضی",
+            "valid": "معتبر",
+            "noEndDate": "بدون تاریخ پایان"
+        },
+        "field": {
+            "name": "نام",
+            "policyNumber": "شماره بیمه‌نامه",
+            "insurer": "شرکت بیمه",
+            "policyType": "نوع بیمه",
+            "holderName": "بیمه‌گذار",
+            "insuredName": "بیمه‌شده",
+            "coverageAmount": "مبلغ پوشش",
+            "premium": "حق بیمه",
+            "paymentFrequency": "دوره پرداخت",
+            "startDate": "شروع",
+            "endDate": "پایان",
+            "renewalReminderDays": "روزهای یادآوری",
+            "note": "یادداشت",
+            "document": "سند",
+            "documentHelp": "شناسه سند از ماژول اسناد"
+        },
+        "filter": {
+            "status": "وضعیت",
+            "insurer": "شرکت بیمه",
+            "type": "نوع بیمه"
+        }
     }
 }

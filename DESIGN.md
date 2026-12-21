@@ -1903,6 +1903,7 @@ Kernseite fuehrt es. Die Zuordnung aller Seiten:
 | `schedule.js` Schichtplan | Flaeche | `full` |
 | `budget.js` Budget | Flaeche | `reading` mit eigener Bahn; Statistik und Plan sind seine Reiter (`budget/stats.ts`, `budget/plans.ts`) |
 | `subscriptions.js` Abos | Flaeche | `full` |
+| `insurance.js` Versicherungen | Lesemass | `reading` |
 
 **Einstellungen (R10, 2026-09-27).** Drei Bereiche: Konto (fuer alle), Haushalt (Admin) und
 Module. Je Modul EIN Blatt wie Apples "Einstellungen > App": oben eine Statuszeile (Zustand

@@ -31,6 +31,7 @@ import { modulesPaths } from './modules.js';
 import { pushPaths } from './push.js';
 import { notificationsPaths } from './notifications.js';
 import { healthPaths } from './health.js';
+import { insurancePaths } from './insurance.js';
 import { schedulePaths } from './schedule.js';
 import { quickLinksPaths } from './quicklinks.js';
 import { screensaverPaths } from './screensaver.js';
@@ -72,6 +73,7 @@ export function buildPaths() {
     ...pushPaths(),
     ...notificationsPaths(),
     ...healthPaths(),
+    ...insurancePaths(),
     ...schedulePaths(),
     ...quickLinksPaths(),
     ...screensaverPaths(),

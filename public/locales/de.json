@@ -180,7 +180,8 @@
         "rewards": "Belohnungen",
         "pantry": "Vorrat",
         "inventory": "Inventar",
-        "schedule": "Schichtplan"
+        "schedule": "Schichtplan",
+        "insurance": "Versicherung"
     },
     "search": {
         "emptyHint": "Tippe, um zu einem Bereich zu springen oder etwas anzulegen. Ab 2 Zeichen findest du auch deine Einträge, sogar über Wortteile.",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO-Anmeldung verknüpft.",
         "oidc_unlinked": "SSO-Verknüpfung gelöst.",
         "byAdmin": "Durch einen Administrator"
+    },
+    "insurance": {
+        "title": "Versicherung",
+        "add": "Police hinzufügen",
+        "edit": "Police bearbeiten",
+        "empty": "Noch keine Policen.",
+        "loadError": "Policen konnten nicht geladen werden.",
+        "saveFailed": "Die Police konnte nicht gespeichert werden.",
+        "deleteFailed": "Die Police konnte nicht gelöscht werden.",
+        "deleteConfirm": "Diese Police löschen?",
+        "deleted": "Police gelöscht.",
+        "search": "Policennummer suchen",
+        "noResults": "Keine passenden Policen.",
+        "all": "Alle",
+        "optional": "Optional",
+        "days": "Tage",
+        "status": {
+            "expired": "Abgelaufen",
+            "expiring": "Bald fällig",
+            "valid": "Gültig",
+            "noEndDate": "Kein Enddatum"
+        },
+        "field": {
+            "name": "Name",
+            "policyNumber": "Policennummer",
+            "insurer": "Versicherung",
+            "policyType": "Policeart",
+            "holderName": "Versicherungsnehmer",
+            "insuredName": "Versicherte Person",
+            "coverageAmount": "Versicherungssumme",
+            "premium": "Prämie",
+            "paymentFrequency": "Zahlungsrhythmus",
+            "startDate": "Beginn",
+            "endDate": "Ablaufdatum",
+            "renewalReminderDays": "Erinnerung Tage vorher",
+            "note": "Notiz",
+            "document": "Dokument",
+            "documentHelp": "Dokument-ID aus dem Dokumenten-Modul"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Versicherung",
+            "type": "Policeart"
+        }
     }
 }

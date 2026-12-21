@@ -180,7 +180,8 @@
         "rewards": "Belønninger",
         "pantry": "Spiskammer",
         "inventory": "Inventar",
-        "schedule": "Planlegging"
+        "schedule": "Planlegging",
+        "insurance": "Forsikring"
     },
     "dashboard": {
         "title": "Oversikt",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "SSO-pålogging koblet til.",
         "oidc_unlinked": "SSO-kobling fjernet.",
         "byAdmin": "Av en administrator"
+    },
+    "insurance": {
+        "title": "Forsikring",
+        "add": "Legg til polise",
+        "edit": "Rediger polise",
+        "empty": "Ingen forsikringspolise ennå.",
+        "loadError": "Kunne ikke laste forsikringspolisene.",
+        "saveFailed": "Kunne ikke lagre polisen.",
+        "deleteFailed": "Kunne ikke slette polisen.",
+        "deleteConfirm": "Slette denne polisen?",
+        "deleted": "Polisen er slettet.",
+        "search": "Søk etter polisenummer",
+        "noResults": "Ingen treff.",
+        "all": "Alle",
+        "optional": "Valgfritt",
+        "days": "dager",
+        "status": {
+            "expired": "Utløpt",
+            "expiring": "Utløper snart",
+            "valid": "Gyldig",
+            "noEndDate": "Ingen sluttdato"
+        },
+        "field": {
+            "name": "Navn",
+            "policyNumber": "Polisenummer",
+            "insurer": "Forsikringsselskap",
+            "policyType": "Polisetype",
+            "holderName": "Forsikringstaker",
+            "insuredName": "Forsikret",
+            "coverageAmount": "Forsikringsbeløp",
+            "premium": "Premie",
+            "paymentFrequency": "Betalingsfrekvens",
+            "startDate": "Start",
+            "endDate": "Slutt",
+            "renewalReminderDays": "Påminnelsesdager",
+            "note": "Notat",
+            "document": "Dokument",
+            "documentHelp": "Dokument-ID fra modulen Dokumenter"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Forsikringsselskap",
+            "type": "Polisetype"
+        }
     }
 }

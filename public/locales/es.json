@@ -180,7 +180,8 @@
         "rewards": "Recompensas",
         "pantry": "Despensa",
         "inventory": "Inventario",
-        "schedule": "Turnos"
+        "schedule": "Turnos",
+        "insurance": "Seguro"
     },
     "dashboard": {
         "title": "Inicio",
@@ -7189,5 +7190,49 @@
         "oidc_linked": "Inicio de sesión con SSO vinculado.",
         "oidc_unlinked": "Vínculo de SSO eliminado.",
         "byAdmin": "Por un administrador"
+    },
+    "insurance": {
+        "title": "Seguro",
+        "add": "Añadir póliza",
+        "edit": "Editar póliza",
+        "empty": "Aún no hay pólizas.",
+        "loadError": "No se pudieron cargar las pólizas.",
+        "saveFailed": "No se pudo guardar la póliza.",
+        "deleteFailed": "No se pudo eliminar la póliza.",
+        "deleteConfirm": "¿Eliminar esta póliza?",
+        "deleted": "Póliza eliminada.",
+        "search": "Buscar número de póliza",
+        "noResults": "No hay pólizas coincidentes.",
+        "all": "Todos",
+        "optional": "Opcional",
+        "days": "días",
+        "status": {
+            "expired": "Caducada",
+            "expiring": "Próxima a caducar",
+            "valid": "Vigente",
+            "noEndDate": "Sin fecha de fin"
+        },
+        "field": {
+            "name": "Nombre",
+            "policyNumber": "Número de póliza",
+            "insurer": "Aseguradora",
+            "policyType": "Tipo de póliza",
+            "holderName": "Tomador",
+            "insuredName": "Asegurado",
+            "coverageAmount": "Cobertura",
+            "premium": "Prima",
+            "paymentFrequency": "Frecuencia de pago",
+            "startDate": "Inicio",
+            "endDate": "Fin",
+            "renewalReminderDays": "Días de aviso",
+            "note": "Nota",
+            "document": "Documento",
+            "documentHelp": "ID de documento del módulo Documentos"
+        },
+        "filter": {
+            "status": "Estado",
+            "insurer": "Aseguradora",
+            "type": "Tipo de póliza"
+        }
     }
 }

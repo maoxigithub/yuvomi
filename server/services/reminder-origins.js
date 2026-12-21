@@ -43,6 +43,7 @@ export const ORIGIN_MODULE = Object.freeze({
   fasting_goal:           'health',
   fasting_next_start:     'health',
   medication_expiry:      'health',
+  insurance_expiry:       'insurance',
   shopping_move_returned: 'shopping',
 });
 

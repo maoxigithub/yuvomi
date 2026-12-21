@@ -1,3 +1,4 @@
+/** @type {Record<string, string>} */
 const BUDGET_CATEGORY_LABEL_KEYS = {
   income: 'budget.categoryIncome',
   housing: 'budget.categoryHousing',
