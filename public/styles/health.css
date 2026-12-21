@@ -1346,6 +1346,15 @@ button.health-med-card:hover {
   color: var(--color-text-secondary);
 }
 
+.health-med-card__expiry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
 .health-med-card__stock {
   display: flex;
   flex-wrap: wrap;

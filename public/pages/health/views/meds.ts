@@ -10,7 +10,7 @@ import { draw, foreign, type Markup } from '/utils/lit-draw.ts';
 import { addLocalDays, todayKey } from '/shared/date.js';
 import { installPopoverMenus } from '/utils/popover-menu.js';
 import { personSwitcherMarkup } from '/utils/health-person-switcher.js';
-import { refillState } from '/utils/health-meds.js';
+import { expiryState, refillState } from '/utils/health-meds.js';
 import { emptyHintHTML } from '/utils/empty-state.js';
 import { healthState, healthHooks } from '../state.ts';
 import type { MedicationRow, MedicationScheduleRow, MedicationLogRow } from '../types.ts';
@@ -220,8 +220,25 @@ export function medListMarkup() {
 
 export function medCardMarkup(med: MedicationRow) {
   const rf = refillState(med);
+  const ex = expiryState(med);
   const subtitle = [med.dosage_text, med.form].filter(Boolean).join(' · ');
   const own = canEditFor(meds.personId, meds.meId);
+
+  const expiryChip = ex?.state === 'expired'
+    ? html`<span class="doc-badge doc-badge--unavailable">${t('pantry.filterExpired')}</span>`
+    : ex?.state === 'expiring'
+      ? html`<span class="doc-badge doc-badge--expiring">${t('pantry.filterSoon')}</span>`
+      : ex
+        ? html`<span class="tag">${t('health.labs.flag.normal')}</span>`
+        : nothing;
+  const expiry = ex
+    ? html`
+      <div class="health-med-card__expiry">
+        <i data-lucide="calendar-clock" aria-hidden="true"></i>
+        <span>${t('documents.expiryValidUntil', { date: med.expires_on })}</span>
+        ${expiryChip}
+      </div>`
+    : nothing;
 
   const badges = [];
   if (!med.active) badges.push(html`<span class="tag health-med-badge--muted">${t('health.meds.badge.inactive')}</span>`);
@@ -247,6 +264,7 @@ export function medCardMarkup(med: MedicationRow) {
         <span class="health-med-card__badges">${badges}</span>
       </div>
       ${subtitle ? html`<div class="health-med-card__sub">${subtitle}</div>` : nothing}
+      ${expiry}
       ${stock}`;
   // Zwei Vorlagen statt eines gebundenen Tag-Namens (LIT-BINDING): mit Recht ein Knopf, sonst ein Block.
   return own

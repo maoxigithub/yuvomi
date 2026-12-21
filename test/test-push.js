@@ -60,6 +60,8 @@ function makeDb() {
     CREATE TABLE family_documents (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL,
       expires_at TEXT, created_by INTEGER, visibility TEXT NOT NULL DEFAULT 'family');
     CREATE TABLE family_document_access (document_id INTEGER NOT NULL, user_id INTEGER NOT NULL);
+    -- Minimal, nur genug fuer den 'medication_expiry'-Zweig in processDueNotifications().
+    CREATE TABLE medications (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, expires_on TEXT);
     -- Minimal, nur genug fuer den 'health_prevention_due'-Zweig in
     -- processDueNotifications() UND fuer syncAllPreventionReminders() -
     -- ohne diese zwei Tabellen scheitert schon die Sync-Abfrage mit "no such

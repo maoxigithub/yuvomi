@@ -76,6 +76,7 @@ const REMINDER_SHEET_ORIGINS = {
   inventory_tracked_date: { module: 'inventory',                     tone: 'inventory', icon: MODULE_ICON.inventory, route: '/inventory' },
   document_expiry:        { module: 'documents',                     tone: 'documents', icon: MODULE_ICON.documents, route: '/documents' },
   health_prevention_due:  { module: 'health',    widget: 'health',   tone: 'health',    icon: MODULE_ICON.health,    route: '/health' },
+  medication_expiry:      { module: 'health',    widget: 'health',   tone: 'health',    icon: MODULE_ICON.health,    route: '/health/meds' },
 };
 
 function openDoseCount(health) {

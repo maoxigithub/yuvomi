@@ -211,6 +211,7 @@ export const HOUSEHOLD_CHANNEL_POLICY: Readonly<Record<string, string>> = Object
   health_prevention_due: 'personal',
   fasting_goal:          'personal',
   fasting_next_start:    'personal',
+  medication_expiry:     'personal',
   // Die Meldung gehoert der Person, die verschoben hat (#1912).
   shopping_move_returned: 'personal',
   schedule_entry:        'personal',

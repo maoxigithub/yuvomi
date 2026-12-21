@@ -19,6 +19,8 @@ const {
   computeDueDoses,
   computeAdherence,
   refillState,
+  expiryState,
+  MED_EXPIRY_DEFAULT_DAYS,
   parseLogInstant,
   toLocalStamp,
   prnDoseState,
@@ -897,4 +899,26 @@ test('randomIdempotencyKey: 32 Hex-Zeichen, ohne randomUUID (plain HTTP im Heimn
   const a = randomIdempotencyKey();
   assert.match(a, /^[0-9a-f]{32}$/);
   assert.notEqual(a, randomIdempotencyKey());
+});
+
+// --------------------------------------------------------
+// expiryState (FR-01)
+// --------------------------------------------------------
+
+test('expiryState: ohne expires_on null, sonst expired/expiring/valid', () => {
+  assert.equal(expiryState({ expires_on: null }, '2026-06-15'), null);
+  assert.equal(expiryState({}, '2026-06-15'), null);
+  assert.equal(expiryState({ expires_on: '2026-06-15' }, '2026-06-15')?.state, 'expiring');
+  assert.equal(expiryState({ expires_on: '2026-06-14' }, '2026-06-15')?.state, 'expired');
+  assert.equal(expiryState({ expires_on: '2026-07-15' }, '2026-06-15')?.state, 'expiring');
+  assert.equal(expiryState({ expires_on: '2026-07-16' }, '2026-06-15')?.state, 'valid');
+});
+
+test('expiryState: der Vorlauf ist expiry_reminder_days, ohne Angabe 30', () => {
+  assert.equal(MED_EXPIRY_DEFAULT_DAYS, 30);
+  assert.equal(expiryState({ expires_on: '2026-06-20' }, '2026-06-15')?.days, 5);
+  assert.equal(expiryState({ expires_on: '2026-06-20', expiry_reminder_days: 5 }, '2026-06-15')?.state, 'expiring');
+  assert.equal(expiryState({ expires_on: '2026-06-20', expiry_reminder_days: 4 }, '2026-06-15')?.state, 'valid');
+  assert.equal(expiryState({ expires_on: '2026-06-15', expiry_reminder_days: 0 }, '2026-06-15')?.state, 'expiring');
+  assert.equal(expiryState({ expires_on: '2026-06-16', expiry_reminder_days: 0 }, '2026-06-15')?.state, 'valid');
 });
