@@ -30,7 +30,7 @@ const router = express.Router();
 
 // Exportiert fuer den Guard in test/test-disabled-module-reminders.js: jeder
 // Wert muss in ORIGIN_MODULE stehen, sonst faellt er still aus `/pending`.
-export const VALID_ENTITY_TYPES = ['task', 'event', 'subscription', 'inventory_item', 'inventory_tracked_date', 'pantry_item', 'cycle_period', 'cycle_log_nudge', 'schedule_entry', 'schedule_extra_entry', 'waste_pickup', 'document_expiry', 'health_prevention_due', 'fasting_goal', 'fasting_next_start', 'shopping_move_returned'];
+export const VALID_ENTITY_TYPES = ['task', 'event', 'subscription', 'inventory_item', 'inventory_tracked_date', 'pantry_item', 'cycle_period', 'cycle_log_nudge', 'schedule_entry', 'schedule_extra_entry', 'waste_pickup', 'document_expiry', 'health_prevention_due', 'fasting_goal', 'fasting_next_start', 'shopping_move_returned', 'medication_expiry', 'insurance_expiry'];
 
 /**
  * Nach jedem Schreibvorgang an den Erinnerungen eines Termins: die Zugewiesenen
@@ -113,7 +113,7 @@ function syncEventFanout(entityType, entityId, userId) {
  * Die LESEWEGE (GET) kennen alle Typen weiter: der Erinnerungs-Toast muss eine
  * abgeleitete Meldung anzeigen und wegwischen können.
  */
-const DERIVED_ENTITY_TYPES = ['pantry_item', 'cycle_period', 'cycle_log_nudge', 'schedule_entry', 'schedule_extra_entry', 'waste_pickup', 'document_expiry', 'health_prevention_due', 'fasting_goal', 'fasting_next_start', 'shopping_move_returned'];
+const DERIVED_ENTITY_TYPES = ['pantry_item', 'cycle_period', 'cycle_log_nudge', 'schedule_entry', 'schedule_extra_entry', 'waste_pickup', 'document_expiry', 'health_prevention_due', 'fasting_goal', 'fasting_next_start', 'shopping_move_returned', 'medication_expiry', 'insurance_expiry'];
 
 /* DIESER ROUTER IST EINE MISCHSTELLE, UND SEIN PFAD SAGT DAS NICHT.
  *
@@ -274,6 +274,8 @@ function callerReminders(req, {
           WHERE e.id = r.entity_id
         )
         WHEN 'document_expiry' THEN (SELECT name FROM family_documents WHERE id = r.entity_id)
+        WHEN 'medication_expiry' THEN (SELECT name FROM medications WHERE id = r.entity_id)
+        WHEN 'insurance_expiry' THEN (SELECT name FROM insurance_policies WHERE id = r.entity_id)
         WHEN 'health_prevention_due' THEN (
           SELECT COALESCE(t.name, pr.name) FROM health_prevention_records pr
           LEFT JOIN health_prevention_types t ON t.id = pr.type_id

@@ -225,6 +225,7 @@ export function renderItemDetail(item: InventoryItem, history: ItemHistory | nul
         { icon: 'building-2', label: t('inventory.brandLabel'), value: item.brand || '' },
         { icon: 'package', label: t('inventory.modelLabel'), value: item.model || '' },
         { icon: 'hash', label: t('inventory.serialNumberLabel'), value: item.serial_number || '' },
+        { icon: 'scan-barcode', label: t('inventory.barcodeLabel'), value: item.barcode || '' },
         { icon: 'calendar', label: t('inventory.purchaseDateLabel'), value: item.purchase_date ? dateText(item.purchase_date) : '' },
         { icon: 'banknote', label: t('inventory.purchasePriceLabel'), value: canSeeInventoryPrices() && item.purchase_price != null ? formatMoney(item.purchase_price, item.currency) : '' },
         { icon: 'store', label: t('inventory.vendorLabel'), value: item.vendor || '' },

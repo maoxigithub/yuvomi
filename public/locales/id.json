@@ -180,7 +180,8 @@
         "rewards": "Hadiah",
         "pantry": "Persediaan",
         "inventory": "Inventaris",
-        "schedule": "Jadwal shift"
+        "schedule": "Jadwal shift",
+        "insurance": "Asuransi"
     },
     "search": {
         "emptyHint": "Ketik untuk membuka bagian atau membuat sesuatu. Mulai 2 karakter, entri kamu juga ditemukan, bahkan dengan potongan kata.",
@@ -2531,7 +2532,8 @@
             "dashboard": "Ringkasan",
             "search": "Cari",
             "inventory": "Inventaris",
-            "waste": "Pengumpulan sampah"
+            "waste": "Pengumpulan sampah",
+            "insurance": "Asuransi"
         },
         "ics": {
             "title": "Langganan ICS",
@@ -6666,7 +6668,16 @@
         "moreDetailsHint": "Stok minimum, catatan",
         "errorLocationGone": "Tempat penyimpanan ini sudah tidak ada.",
         "errorLocationExists": "Tempat penyimpanan ini sudah ada. Pilih nama lain.",
-        "errorLocationLast": "Tempat penyimpanan terakhir tidak dapat dihapus. Tambahkan yang lain terlebih dahulu."
+        "errorLocationLast": "Tempat penyimpanan terakhir tidak dapat dihapus. Tambahkan yang lain terlebih dahulu.",
+        "barcodeLabel": "Kode batang",
+        "barcodePlaceholder": "Pindai atau ketik kode batang",
+        "barcodeScanHint": "Pindai dengan pemindai USB/Bluetooth atau ketik kodenya lalu tekan Enter.",
+        "barcodeCameraAction": "Pindai dengan kamera",
+        "barcodeCameraStarting": "Menyalakan kamera…",
+        "barcodeCameraUnsupported": "Pemindaian kamera tidak tersedia di sini (perlu HTTPS dan BarcodeDetector). Ketik kode batang secara manual.",
+        "barcodeCameraError": "Kamera tidak dapat dibuka. Periksa izin atau ketik kode batang secara manual.",
+        "barcodeNotFound": "Rumah tangga ini belum memiliki catatan untuk kode batang ini.",
+        "errorBarcodeTaken": "Kode batang ini sudah terdaftar pada produk lain."
     },
     "inventory": {
         "title": "Inventaris",
@@ -6815,7 +6826,9 @@
         "errorLocationExists": "Lokasi ini sudah ada di sini. Pilih nama lain.",
         "errorLocationGone": "Lokasi ini sudah tidak ada.",
         "errorCategoryGone": "Kategori ini sudah tidak ada.",
-        "editItem": "Ubah barang"
+        "editItem": "Ubah barang",
+        "barcodeLabel": "Kode batang",
+        "barcodePlaceholder": "Pindai atau ketik kode batang"
     },
     "documentAttach": {
         "label": "Lampiran",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "Masuk dengan SSO ditautkan.",
         "oidc_unlinked": "Tautan SSO diputuskan.",
         "byAdmin": "Oleh administrator"
+    },
+    "insurance": {
+        "title": "Asuransi",
+        "add": "Tambah polis",
+        "edit": "Edit polis",
+        "empty": "Belum ada polis.",
+        "loadError": "Gagal memuat polis.",
+        "saveFailed": "Gagal menyimpan polis.",
+        "deleteFailed": "Gagal menghapus polis.",
+        "deleteConfirm": "Hapus polis ini?",
+        "deleted": "Polis dihapus.",
+        "search": "Cari nomor polis",
+        "noResults": "Tidak ada polis yang cocok.",
+        "all": "Semua",
+        "optional": "Opsional",
+        "days": "hari",
+        "status": {
+            "expired": "Kedaluwarsa",
+            "expiring": "Segera berakhir",
+            "valid": "Berlaku",
+            "noEndDate": "Tanpa tanggal akhir"
+        },
+        "field": {
+            "name": "Nama",
+            "policyNumber": "Nomor polis",
+            "insurer": "Perusahaan asuransi",
+            "policyType": "Jenis polis",
+            "holderName": "Pemegang",
+            "insuredName": "Tertanggung",
+            "coverageAmount": "Nilai pertanggungan",
+            "premium": "Premi",
+            "paymentFrequency": "Frekuensi pembayaran",
+            "startDate": "Mulai",
+            "endDate": "Selesai",
+            "renewalReminderDays": "Hari pengingat",
+            "note": "Catatan",
+            "document": "Dokumen",
+            "documentHelp": "ID dokumen dari modul Dokumen"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Perusahaan asuransi",
+            "type": "Jenis polis"
+        }
     }
 }

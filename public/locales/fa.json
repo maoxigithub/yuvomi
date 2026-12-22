@@ -180,7 +180,8 @@
         "rewards": "پاداش‌ها",
         "pantry": "انبار",
         "inventory": "اموال",
-        "schedule": "برنامه شیفت"
+        "schedule": "برنامه شیفت",
+        "insurance": "بیمه"
     },
     "search": {
         "emptyHint": "بنویس تا به یک بخش بروی یا چیزی بسازی. از ۲ نویسه به بعد ورودی‌هایت را هم پیدا می‌کنی، حتی با بخشی از واژه.",
@@ -2531,7 +2532,8 @@
             "dashboard": "نمای کلی",
             "search": "جستجو",
             "inventory": "اموال",
-            "waste": "جمع‌آوری زباله"
+            "waste": "جمع‌آوری زباله",
+            "insurance": "بیمه"
         },
         "ics": {
             "title": "اشتراک‌های ICS",
@@ -6666,7 +6668,16 @@
         "moreDetailsHint": "حداقل موجودی، یادداشت",
         "errorLocationGone": "این محل نگهداری دیگر وجود ندارد.",
         "errorLocationExists": "این محل نگهداری از قبل وجود دارد. نام دیگری انتخاب کنید.",
-        "errorLocationLast": "آخرین محل نگهداری را نمی‌توان حذف کرد. ابتدا محل دیگری اضافه کنید."
+        "errorLocationLast": "آخرین محل نگهداری را نمی‌توان حذف کرد. ابتدا محل دیگری اضافه کنید.",
+        "barcodeLabel": "بارکد",
+        "barcodePlaceholder": "بارکد را اسکن یا تایپ کنید",
+        "barcodeScanHint": "با اسکنر USB/بلوتوث اسکن کنید یا کد را تایپ کرده و Enter بزنید.",
+        "barcodeCameraAction": "اسکن با دوربین",
+        "barcodeCameraStarting": "دوربین در حال راه‌اندازی است…",
+        "barcodeCameraUnsupported": "اسکن با دوربین اینجا در دسترس نیست (به HTTPS و BarcodeDetector نیاز است). بارکد را دستی تایپ کنید.",
+        "barcodeCameraError": "دوربین باز نشد. مجوز را بررسی کنید یا بارکد را دستی تایپ کنید.",
+        "barcodeNotFound": "هنوز در این خانه سابقه‌ای از این بارکد ثبت نشده است.",
+        "errorBarcodeTaken": "این بارکد قبلاً به محصول دیگری اختصاص یافته است."
     },
     "inventory": {
         "title": "اموال",
@@ -6815,7 +6826,9 @@
         "errorLocationExists": "این محل از قبل اینجا وجود دارد. نام دیگری انتخاب کنید.",
         "errorLocationGone": "این محل دیگر وجود ندارد.",
         "errorCategoryGone": "این دسته دیگر وجود ندارد.",
-        "editItem": "ویرایش وسیله"
+        "editItem": "ویرایش وسیله",
+        "barcodeLabel": "بارکد",
+        "barcodePlaceholder": "بارکد را اسکن یا تایپ کنید"
     },
     "documentAttach": {
         "label": "پیوست‌ها",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "ورود با SSO پیوند شد.",
         "oidc_unlinked": "پیوند SSO حذف شد.",
         "byAdmin": "توسط مدیر"
+    },
+    "insurance": {
+        "title": "بیمه",
+        "add": "افزودن بیمه‌نامه",
+        "edit": "ویرایش بیمه‌نامه",
+        "empty": "هنوز بیمه‌نامه‌ای نیست.",
+        "loadError": "بارگذاری بیمه‌نامه‌ها ناموفق بود.",
+        "saveFailed": "ذخیره بیمه‌نامه ناموفق بود.",
+        "deleteFailed": "حذف بیمه‌نامه ناموفق بود.",
+        "deleteConfirm": "این بیمه‌نامه حذف شود؟",
+        "deleted": "بیمه‌نامه حذف شد.",
+        "search": "جستجوی شماره بیمه‌نامه",
+        "noResults": "بیمه‌نامه مطابقی نیست.",
+        "all": "همه",
+        "optional": "اختیاری",
+        "days": "روز",
+        "status": {
+            "expired": "منقضی",
+            "expiring": "به‌زودی منقضی",
+            "valid": "معتبر",
+            "noEndDate": "بدون تاریخ پایان"
+        },
+        "field": {
+            "name": "نام",
+            "policyNumber": "شماره بیمه‌نامه",
+            "insurer": "شرکت بیمه",
+            "policyType": "نوع بیمه",
+            "holderName": "بیمه‌گذار",
+            "insuredName": "بیمه‌شده",
+            "coverageAmount": "مبلغ پوشش",
+            "premium": "حق بیمه",
+            "paymentFrequency": "دوره پرداخت",
+            "startDate": "شروع",
+            "endDate": "پایان",
+            "renewalReminderDays": "روزهای یادآوری",
+            "note": "یادداشت",
+            "document": "سند",
+            "documentHelp": "شناسه سند از ماژول اسناد"
+        },
+        "filter": {
+            "status": "وضعیت",
+            "insurer": "شرکت بیمه",
+            "type": "نوع بیمه"
+        }
     }
 }

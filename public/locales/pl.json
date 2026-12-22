@@ -198,7 +198,8 @@
         "rewards": "Nagrody",
         "pantry": "Spiżarnia",
         "inventory": "Inwentarz",
-        "schedule": "Grafik"
+        "schedule": "Grafik",
+        "insurance": "Ubezpieczenie"
     },
     "search": {
         "emptyHint": "Pisz, aby przejść do obszaru lub coś utworzyć. Od 2 znaków znajdziesz też swoje wpisy, nawet po fragmentach słów.",
@@ -2715,7 +2716,8 @@
             "dashboard": "Pulpit",
             "search": "Szukaj",
             "inventory": "Inwentarz",
-            "waste": "Odbiór odpadów"
+            "waste": "Odbiór odpadów",
+            "insurance": "Ubezpieczenie"
         },
         "ics": {
             "title": "Subskrypcje ICS",
@@ -6998,7 +7000,16 @@
         "moreDetailsHint": "Minimalny zapas, notatki",
         "errorLocationGone": "To miejsce przechowywania już nie istnieje.",
         "errorLocationExists": "To miejsce przechowywania już istnieje. Wybierz inną nazwę.",
-        "errorLocationLast": "Ostatniego miejsca przechowywania nie można usunąć. Najpierw dodaj inne."
+        "errorLocationLast": "Ostatniego miejsca przechowywania nie można usunąć. Najpierw dodaj inne.",
+        "barcodeLabel": "Kod kreskowy",
+        "barcodePlaceholder": "Zeskanuj lub wpisz kod kreskowy",
+        "barcodeScanHint": "Zeskanuj czytnikiem USB/Bluetooth lub wpisz kod i naciśnij Enter.",
+        "barcodeCameraAction": "Skanuj kamerą",
+        "barcodeCameraStarting": "Uruchamianie kamery…",
+        "barcodeCameraUnsupported": "Skanowanie kamerą nie jest tu dostępne (wymaga HTTPS i BarcodeDetector). Wpisz kod kreskowy ręcznie.",
+        "barcodeCameraError": "Nie udało się otworzyć kamery. Sprawdź uprawnienia lub wpisz kod ręcznie.",
+        "barcodeNotFound": "W tym gospodarstwie nie ma jeszcze wpisu z tym kodem kreskowym.",
+        "errorBarcodeTaken": "Ten kod kreskowy należy już do innego produktu."
     },
     "inventory": {
         "title": "Inwentarz",
@@ -7157,7 +7168,9 @@
         "errorLocationExists": "To miejsce już tu istnieje. Wybierz inną nazwę.",
         "errorLocationGone": "To miejsce już nie istnieje.",
         "errorCategoryGone": "Ta kategoria już nie istnieje.",
-        "editItem": "Edytuj przedmiot"
+        "editItem": "Edytuj przedmiot",
+        "barcodeLabel": "Kod kreskowy",
+        "barcodePlaceholder": "Zeskanuj lub wpisz kod kreskowy"
     },
     "documentAttach": {
         "label": "Załączniki",
@@ -7541,5 +7554,49 @@
         "oidc_linked": "Powiązano logowanie przez SSO.",
         "oidc_unlinked": "Usunięto powiązanie SSO.",
         "byAdmin": "Przez administratora"
+    },
+    "insurance": {
+        "title": "Ubezpieczenie",
+        "add": "Dodaj polisę",
+        "edit": "Edytuj polisę",
+        "empty": "Brak polis.",
+        "loadError": "Nie udało się wczytać polis.",
+        "saveFailed": "Nie udało się zapisać polisy.",
+        "deleteFailed": "Nie udało się usunąć polisy.",
+        "deleteConfirm": "Usunąć tę polisę?",
+        "deleted": "Polisa usunięta.",
+        "search": "Szukaj numeru polisy",
+        "noResults": "Brak pasujących polis.",
+        "all": "Wszystkie",
+        "optional": "Opcjonalne",
+        "days": "dni",
+        "status": {
+            "expired": "Wygasła",
+            "expiring": "Wkrótce wygasa",
+            "valid": "Ważna",
+            "noEndDate": "Brak daty końca"
+        },
+        "field": {
+            "name": "Nazwa",
+            "policyNumber": "Numer polisy",
+            "insurer": "Ubezpieczyciel",
+            "policyType": "Rodzaj polisy",
+            "holderName": "Ubezpieczający",
+            "insuredName": "Ubezpieczony",
+            "coverageAmount": "Suma ubezpieczenia",
+            "premium": "Składka",
+            "paymentFrequency": "Częstotliwość płatności",
+            "startDate": "Początek",
+            "endDate": "Koniec",
+            "renewalReminderDays": "Dni przypomnienia",
+            "note": "Notatka",
+            "document": "Dokument",
+            "documentHelp": "ID dokumentu z modułu Dokumenty"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Ubezpieczyciel",
+            "type": "Rodzaj polisy"
+        }
     }
 }

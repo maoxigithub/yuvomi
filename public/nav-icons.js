@@ -336,6 +336,7 @@ export const MODULE_ICON = {
   contacts:         'book-user',
   birthdays:        'cake',
   health:           'heart-pulse',
+  insurance:        'shield',
   fasting:          'timer',
   // Naehrwerte (#1326). Bewusst nicht `utensils` - das ist die Kueche, und
   // zwei Module mit demselben Zeichen waeren wieder der Fehler, den dieser

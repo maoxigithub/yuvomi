@@ -4119,6 +4119,7 @@ button.today-cockpit__more--link {
  * spricht im Ton ihres Raums, wie die vier oben. Erinnerungen tragen den Ton
  * ihrer Herkunft (Abo = Budget, Frist = Dokumente), nicht einen eigenen. */
 .today-cockpit-card--health       { --today-card-accent: var(--module-health); }
+.today-cockpit-card--insurance    { --today-card-accent: var(--module-insurance); }
 .today-cockpit-card--rewards      { --today-card-accent: var(--module-rewards); }
 .today-cockpit-card--waste        { --today-card-accent: var(--module-waste); }
 .today-cockpit-card--birthdays    { --today-card-accent: var(--module-birthdays); }
@@ -7232,6 +7233,7 @@ button.today-cockpit__more--link {
 /* Die Quellen des Beitrags-Vertrags (public/utils/today-sheet.js): derselbe
  * Satz Raeume wie im Cockpit, damit Wand und Blatt dieselbe Herkunft zeigen. */
 .wall-row--health       { --wall-row-accent: var(--module-health); }
+.wall-row--insurance    { --wall-row-accent: var(--module-insurance); }
 .wall-row--rewards      { --wall-row-accent: var(--module-rewards); }
 .wall-row--waste        { --wall-row-accent: var(--module-waste); }
 .wall-row--birthdays    { --wall-row-accent: var(--module-birthdays); }

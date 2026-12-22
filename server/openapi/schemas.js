@@ -33,6 +33,7 @@ import { wasteSchemas } from './schemas/waste.ts';
 import { wasteInputSchemas } from './waste-inputs.js';
 import { contactsSchemas } from './schemas/contacts.ts';
 import { pantrySchemas } from './schemas/pantry.ts';
+import { insuranceSchemas } from './schemas/insurance.ts';
 
 export const schemas = {
   ...calendarSchemas,
@@ -61,4 +62,5 @@ export const schemas = {
   ...wasteInputSchemas(),
   ...contactsSchemas,
   ...pantrySchemas,
+  ...insuranceSchemas,
 };

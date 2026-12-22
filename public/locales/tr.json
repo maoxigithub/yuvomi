@@ -180,7 +180,8 @@
         "rewards": "Ödüller",
         "pantry": "Kiler",
         "inventory": "Envanter",
-        "schedule": "Vardiya planı"
+        "schedule": "Vardiya planı",
+        "insurance": "Sigorta"
     },
     "dashboard": {
         "title": "Genel Bakış",
@@ -2366,7 +2367,8 @@
             "dashboard": "Genel Bakış",
             "search": "Ara",
             "inventory": "Envanter",
-            "waste": "Atık toplama"
+            "waste": "Atık toplama",
+            "insurance": "Sigorta"
         },
         "ics": {
             "title": "ICS Abonelikleri",
@@ -6666,7 +6668,16 @@
         "moreDetailsHint": "Asgari stok, notlar",
         "errorLocationGone": "Bu saklama yeri artık yok.",
         "errorLocationExists": "Bu saklama yeri zaten var. Başka bir ad seçin.",
-        "errorLocationLast": "Son saklama yeri silinemez. Önce başka bir tane ekleyin."
+        "errorLocationLast": "Son saklama yeri silinemez. Önce başka bir tane ekleyin.",
+        "barcodeLabel": "Barkod",
+        "barcodePlaceholder": "Barkodu tarayın veya yazın",
+        "barcodeScanHint": "USB/Bluetooth tarayıcıyla tarayın ya da kodu yazıp Enter'a basın.",
+        "barcodeCameraAction": "Kamerayla tara",
+        "barcodeCameraStarting": "Kamera başlatılıyor…",
+        "barcodeCameraUnsupported": "Kamera taraması burada kullanılamıyor (HTTPS ve BarcodeDetector gerekir). Barkodu elle yazın.",
+        "barcodeCameraError": "Kamera açılamadı. İzni kontrol edin ya da barkodu elle yazın.",
+        "barcodeNotFound": "Bu evde bu barkodun kaydı henüz yok.",
+        "errorBarcodeTaken": "Bu barkod zaten başka bir ürüne ait."
     },
     "inventory": {
         "title": "Envanter",
@@ -6815,7 +6826,9 @@
         "errorLocationExists": "Bu konum burada zaten var. Başka bir ad seçin.",
         "errorLocationGone": "Bu konum artık yok.",
         "errorCategoryGone": "Bu kategori artık yok.",
-        "editItem": "Eşyayı düzenle"
+        "editItem": "Eşyayı düzenle",
+        "barcodeLabel": "Barkod",
+        "barcodePlaceholder": "Barkodu tarayın veya yazın"
     },
     "documentAttach": {
         "label": "Ekler",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "SSO girişi bağlandı.",
         "oidc_unlinked": "SSO bağlantısı kaldırıldı.",
         "byAdmin": "Bir yönetici tarafından"
+    },
+    "insurance": {
+        "title": "Sigorta",
+        "add": "Sigorta ekle",
+        "edit": "Sigortayı düzenle",
+        "empty": "Henüz sigorta yok.",
+        "loadError": "Sigortalar yüklenemedi.",
+        "saveFailed": "Sigorta kaydedilemedi.",
+        "deleteFailed": "Sigorta silinemedi.",
+        "deleteConfirm": "Bu sigorta silinsin mi?",
+        "deleted": "Sigorta silindi.",
+        "search": "Poliçe numarası ara",
+        "noResults": "Eşleşen sigorta yok.",
+        "all": "Tümü",
+        "optional": "İsteğe bağlı",
+        "days": "gün",
+        "status": {
+            "expired": "Süresi dolmuş",
+            "expiring": "Yakında dolacak",
+            "valid": "Geçerli",
+            "noEndDate": "Bitiş tarihi yok"
+        },
+        "field": {
+            "name": "Ad",
+            "policyNumber": "Poliçe numarası",
+            "insurer": "Sigorta şirketi",
+            "policyType": "Sigorta türü",
+            "holderName": "Sigorta ettiren",
+            "insuredName": "Sigortalı",
+            "coverageAmount": "Teminat",
+            "premium": "Prim",
+            "paymentFrequency": "Ödeme sıklığı",
+            "startDate": "Başlangıç",
+            "endDate": "Bitiş",
+            "renewalReminderDays": "Hatırlatma günleri",
+            "note": "Not",
+            "document": "Belge",
+            "documentHelp": "Belgeler modülünden belge kimliği"
+        },
+        "filter": {
+            "status": "Durum",
+            "insurer": "Sigorta şirketi",
+            "type": "Sigorta türü"
+        }
     }
 }

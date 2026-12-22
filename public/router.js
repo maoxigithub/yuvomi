@@ -144,6 +144,7 @@ const ROUTES = [
   { path: '/recipes',  page: '/pages/recipes/index.ts',  requiresAuth: true, module: 'recipes',   titleKey: 'nav.recipes' },
   { path: '/pantry',   page: '/pages/pantry/index.ts',   requiresAuth: true, module: 'pantry',    titleKey: 'nav.pantry' },
   { path: '/inventory', page: '/pages/inventory/index.ts', requiresAuth: true, module: 'inventory', titleKey: 'nav.inventory' },
+  { path: '/insurance', page: '/pages/insurance/index.ts', requiresAuth: true, module: 'insurance', titleKey: 'nav.insurance' },
   { path: '/contacts', page: '/pages/contacts/index.ts', requiresAuth: true, module: 'contacts',  titleKey: 'nav.contacts' },
   { path: '/budget',   page: '/pages/budget/index.ts',   requiresAuth: true, module: 'budget',    titleKey: 'nav.budget' },
   { path: '/documents', page: '/pages/documents/index.ts', requiresAuth: true, module: 'documents', titleKey: 'nav.documents' },
@@ -4505,6 +4506,7 @@ function navItems({ catalog = false } = {}) {
     { path: '/waste',     label: t('nav.waste'),     module: 'waste',    section: NAV_SECTION.household },
     { path: '/documents', label: t('nav.documents'), module: 'documents',   section: NAV_SECTION.household },
     { path: '/inventory', label: t('nav.inventory'), module: 'inventory',   section: NAV_SECTION.household },
+    { path: '/insurance', label: t('nav.insurance'), module: 'insurance',   section: NAV_SECTION.household },
     // Menschen
     { path: '/contacts',  label: t('nav.contacts'),  module: 'contacts',    section: NAV_SECTION.people },
     { path: '/birthdays', label: t('nav.birthdays'), module: 'birthdays',   section: NAV_SECTION.people },

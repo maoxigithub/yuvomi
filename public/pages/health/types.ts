@@ -56,6 +56,10 @@ export interface MedicationRow {
   refill_threshold: number | null;
   /** The usual amount of one as-needed dose (migration 148). */
   prn_dose_qty: number | null;
+  /** Expiry date `YYYY-MM-DD` (migration 294, FR-01). */
+  expires_on: string | null;
+  /** Days before the expiry to remind, 0-365; `null` means the default of 30. */
+  expiry_reminder_days: number | null;
   note: string | null;
   visibility: Visibility;
   created_at?: string;

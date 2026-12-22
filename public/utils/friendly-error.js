@@ -314,6 +314,8 @@ export const CASE_MESSAGES = new Map([
   ['pantry_location_not_found', 'pantry.errorLocationGone'],
   ['pantry_location_exists', 'pantry.errorLocationExists'],
   ['pantry_location_last', 'pantry.errorLocationLast'],
+  // FR-03: one barcode names one household product; the write was refused.
+  ['pantry_barcode_taken', 'pantry.errorBarcodeTaken'],
   // Formular "DMS verbinden" (#1909): es prueft selbst nichts.
   ['dms_field_required', 'common.requiredFields'],
   ['dms_url_invalid', 'settings.dmsErrorUrlInvalid'],

@@ -176,6 +176,7 @@
   --m-contacts: var(--f-people);
   --m-birthdays: var(--f-people);
   --m-health: var(--f-health);
+  --m-insurance: var(--f-health);
   --m-documents: var(--f-records);
   --m-notes: var(--f-records);
   --m-inventory: var(--f-records);

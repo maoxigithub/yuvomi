@@ -79,6 +79,14 @@ function itemProperties({ keepUnit, partial }) {
     },
     min_quantity: { type: ['number', 'null'], minimum: 0, description: 'Deprecated, see the operation. `null` clears the product minimum.' },
     notes: { type: ['string', 'null'], maxLength: MAX_TEXT, description: `At most ${MAX_TEXT} characters. \`null\` or \`""\` means none.` },
+    barcode: {
+      type: ['string', 'null'],
+      maxLength: MAX_SHORT,
+      description: 'The household product\'s barcode (a code the household typed or scanned), at most '
+        + `${MAX_SHORT} characters. It belongs to the product: a write puts it on the product the batch belongs to, `
+        + 'so all its batches carry it; `null` or `""` clears it, left out leaves it alone. '
+        + 'One code names at most one product: a code another product already carries answers 409 `pantry_barcode_taken`.',
+    },
   };
 }
 
@@ -172,7 +180,7 @@ function stockPaths() {
         tag: 'Pantry',
         stateChanging: true,
         requestBody: body({ type: 'object', required: ['name'], properties: itemProperties({ keepUnit: false, partial: false }) }),
-        responses: answers(201, 'Pantry item created'),
+        responses: answers(201, 'Pantry item created', { 409: apiError('Another household product already carries this barcode') }),
       }),
     },
     '/api/v1/pantry/locations': {
@@ -326,6 +334,13 @@ function stockPaths() {
         },
       }),
     },
+    ...itemPaths(),
+  };
+}
+
+/** The batch paths; on their own so stockPaths() stays under the line limit. */
+function itemPaths() {
+  return {
     '/api/v1/pantry/{itemId}': {
       put: withValidationRefusal(op({
         summary: 'Replace pantry item',
@@ -334,6 +349,7 @@ function stockPaths() {
         params: [idParam('itemId', 'Item ID, plain decimal digits.')],
         stateChanging: true,
         requestBody: body({ type: 'object', required: ['name'], properties: itemProperties({ keepUnit: true, partial: false }) }),
+        responses: answers(200, 'Pantry item replaced', { 404: apiError('No such pantry item'), 409: apiError('Another household product already carries this barcode') }),
       })),
       patch: withValidationRefusal(op({
         summary: 'Partially update pantry item',
@@ -342,6 +358,7 @@ function stockPaths() {
         params: [idParam('itemId', 'Item ID, plain decimal digits.')],
         stateChanging: true,
         requestBody: body({ type: 'object', properties: itemProperties({ keepUnit: true, partial: true }) }),
+        responses: answers(200, 'Pantry item updated', { 404: apiError('No such pantry item'), 409: apiError('Another household product already carries this barcode') }),
       })),
       delete: op({
         summary: 'Delete pantry item',
@@ -428,7 +445,10 @@ function takePaths() {
 // #1909: was der Lagerort-Verwalter erreicht.
 const LOCATION_EXISTS = '`pantry_location_exists` (409, a storage location with this name already exists)';
 const LOCATION_GONE = '`pantry_location_not_found` (404, the storage location does not exist - deleted)';
+const BARCODE_TAKEN = '`pantry_barcode_taken` (409, another household product already carries this barcode)';
 const CASE_REASONS = {
+  '/api/v1/pantry': { post: BARCODE_TAKEN },
+  '/api/v1/pantry/{itemId}': { put: BARCODE_TAKEN, patch: BARCODE_TAKEN },
   '/api/v1/pantry/locations': { post: LOCATION_EXISTS },
   '/api/v1/pantry/locations/{locId}': {
     put: `${LOCATION_GONE}, ${LOCATION_EXISTS}`,

@@ -81,6 +81,16 @@ export function openMedModal(med: MedDialogRow | null) {
               <input class="form-input" id="med-form-field" type="text" maxlength="30" .value=${live(val(med?.form))}>
             </div>
           </div>
+          <div class="form-pair">
+            <div class="form-field">
+              <label class="form-label" for="med-expires">${t('documents.expiresAtLabel')}</label>
+              <yuvomi-datepicker id="med-expires" type="date" label="${t('documents.expiresAtLabel')}" value="${med?.expires_on || ''}"></yuvomi-datepicker>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="med-expiry-days">${t('documents.expiryReminderLabel')}</label>
+              <input class="form-input" id="med-expiry-days" type="number" inputmode="numeric" step="1" min="0" max="365" placeholder="30" .value=${live(val(med?.expiry_reminder_days))}>
+            </div>
+          </div>
           ${foreign(formRowsHtml([
             toggleRowHtml({ label: t('health.meds.field.active'), control: 'switch', checked: med == null || Boolean(med.active), attrs: { id: 'med-active' } }),
             toggleRowHtml({ label: t('health.meds.field.prn'), control: 'switch', checked: Boolean(med?.prn), attrs: { id: 'med-prn' } }),
@@ -213,6 +223,7 @@ function collectMedBody(panel: HTMLElement) {
   };
   const str = (sel: string) => panel.querySelector<HTMLInputElement | HTMLTextAreaElement>(sel)?.value?.trim() || undefined;
   const isPrn = Boolean(panel.querySelector<HTMLInputElement>('#med-prn')?.checked);
+  const expiresOn = str('#med-expires') || null;
 
   return {
     name,
@@ -231,6 +242,8 @@ function collectMedBody(panel: HTMLElement) {
     // den keine Ansicht mehr zeigt und kein Formular mehr aendert.
     min_interval_hours: isPrn ? num('#med-interval') : null,
     prn_dose_qty: isPrn ? num('#med-prn-dose') : null,
+    expires_on: expiresOn,
+    expiry_reminder_days: expiresOn ? num('#med-expiry-days') : null,
   };
 }
 

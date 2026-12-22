@@ -8,7 +8,7 @@
  * Abhängigkeiten: /utils/date.js (ebenfalls DOM-frei).
  */
 
-import { parseLocalDateKey, addLocalDays } from '/shared/date.js';
+import { parseLocalDateKey, addLocalDays, todayKey as householdToday } from '/shared/date.js';
 
 // Wochentags-Konvention der days_mask: Bit 0 = Montag … Bit 6 = Sonntag.
 // NULL/undefined = täglich (jeder Wochentag). 0 = kein Wochentag.
@@ -321,6 +321,27 @@ export function refillState(med) {
     return { level: 'low', stock: rawStock, threshold, below: true };
   }
   return { level: 'ok', stock: rawStock, threshold, below: false };
+}
+
+/** Vorlauf der Ablauferinnerung ohne eigene Angabe (FR-01). */
+export const MED_EXPIRY_DEFAULT_DAYS = 30;
+
+/**
+ * Ablauf-Status eines Medikaments: 'expired' | 'expiring' | 'valid', oder
+ * null ohne `expires_on`. "Bald" heisst innerhalb des eigenen Vorlaufs
+ * (`expiry_reminder_days`, ohne Angabe 30) - dieselbe Zahl, aus der auch die
+ * Erinnerung ihren Termin rechnet.
+ *
+ * @param {{ expires_on?: string | null, expiry_reminder_days?: number | null }} med
+ * @param {string} [todayKey] - lokaler Tagesschlüssel (YYYY-MM-DD)
+ * @returns {{ state: 'valid'|'expiring'|'expired', days: number, dateKey: string } | null}
+ */
+export function expiryState(med, todayKey = householdToday()) {
+  if (!med?.expires_on) return null;
+  const days = Math.round((Number(parseLocalDateKey(med.expires_on)) - Number(parseLocalDateKey(todayKey))) / 86_400_000);
+  const lead = typeof med.expiry_reminder_days === 'number' ? med.expiry_reminder_days : MED_EXPIRY_DEFAULT_DAYS;
+  const state = days < 0 ? 'expired' : days <= lead ? 'expiring' : 'valid';
+  return { state, days, dateKey: med.expires_on };
 }
 
 // --------------------------------------------------------

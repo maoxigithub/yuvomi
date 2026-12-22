@@ -180,7 +180,8 @@
         "rewards": "Beloningen",
         "pantry": "Voorraad",
         "inventory": "Inventaris",
-        "schedule": "Dienstrooster"
+        "schedule": "Dienstrooster",
+        "insurance": "Verzekering"
     },
     "dashboard": {
         "title": "Overzicht",
@@ -2483,7 +2484,8 @@
             "dashboard": "Overzicht",
             "search": "Zoeken",
             "inventory": "Inventaris",
-            "waste": "Afvalinzameling"
+            "waste": "Afvalinzameling",
+            "insurance": "Verzekering"
         },
         "ics": {
             "title": "ICS-abonnementen",
@@ -6666,7 +6668,16 @@
         "moreDetailsHint": "Minimumvoorraad, notities",
         "errorLocationGone": "Deze bewaarplaats bestaat niet meer.",
         "errorLocationExists": "Deze bewaarplaats bestaat al. Kies een andere naam.",
-        "errorLocationLast": "De laatste bewaarplaats kan niet worden verwijderd. Voeg eerst een andere toe."
+        "errorLocationLast": "De laatste bewaarplaats kan niet worden verwijderd. Voeg eerst een andere toe.",
+        "barcodeLabel": "Streepjescode",
+        "barcodePlaceholder": "Scan of typ een streepjescode",
+        "barcodeScanHint": "Scan met een USB/bluetooth-scanner of typ de code en druk op Enter.",
+        "barcodeCameraAction": "Scannen met camera",
+        "barcodeCameraStarting": "Camera wordt gestart…",
+        "barcodeCameraUnsupported": "Camerascannen is hier niet beschikbaar (HTTPS en BarcodeDetector vereist). Typ de streepjescode met de hand.",
+        "barcodeCameraError": "Kan de camera niet openen. Controleer de toestemming of typ de streepjescode met de hand.",
+        "barcodeNotFound": "Dit huishouden heeft nog geen registratie van deze streepjescode.",
+        "errorBarcodeTaken": "Deze streepjescode hoort al bij een ander product."
     },
     "inventory": {
         "title": "Inventaris",
@@ -6815,7 +6826,9 @@
         "errorLocationExists": "Deze locatie bestaat hier al. Kies een andere naam.",
         "errorLocationGone": "Deze locatie bestaat niet meer.",
         "errorCategoryGone": "Deze categorie bestaat niet meer.",
-        "editItem": "Voorwerp bewerken"
+        "editItem": "Voorwerp bewerken",
+        "barcodeLabel": "Streepjescode",
+        "barcodePlaceholder": "Scan of typ een streepjescode"
     },
     "documentAttach": {
         "label": "Bijlagen",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "SSO-aanmelding gekoppeld.",
         "oidc_unlinked": "SSO-koppeling verwijderd.",
         "byAdmin": "Door een beheerder"
+    },
+    "insurance": {
+        "title": "Verzekering",
+        "add": "Polis toevoegen",
+        "edit": "Polis bewerken",
+        "empty": "Nog geen polissen.",
+        "loadError": "Kan polissen niet laden.",
+        "saveFailed": "Kan de polis niet opslaan.",
+        "deleteFailed": "Kan de polis niet verwijderen.",
+        "deleteConfirm": "Deze polis verwijderen?",
+        "deleted": "Polis verwijderd.",
+        "search": "Polisnummer zoeken",
+        "noResults": "Geen overeenkomende polissen.",
+        "all": "Alle",
+        "optional": "Optioneel",
+        "days": "dagen",
+        "status": {
+            "expired": "Verlopen",
+            "expiring": "Bijna verlopen",
+            "valid": "Geldig",
+            "noEndDate": "Geen einddatum"
+        },
+        "field": {
+            "name": "Naam",
+            "policyNumber": "Polisnummer",
+            "insurer": "Verzekeraar",
+            "policyType": "Polissoort",
+            "holderName": "Verzekeringnemer",
+            "insuredName": "Verzekerde",
+            "coverageAmount": "Dekking",
+            "premium": "Premie",
+            "paymentFrequency": "Betaalfrequentie",
+            "startDate": "Start",
+            "endDate": "Einde",
+            "renewalReminderDays": "Dagen herinnering",
+            "note": "Notitie",
+            "document": "Document",
+            "documentHelp": "Document-ID uit de module Documenten"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Verzekeraar",
+            "type": "Polissoort"
+        }
     }
 }

@@ -66,6 +66,7 @@ export async function saveItem(
     brand: valueOf(panel, '#inv-brand').trim() || null,
     model: valueOf(panel, '#inv-model').trim() || null,
     serial_number: valueOf(panel, '#inv-serial').trim() || null,
+    barcode: valueOf(panel, '#inv-barcode').trim() || null,
     vendor: valueOf(panel, '#inv-vendor').trim() || null,
     account_username: valueOf(panel, '#inv-account').trim() || null,
     warranty_months: warrantyRaw === '' ? null : Number(warrantyRaw),

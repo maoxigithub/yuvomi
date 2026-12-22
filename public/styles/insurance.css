@@ -1,0 +1,155 @@
+@layer pages {
+/* Modul: Versicherungen (FR-02) - interne Bauteile der Versicherungsliste. */
+
+.insurance-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.insurance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.insurance-title {
+  margin: 0;
+  font-size: var(--text-2xl);
+}
+
+.insurance-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.insurance-search {
+  flex: 1 1 16rem;
+}
+
+.insurance-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.insurance-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.insurance-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.insurance-card__name {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.insurance-card__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.insurance-card__fields dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.insurance-card__fields dd {
+  margin: 0;
+}
+
+.insurance-card__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.insurance-status {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.insurance-status--expired {
+  background: var(--color-danger-light);
+  color: var(--color-danger-ink);
+}
+
+.insurance-status--expiring {
+  background: var(--color-warning-light);
+  color: var(--color-warning-ink);
+}
+
+.insurance-status--valid {
+  background: var(--color-success-light);
+  color: var(--color-success-ink);
+}
+
+.insurance-status--noEndDate {
+  background: var(--color-fill-well);
+  color: var(--color-text-secondary);
+}
+
+.insurance-empty {
+  color: var(--color-text-secondary);
+}
+
+.insurance-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.insurance-form__title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.insurance-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-3);
+}
+
+.insurance-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.insurance-field__label {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.insurance-field__help {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.insurance-form__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+} /* @layer pages */

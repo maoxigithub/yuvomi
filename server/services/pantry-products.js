@@ -280,3 +280,43 @@ export function writeMinimumThrough(database, itemId, minQuantity) {
   database.prepare('UPDATE pantry_products SET min_quantity = ? WHERE id = ?').run(next, row.id);
   return true;
 }
+
+/**
+ * Write a barcode given on a batch through to the batch's product (FR-03).
+ *
+ * THE BARCODE NAMES THE PRODUCT: since #1448 a product is the household's
+ * identity for a thing and every batch points at it, so the code lives there
+ * and all its batches answer with it. One code names at most one product: the
+ * partial unique index idx_pantry_products_barcode refuses a second product
+ * (NULL may appear many times). Call it after assignPantryProduct(), so a
+ * renamed batch sets the code of the product it now belongs to.
+ *
+ * The pre-check answers the common conflict; the UNIQUE index is the real
+ * guard, so a code inserted by another connection between check and UPDATE
+ * becomes 'taken' from the constraint error instead of an unhandled 500.
+ * The route checks the outcome inside its transaction: 'taken' is a 409 the
+ * caller raises (and the transaction rolls the write back), 'missing' means
+ * the batch has no product and the code was not written.
+ *
+ * @param {any} database
+ * @param {number|bigint} itemId
+ * @param {string|null} barcode the new code, null clears it
+ * @returns {'ok'|'taken'|'missing'}
+ */
+export function writeBarcodeThrough(database, itemId, barcode) {
+  const row = database.prepare('SELECT product_id FROM pantry_items WHERE id = ?').get(itemId);
+  if (!row || row.product_id == null) return 'missing';
+  const next = barcode ?? null;
+  if (next !== null) {
+    const taken = database.prepare('SELECT id FROM pantry_products WHERE barcode = ? AND id != ?').get(next, row.product_id);
+    if (taken) return 'taken';
+  }
+  try {
+    database.prepare('UPDATE pantry_products SET barcode = ? WHERE id = ?').run(next, row.product_id);
+  } catch (err) {
+    const constraint = /** @type {{ code?: unknown, message?: unknown }} */ (err);
+    if (String(constraint?.code ?? '').startsWith('SQLITE_CONSTRAINT') || /UNIQUE constraint failed/.test(String(constraint?.message ?? ''))) return 'taken';
+    throw err;
+  }
+  return 'ok';
+}

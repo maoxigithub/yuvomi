@@ -59,6 +59,7 @@ function wireItemForm(panel: HTMLElement, context: ItemFormContext) {
   field(panel, '#inv-brand').value = isEdit && item.brand ? item.brand : '';
   field(panel, '#inv-model').value = isEdit && item.model ? item.model : '';
   field(panel, '#inv-serial').value = isEdit && item.serial_number ? item.serial_number : '';
+  field(panel, '#inv-barcode').value = isEdit && item.barcode ? item.barcode : '';
   field(panel, '#inv-vendor').value = isEdit && item.vendor ? item.vendor : '';
   field(panel, '#inv-account').value = isEdit && item.account_username ? item.account_username : '';
   field(panel, '#inv-warranty').value = isEdit && item.warranty_months != null ? String(item.warranty_months) : '';
@@ -291,6 +292,11 @@ export function buildItemForm({ mode, item = null }: { mode: 'create' | 'edit'; 
             <p class="form-hint">${t('inventory.accountUsernameHint')}</p>
           </div>
         </div>
+        <div class="form-group">
+          <label class="form-label" for="inv-barcode">${t('inventory.barcodeLabel')}</label>
+          <input id="inv-barcode" class="form-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+                 placeholder="${t('inventory.barcodePlaceholder')}">
+        </div>
         <div class="form-pair form-pair--wide">
           <div class="form-group">
             <label class="form-label" for="inv-warranty">${t('inventory.warrantyMonthsLabel')}</label>
@@ -346,7 +352,7 @@ export function buildItemForm({ mode, item = null }: { mode: 'create' | 'edit'; 
       {
         label: t('modal.moreDetails'),
         hint: t('inventory.moreDetailsHint'),
-        open: isEdit && (!!edited.brand || !!edited.model || !!edited.serial_number || !!edited.notes
+        open: isEdit && (!!edited.brand || !!edited.model || !!edited.serial_number || !!edited.barcode || !!edited.notes
           || !!edited.photo_data || (edited.attachments?.length ?? 0) > 0
           // Kilometerstand auf einen Blick zeigen: entweder schon gesetzt,
           // oder die Kategorie, fuer die er am haeufigsten gebraucht wird.

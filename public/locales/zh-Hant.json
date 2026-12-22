@@ -180,7 +180,8 @@
         "rewards": "獎勵",
         "pantry": "庫存",
         "inventory": "物品",
-        "schedule": "排班"
+        "schedule": "排班",
+        "insurance": "家庭保險"
     },
     "dashboard": {
         "title": "概覽",
@@ -2366,7 +2367,8 @@
             "dashboard": "概覽",
             "search": "搜尋",
             "inventory": "物品",
-            "waste": "垃圾收集"
+            "waste": "垃圾收集",
+            "insurance": "家庭保險"
         },
         "ics": {
             "title": "ICS 訂閱",
@@ -6666,7 +6668,16 @@
         "moreDetailsHint": "最低庫存、備註",
         "errorLocationGone": "該存放位置已不存在。",
         "errorLocationExists": "已有同名存放位置。請換一個名稱。",
-        "errorLocationLast": "最後一個存放位置無法刪除。請先新增另一個。"
+        "errorLocationLast": "最後一個存放位置無法刪除。請先新增另一個。",
+        "barcodeLabel": "條碼",
+        "barcodePlaceholder": "掃描或輸入條碼",
+        "barcodeScanHint": "用 USB/藍牙掃描槍掃描，或輸入條碼後按 Enter。",
+        "barcodeCameraAction": "相機掃碼",
+        "barcodeCameraStarting": "正在啟動相機…",
+        "barcodeCameraUnsupported": "此環境無法使用相機掃碼（需要 HTTPS 和 BarcodeDetector），請手動輸入條碼。",
+        "barcodeCameraError": "無法開啟相機，請檢查權限或手動輸入條碼。",
+        "barcodeNotFound": "本戶還沒有這個條碼的紀錄。",
+        "errorBarcodeTaken": "此條碼已屬於另一項產品。"
     },
     "inventory": {
         "title": "物品",
@@ -6815,7 +6826,9 @@
         "errorLocationExists": "此處已有同名位置。請換一個名稱。",
         "errorLocationGone": "這個位置已不存在。",
         "errorCategoryGone": "這個類別已不存在。",
-        "editItem": "編輯物品"
+        "editItem": "編輯物品",
+        "barcodeLabel": "條碼",
+        "barcodePlaceholder": "掃描或輸入條碼"
     },
     "documentAttach": {
         "label": "附件",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "已關聯 SSO 登入。",
         "oidc_unlinked": "已解除 SSO 關聯。",
         "byAdmin": "由管理員"
+    },
+    "insurance": {
+        "title": "家庭保險",
+        "add": "新增保單",
+        "edit": "編輯保單",
+        "empty": "尚無保單。",
+        "loadError": "無法載入保單。",
+        "saveFailed": "無法儲存保單。",
+        "deleteFailed": "無法刪除保單。",
+        "deleteConfirm": "要刪除此保單嗎？",
+        "deleted": "保單已刪除。",
+        "search": "搜尋保單號碼",
+        "noResults": "沒有符合的保單。",
+        "all": "全部",
+        "optional": "選填",
+        "days": "天",
+        "status": {
+            "expired": "已過期",
+            "expiring": "即將到期",
+            "valid": "有效",
+            "noEndDate": "無到期日"
+        },
+        "field": {
+            "name": "保單名稱",
+            "policyNumber": "保單號碼",
+            "insurer": "承保公司",
+            "policyType": "險種",
+            "holderName": "投保人",
+            "insuredName": "被保人",
+            "coverageAmount": "保額",
+            "premium": "保費",
+            "paymentFrequency": "繳費週期",
+            "startDate": "生效日",
+            "endDate": "到期日",
+            "renewalReminderDays": "續保提醒提前天數",
+            "note": "備註",
+            "document": "附件",
+            "documentHelp": "Documents 模組中的文件 ID"
+        },
+        "filter": {
+            "status": "狀態",
+            "insurer": "承保公司",
+            "type": "險種"
+        }
     }
 }

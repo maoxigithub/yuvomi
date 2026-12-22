@@ -197,6 +197,11 @@ const MED_FIELDS = {
   prn: flag('As-needed medication; left out on create: not as-needed. Until #2810 an invalid value on create became the default silently.'),
   min_interval_hours: number(`As-needed: the least gap between two doses in hours, above 0 and at most ${MAX_INTERVAL_HOURS}.`, { exclusiveMinimum: 0, maximum: MAX_INTERVAL_HOURS }),
   prn_dose_qty: number('As-needed: the dose, not negative.', { minimum: 0 }),
+  expires_on: OPTIONAL_DAY,
+  expiry_reminder_days: {
+    type: ['integer', 'null'], minimum: 0, maximum: 365,
+    description: 'Days before `expires_on` to remind, 0-365; `null` or left out: the default of 30.',
+  },
 };
 
 /**

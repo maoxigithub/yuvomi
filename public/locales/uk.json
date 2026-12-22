@@ -198,7 +198,8 @@
         "rewards": "Нагороди",
         "pantry": "Запаси",
         "inventory": "Інвентар",
-        "schedule": "Графік змін"
+        "schedule": "Графік змін",
+        "insurance": "Страхування"
     },
     "dashboard": {
         "title": "Огляд",
@@ -2548,7 +2549,8 @@
             "dashboard": "Огляд",
             "search": "Пошук",
             "inventory": "Інвентар",
-            "waste": "Вивезення сміття"
+            "waste": "Вивезення сміття",
+            "insurance": "Страхування"
         },
         "ics": {
             "title": "ICS-підписки",
@@ -6998,7 +7000,16 @@
         "moreDetailsHint": "Мінімальний запас, нотатки",
         "errorLocationGone": "Цього місця зберігання більше немає.",
         "errorLocationExists": "Таке місце зберігання вже є. Виберіть іншу назву.",
-        "errorLocationLast": "Останнє місце зберігання не можна видалити. Спочатку додайте інше."
+        "errorLocationLast": "Останнє місце зберігання не можна видалити. Спочатку додайте інше.",
+        "barcodeLabel": "Штрихкод",
+        "barcodePlaceholder": "Відскануйте або введіть штрихкод",
+        "barcodeScanHint": "Відскануйте сканером USB/Bluetooth або введіть код і натисніть Enter.",
+        "barcodeCameraAction": "Сканувати камерою",
+        "barcodeCameraStarting": "Запуск камери…",
+        "barcodeCameraUnsupported": "Сканування камерою тут недоступне (потрібні HTTPS і BarcodeDetector). Введіть штрихкод вручну.",
+        "barcodeCameraError": "Не вдалося відкрити камеру. Перевірте дозвіл або введіть штрихкод вручну.",
+        "barcodeNotFound": "У цьому домі ще немає запису з таким штрихкодом.",
+        "errorBarcodeTaken": "Цей штрихкод уже належить іншому продукту."
     },
     "inventory": {
         "title": "Інвентар",
@@ -7157,7 +7168,9 @@
         "errorLocationExists": "Таке місце тут уже є. Виберіть іншу назву.",
         "errorLocationGone": "Цього місця більше немає.",
         "errorCategoryGone": "Цієї категорії більше немає.",
-        "editItem": "Редагувати предмет"
+        "editItem": "Редагувати предмет",
+        "barcodeLabel": "Штрихкод",
+        "barcodePlaceholder": "Відскануйте або введіть штрихкод"
     },
     "documentAttach": {
         "label": "Вкладення",
@@ -7541,5 +7554,49 @@
         "oidc_linked": "Вхід через SSO приєднано.",
         "oidc_unlinked": "Приєднання SSO скасовано.",
         "byAdmin": "Адміністратором"
+    },
+    "insurance": {
+        "title": "Страхування",
+        "add": "Додати поліс",
+        "edit": "Редагувати поліс",
+        "empty": "Полісів ще немає.",
+        "loadError": "Не вдалося завантажити поліси.",
+        "saveFailed": "Не вдалося зберегти поліс.",
+        "deleteFailed": "Не вдалося видалити поліс.",
+        "deleteConfirm": "Видалити цей поліс?",
+        "deleted": "Поліс видалено.",
+        "search": "Пошук номера поліса",
+        "noResults": "Відповідних полісів немає.",
+        "all": "Усі",
+        "optional": "Необов'язково",
+        "days": "дні",
+        "status": {
+            "expired": "Прострочений",
+            "expiring": "Скоро спливає",
+            "valid": "Дійсний",
+            "noEndDate": "Без дати закінчення"
+        },
+        "field": {
+            "name": "Назва",
+            "policyNumber": "Номер поліса",
+            "insurer": "Страховик",
+            "policyType": "Тип поліса",
+            "holderName": "Страхувальник",
+            "insuredName": "Застрахований",
+            "coverageAmount": "Страхова сума",
+            "premium": "Внесок",
+            "paymentFrequency": "Періодичність оплати",
+            "startDate": "Початок",
+            "endDate": "Кінець",
+            "renewalReminderDays": "Дні нагадування",
+            "note": "Нотатка",
+            "document": "Документ",
+            "documentHelp": "ID документа з модуля Документи"
+        },
+        "filter": {
+            "status": "Статус",
+            "insurer": "Страховик",
+            "type": "Тип поліса"
+        }
     }
 }

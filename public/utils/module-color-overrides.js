@@ -78,7 +78,7 @@ export function applyModuleColorOverrides(colors) {
 export const BUILTIN_COLOR_MODULES = Object.freeze([
   'dashboard', 'tasks', 'calendar', 'schedule', 'kitchen',
   'notes', 'contacts', 'birthdays', 'budget', 'documents', 'housekeeping', 'waste',
-  'rewards', 'health', 'inventory',
+  'rewards', 'health', 'inventory', 'insurance',
 ]);
 
 /**

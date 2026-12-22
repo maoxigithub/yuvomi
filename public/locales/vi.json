@@ -180,7 +180,8 @@
         "rewards": "Phần thưởng",
         "pantry": "Kho dự trữ",
         "inventory": "Tài sản",
-        "schedule": "Lịch làm việc"
+        "schedule": "Lịch làm việc",
+        "insurance": "Bảo hiểm"
     },
     "dashboard": {
         "title": "Tổng quan",
@@ -2483,7 +2484,8 @@
             "dashboard": "Tổng quan",
             "search": "Tìm kiếm",
             "inventory": "Tài sản",
-            "waste": "Thu gom rác"
+            "waste": "Thu gom rác",
+            "insurance": "Bảo hiểm"
         },
         "ics": {
             "title": "Đăng ký ICS",
@@ -6666,7 +6668,16 @@
         "moreDetailsHint": "Tồn kho tối thiểu, ghi chú",
         "errorLocationGone": "Nơi cất giữ này không còn tồn tại.",
         "errorLocationExists": "Nơi cất giữ này đã có. Hãy chọn tên khác.",
-        "errorLocationLast": "Không thể xóa nơi cất giữ cuối cùng. Hãy thêm một nơi khác trước."
+        "errorLocationLast": "Không thể xóa nơi cất giữ cuối cùng. Hãy thêm một nơi khác trước.",
+        "barcodeLabel": "Mã vạch",
+        "barcodePlaceholder": "Quét hoặc nhập mã vạch",
+        "barcodeScanHint": "Quét bằng đầu đọc USB/Bluetooth hoặc nhập mã rồi nhấn Enter.",
+        "barcodeCameraAction": "Quét bằng camera",
+        "barcodeCameraStarting": "Đang khởi động camera…",
+        "barcodeCameraUnsupported": "Quét bằng camera không khả dụng ở đây (cần HTTPS và BarcodeDetector). Hãy nhập mã vạch bằng tay.",
+        "barcodeCameraError": "Không thể mở camera. Hãy kiểm tra quyền hoặc nhập mã vạch bằng tay.",
+        "barcodeNotFound": "Hộ gia đình này chưa có bản ghi nào cho mã vạch này.",
+        "errorBarcodeTaken": "Mã vạch này đã thuộc về một sản phẩm khác."
     },
     "inventory": {
         "title": "Tài sản",
@@ -6815,7 +6826,9 @@
         "errorLocationExists": "Vị trí này đã có ở đây. Hãy chọn tên khác.",
         "errorLocationGone": "Vị trí này không còn tồn tại.",
         "errorCategoryGone": "Danh mục này không còn tồn tại.",
-        "editItem": "Sửa món đồ"
+        "editItem": "Sửa món đồ",
+        "barcodeLabel": "Mã vạch",
+        "barcodePlaceholder": "Quét hoặc nhập mã vạch"
     },
     "documentAttach": {
         "label": "Tệp đính kèm",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "Đã liên kết đăng nhập SSO.",
         "oidc_unlinked": "Đã hủy liên kết SSO.",
         "byAdmin": "Bởi quản trị viên"
+    },
+    "insurance": {
+        "title": "Bảo hiểm",
+        "add": "Thêm hợp đồng",
+        "edit": "Sửa hợp đồng",
+        "empty": "Chưa có hợp đồng nào.",
+        "loadError": "Không tải được hợp đồng.",
+        "saveFailed": "Không lưu được hợp đồng.",
+        "deleteFailed": "Không xóa được hợp đồng.",
+        "deleteConfirm": "Xóa hợp đồng này?",
+        "deleted": "Đã xóa hợp đồng.",
+        "search": "Tìm số hợp đồng",
+        "noResults": "Không có hợp đồng phù hợp.",
+        "all": "Tất cả",
+        "optional": "Tùy chọn",
+        "days": "ngày",
+        "status": {
+            "expired": "Hết hạn",
+            "expiring": "Sắp hết hạn",
+            "valid": "Còn hiệu lực",
+            "noEndDate": "Không có ngày hết hạn"
+        },
+        "field": {
+            "name": "Tên",
+            "policyNumber": "Số hợp đồng",
+            "insurer": "Công ty bảo hiểm",
+            "policyType": "Loại bảo hiểm",
+            "holderName": "Người mua",
+            "insuredName": "Người được bảo hiểm",
+            "coverageAmount": "Số tiền bảo hiểm",
+            "premium": "Phí",
+            "paymentFrequency": "Tần suất thanh toán",
+            "startDate": "Bắt đầu",
+            "endDate": "Kết thúc",
+            "renewalReminderDays": "Số ngày nhắc",
+            "note": "Ghi chú",
+            "document": "Tài liệu",
+            "documentHelp": "ID tài liệu từ mô-đun Tài liệu"
+        },
+        "filter": {
+            "status": "Trạng thái",
+            "insurer": "Công ty bảo hiểm",
+            "type": "Loại bảo hiểm"
+        }
     }
 }

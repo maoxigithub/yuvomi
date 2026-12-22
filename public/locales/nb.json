@@ -180,7 +180,8 @@
         "rewards": "Belønninger",
         "pantry": "Spiskammer",
         "inventory": "Inventar",
-        "schedule": "Planlegging"
+        "schedule": "Planlegging",
+        "insurance": "Forsikring"
     },
     "dashboard": {
         "title": "Oversikt",
@@ -2520,7 +2521,8 @@
             "dashboard": "Oversikt",
             "search": "Søk",
             "inventory": "Inventar",
-            "waste": "Avfallshåndtering"
+            "waste": "Avfallshåndtering",
+            "insurance": "Forsikring"
         },
         "ics": {
             "title": "ICS-abonnementer",
@@ -6666,7 +6668,16 @@
         "moreDetailsHint": "Minimumsbeholdning, notater",
         "errorLocationGone": "Dette lagringsstedet eksisterer ikke lenger.",
         "errorLocationExists": "Dette lagringsstedet finnes allerede. Velg et annet navn.",
-        "errorLocationLast": "Det siste lagringsstedet kan ikke slettes. Legg til et annet først."
+        "errorLocationLast": "Det siste lagringsstedet kan ikke slettes. Legg til et annet først.",
+        "barcodeLabel": "Strekkode",
+        "barcodePlaceholder": "Skann eller skriv inn en strekkode",
+        "barcodeScanHint": "Skann med en USB-/Bluetooth-skanner eller skriv koden og trykk Enter.",
+        "barcodeCameraAction": "Skann med kamera",
+        "barcodeCameraStarting": "Kameraen starter…",
+        "barcodeCameraUnsupported": "Kameraskanning er ikke tilgjengelig her (HTTPS og BarcodeDetector kreves). Skriv strekkoden for hånd.",
+        "barcodeCameraError": "Kunne ikke åpne kameraet. Sjekk tillatelsen eller skriv strekkoden for hånd.",
+        "barcodeNotFound": "Denne husstanden har ingen registrering av denne strekkoden ennå.",
+        "errorBarcodeTaken": "Denne strekkoden tilhører allerede et annet produkt."
     },
     "inventory": {
         "title": "Inventar",
@@ -6815,7 +6826,9 @@
         "errorLocationExists": "Denne lokasjonen finnes allerede her. Velg et annet navn.",
         "errorLocationGone": "Denne lokasjonen finnes ikke lenger.",
         "errorCategoryGone": "Denne kategorien finnes ikke lenger.",
-        "editItem": "Rediger element"
+        "editItem": "Rediger element",
+        "barcodeLabel": "Strekkode",
+        "barcodePlaceholder": "Skann eller skriv inn en strekkode"
     },
     "documentAttach": {
         "label": "Vedlegg",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "SSO-pålogging koblet til.",
         "oidc_unlinked": "SSO-kobling fjernet.",
         "byAdmin": "Av en administrator"
+    },
+    "insurance": {
+        "title": "Forsikring",
+        "add": "Legg til polise",
+        "edit": "Rediger polise",
+        "empty": "Ingen forsikringspolise ennå.",
+        "loadError": "Kunne ikke laste forsikringspolisene.",
+        "saveFailed": "Kunne ikke lagre polisen.",
+        "deleteFailed": "Kunne ikke slette polisen.",
+        "deleteConfirm": "Slette denne polisen?",
+        "deleted": "Polisen er slettet.",
+        "search": "Søk etter polisenummer",
+        "noResults": "Ingen treff.",
+        "all": "Alle",
+        "optional": "Valgfritt",
+        "days": "dager",
+        "status": {
+            "expired": "Utløpt",
+            "expiring": "Utløper snart",
+            "valid": "Gyldig",
+            "noEndDate": "Ingen sluttdato"
+        },
+        "field": {
+            "name": "Navn",
+            "policyNumber": "Polisenummer",
+            "insurer": "Forsikringsselskap",
+            "policyType": "Polisetype",
+            "holderName": "Forsikringstaker",
+            "insuredName": "Forsikret",
+            "coverageAmount": "Forsikringsbeløp",
+            "premium": "Premie",
+            "paymentFrequency": "Betalingsfrekvens",
+            "startDate": "Start",
+            "endDate": "Slutt",
+            "renewalReminderDays": "Påminnelsesdager",
+            "note": "Notat",
+            "document": "Dokument",
+            "documentHelp": "Dokument-ID fra modulen Dokumenter"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Forsikringsselskap",
+            "type": "Polisetype"
+        }
     }
 }

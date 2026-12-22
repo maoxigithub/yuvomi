@@ -229,7 +229,7 @@ test('migration 253 leaves updated_at of every batch alone and puts the trigger 
 
 test('pantry_products: unique per key and unit as stored, product_id cascades, the minimum is the last column (v276)', () => {
   const columns = db.prepare('PRAGMA table_info(pantry_products)').all().map((c) => c.name);
-  assert.deepEqual(columns, ['id', 'name', 'name_key', 'unit', 'category', 'created_by', 'created_at', 'updated_at', 'min_quantity']);
+  assert.deepEqual(columns, ['id', 'name', 'name_key', 'unit', 'category', 'created_by', 'created_at', 'updated_at', 'min_quantity', 'barcode']);
   assert.ok(db.prepare('PRAGMA table_info(pantry_items)').all().some((c) => c.name === 'min_quantity'),
     'the batch column stays: no destructive change, the previous version still finds it');
 

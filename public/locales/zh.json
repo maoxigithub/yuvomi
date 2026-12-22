@@ -180,7 +180,8 @@
         "rewards": "奖励",
         "pantry": "库存",
         "inventory": "物品",
-        "schedule": "排班"
+        "schedule": "排班",
+        "insurance": "家庭保险"
     },
     "dashboard": {
         "title": "概览",
@@ -2366,7 +2367,8 @@
             "dashboard": "概览",
             "search": "搜索",
             "inventory": "物品",
-            "waste": "垃圾收集"
+            "waste": "垃圾收集",
+            "insurance": "家庭保险"
         },
         "ics": {
             "title": "ICS 订阅",
@@ -6666,7 +6668,16 @@
         "moreDetailsHint": "最低库存、备注",
         "errorLocationGone": "该存放位置已不存在。",
         "errorLocationExists": "已有同名存放位置。请换一个名称。",
-        "errorLocationLast": "最后一个存放位置无法删除。请先添加另一个。"
+        "errorLocationLast": "最后一个存放位置无法删除。请先添加另一个。",
+        "barcodeLabel": "条码",
+        "barcodePlaceholder": "扫描或输入条码",
+        "barcodeScanHint": "用 USB/蓝牙扫码枪扫描，或输入条码后按回车。",
+        "barcodeCameraAction": "摄像头扫码",
+        "barcodeCameraStarting": "正在启动摄像头…",
+        "barcodeCameraUnsupported": "此环境无法使用摄像头扫码（需要 HTTPS 和 BarcodeDetector），请手动输入条码。",
+        "barcodeCameraError": "无法打开摄像头，请检查权限或手动输入条码。",
+        "barcodeNotFound": "本户还没有这个条码的记录。",
+        "errorBarcodeTaken": "该条码已属于另一件产品。"
     },
     "inventory": {
         "title": "物品",
@@ -6815,7 +6826,9 @@
         "errorLocationExists": "此处已有同名位置。请换一个名称。",
         "errorLocationGone": "这个位置已不存在。",
         "errorCategoryGone": "这个类别已不存在。",
-        "editItem": "编辑物品"
+        "editItem": "编辑物品",
+        "barcodeLabel": "条码",
+        "barcodePlaceholder": "扫描或输入条码"
     },
     "documentAttach": {
         "label": "附件",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "已关联 SSO 登录。",
         "oidc_unlinked": "已解除 SSO 关联。",
         "byAdmin": "由管理员"
+    },
+    "insurance": {
+        "title": "家庭保险",
+        "add": "添加保单",
+        "edit": "编辑保单",
+        "empty": "还没有保单。",
+        "loadError": "无法加载保单。",
+        "saveFailed": "保存保单失败。",
+        "deleteFailed": "删除保单失败。",
+        "deleteConfirm": "删除这张保单？",
+        "deleted": "保单已删除。",
+        "search": "按保单号搜索",
+        "noResults": "没有匹配的保单。",
+        "all": "全部",
+        "optional": "可选",
+        "days": "天",
+        "status": {
+            "expired": "已过期",
+            "expiring": "即将到期",
+            "valid": "有效",
+            "noEndDate": "无到期日"
+        },
+        "field": {
+            "name": "保单名称",
+            "policyNumber": "保单号",
+            "insurer": "承保公司",
+            "policyType": "险种",
+            "holderName": "投保人",
+            "insuredName": "被保人",
+            "coverageAmount": "保额",
+            "premium": "保费",
+            "paymentFrequency": "缴费周期",
+            "startDate": "生效日",
+            "endDate": "到期日",
+            "renewalReminderDays": "续保提醒提前天数",
+            "note": "备注",
+            "document": "附件",
+            "documentHelp": "Documents 模块中的文档 ID"
+        },
+        "filter": {
+            "status": "状态",
+            "insurer": "承保公司",
+            "type": "险种"
+        }
     }
 }

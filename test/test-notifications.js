@@ -118,6 +118,7 @@ function makeDb({ withNotificationTables = true } = {}) {
       visibility TEXT NOT NULL DEFAULT 'family'
     );
     CREATE TABLE family_document_access (document_id INTEGER NOT NULL, user_id INTEGER NOT NULL);
+    CREATE TABLE medications (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, expires_on TEXT); CREATE TABLE insurance_policies (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, end_date TEXT);
     -- Minimal, nur genug fuer den 'health_prevention_due'-Zweig in
     -- processDueNotifications() UND fuer syncAllPreventionReminders() -
     -- ohne diese zwei Tabellen scheitert schon die Sync-Abfrage, bevor die

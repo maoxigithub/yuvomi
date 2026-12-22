@@ -175,6 +175,7 @@ const README_HEADINGS = {
   budget: 'Budget',
   documents: 'Documents',
   health: 'Health',
+  insurance: 'Insurance',
   rewards: 'Rewards',
   housekeeping: 'Housekeeping',
   waste: 'Waste collection',

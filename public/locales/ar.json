@@ -207,7 +207,8 @@
         "rewards": "المكافآت",
         "pantry": "المؤن",
         "inventory": "المقتنيات",
-        "schedule": "جدول المناوبات"
+        "schedule": "جدول المناوبات",
+        "insurance": "تأمين"
     },
     "dashboard": {
         "title": "لوحة التحكم",
@@ -2640,7 +2641,8 @@
             "dashboard": "لوحة التحكم",
             "search": "بحث",
             "inventory": "المقتنيات",
-            "waste": "جمع النفايات"
+            "waste": "جمع النفايات",
+            "insurance": "تأمين"
         },
         "ics": {
             "title": "اشتراكات ICS",
@@ -7166,7 +7168,16 @@
         "moreDetailsHint": "الحد الأدنى للمخزون، ملاحظات",
         "errorLocationGone": "لم يعد مكان التخزين هذا موجودًا.",
         "errorLocationExists": "مكان التخزين هذا موجود بالفعل. اختر اسمًا آخر.",
-        "errorLocationLast": "لا يمكن حذف آخر مكان تخزين. أضف مكانًا آخر أولًا."
+        "errorLocationLast": "لا يمكن حذف آخر مكان تخزين. أضف مكانًا آخر أولًا.",
+        "barcodeLabel": "الباركود",
+        "barcodePlaceholder": "امسح أو اكتب الباركود",
+        "barcodeScanHint": "امسح باستخدام ماسح USB/بلوتوث أو اكتب الرمز واضغط Enter.",
+        "barcodeCameraAction": "المسح بالكاميرا",
+        "barcodeCameraStarting": "جارٍ تشغيل الكاميرا…",
+        "barcodeCameraUnsupported": "مسح الكاميرا غير متاح هنا (يلزم HTTPS وBarcodeDetector). اكتب الباركود يدويًا.",
+        "barcodeCameraError": "تعذّر فتح الكاميرا. تحقق من الإذن أو اكتب الباركود يدويًا.",
+        "barcodeNotFound": "لا يوجد حتى الآن سجل لهذا الباركود في هذه الأسرة.",
+        "errorBarcodeTaken": "هذا الباركود مسجّل بالفعل لمنتج آخر."
     },
     "inventory": {
         "title": "المقتنيات",
@@ -7330,7 +7341,9 @@
         "errorLocationExists": "هذا الموقع موجود هنا بالفعل. اختر اسمًا آخر.",
         "errorLocationGone": "هذا الموقع لم يعد موجودًا.",
         "errorCategoryGone": "هذه الفئة لم تعد موجودة.",
-        "editItem": "تعديل الغرض"
+        "editItem": "تعديل الغرض",
+        "barcodeLabel": "الباركود",
+        "barcodePlaceholder": "امسح أو اكتب الباركود"
     },
     "documentAttach": {
         "label": "المرفقات",
@@ -7719,5 +7732,49 @@
         "oidc_linked": "تم ربط تسجيل الدخول عبر SSO.",
         "oidc_unlinked": "تم إلغاء ربط SSO.",
         "byAdmin": "بواسطة مسؤول"
+    },
+    "insurance": {
+        "title": "تأمين",
+        "add": "إضافة وثيقة",
+        "edit": "تعديل الوثيقة",
+        "empty": "لا توجد وثائق تأمين بعد.",
+        "loadError": "تعذر تحميل الوثائق.",
+        "saveFailed": "تعذر حفظ الوثيقة.",
+        "deleteFailed": "تعذر حذف الوثيقة.",
+        "deleteConfirm": "حذف هذه الوثيقة؟",
+        "deleted": "تم حذف الوثيقة.",
+        "search": "البحث برقم الوثيقة",
+        "noResults": "لا توجد وثائق مطابقة.",
+        "all": "الكل",
+        "optional": "اختياري",
+        "days": "أيام",
+        "status": {
+            "expired": "منتهية",
+            "expiring": "تنتهي قريباً",
+            "valid": "سارية",
+            "noEndDate": "بلا تاريخ انتهاء"
+        },
+        "field": {
+            "name": "الاسم",
+            "policyNumber": "رقم الوثيقة",
+            "insurer": "شركة التأمين",
+            "policyType": "نوع التأمين",
+            "holderName": "حامل الوثيقة",
+            "insuredName": "المؤمَّن له",
+            "coverageAmount": "مبلغ التغطية",
+            "premium": "القسط",
+            "paymentFrequency": "دورية السداد",
+            "startDate": "البداية",
+            "endDate": "النهاية",
+            "renewalReminderDays": "أيام التذكير",
+            "note": "ملاحظة",
+            "document": "مستند",
+            "documentHelp": "معرّف المستند من وحدة المستندات"
+        },
+        "filter": {
+            "status": "الحالة",
+            "insurer": "شركة التأمين",
+            "type": "نوع التأمين"
+        }
     }
 }

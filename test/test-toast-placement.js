@@ -311,6 +311,9 @@ const DIALOG_REGISTRY = {
   'public/pages/dashboard/onboarding.ts': [{ bars: ['onboarding-actions'] }],
   'public/pages/documents/dialogs/dms-link.ts': [{ bars: ['dms-preview__header', 'dms-preview__actions'] }],
   'public/pages/inventory/dialogs/booking-picker.ts': [{ bars: ['inventory-booking-picker__header', 'inventory-booking-picker__nav', 'inventory-booking-picker__role-footer'] }],
+  // Kamera-Overlay des Barcode-Scans: der einzige Knopf (Abbrechen,
+  // btn btn--secondary) sitzt in .barcode-camera-panel ohne eigene Leiste.
+  'public/pages/pantry/barcode.ts': [{ none: true, why: 'Kamera-Overlay: Abbrechen liegt als btn btn--secondary in .barcode-camera-panel, keine eigene Leiste ist ausgezeichnet' }],
   'public/pages/subscriptions/dialogs/logo-picker.ts': [{ bars: ['subscriptions-logo-picker-head', 'subscriptions-logo-search'] }],
   // R17 (E13): das Filter-Popover am Desktop baut das Filterblatt selbst, fuer
   // jedes Modul, das es am Knopf oeffnet (Aufgaben, Kalender). Inhalt und Fuss

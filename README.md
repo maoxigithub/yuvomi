@@ -26,7 +26,7 @@
     <a href="README.de.md" hreflang="de">Auf&nbsp;Deutsch</a>
   </p>
 
-  <p><b>20</b>&nbsp;modules&nbsp;&nbsp;·&nbsp; <b>27</b>&nbsp;languages&nbsp;&nbsp;·&nbsp; <b>0</b>&nbsp;trackers&nbsp;&nbsp;·&nbsp; <b>1</b>&nbsp;SQLite&nbsp;file&nbsp;&nbsp;·&nbsp; <b>256&nbsp;MB</b>&nbsp;RAM&nbsp;minimum</p>
+  <p><b>21</b>&nbsp;modules&nbsp;&nbsp;·&nbsp; <b>27</b>&nbsp;languages&nbsp;&nbsp;·&nbsp; <b>0</b>&nbsp;trackers&nbsp;&nbsp;·&nbsp; <b>1</b>&nbsp;SQLite&nbsp;file&nbsp;&nbsp;·&nbsp; <b>256&nbsp;MB</b>&nbsp;RAM&nbsp;minimum</p>
 
   <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-dark-mobile.webp" width="200">
@@ -90,16 +90,16 @@ the app offers it, or on iPhone and iPad choose Share, then Add to Home Screen.
 
 [More on yuvomi.cloud](https://yuvomi.cloud/#family)
 
-## The twenty modules
+## The twenty-one modules
 
 Switch off what your household doesn't need, and it disappears from everyone's menu. Inventory,
 Waste collection and Schedule start switched off.
 
 <details>
 <summary>
-All 20 modules, one line each<br>
+All 21 modules, one line each<br>
 <b>Plan</b> - Tasks · Calendar · Rewards · Notes &amp; Contacts · Schedule<br>
-<b>Household</b> - Kitchen (Meals · Recipes · Shopping · Pantry) · Housekeeping · Waste collection · Documents · Inventory<br>
+<b>Household</b> - Kitchen (Meals · Recipes · Shopping · Pantry) · Housekeeping · Waste collection · Documents · Inventory · Insurance<br>
 <b>People</b> - Health · Birthdays<br>
 <b>Finance</b> - Budget<br>
 <b>Settings</b> - Family · Reminders · API Tokens · Backup
@@ -121,6 +121,7 @@ All 20 modules, one line each<br>
 | **Documents** | Searchable family files in folders, stored locally, on WebDAV or in Google Drive. |
 | **Inventory** | What you own, with purchase price, warranty, linked receipts, a service log and recurring deadline reminders. Off by default. |
 | **Health** | Per-member vitals, medications, preventive care, labs, activity, cycle tracking, a fasting journal and a nutrition log, with trend charts. |
+| **Insurance** | Household policies: policy number, insurer, policy type, policy holder and insured person, coverage amount, premium, payment frequency, start and end date, a renewal reminder and a document attachment. |
 | **Birthdays** | Birthdays and optional name days, with calendar entries, ages and reminders. |
 | **Budget** | Income, expenses, accounts, loans, subscriptions and shared expenses with debt simplification. |
 | **Family** | Member profiles with roles, and invite links where new members pick their own password. |

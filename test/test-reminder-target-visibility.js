@@ -615,7 +615,7 @@ test('jede Herkunft ist fuer den Haushaltskanal ausdruecklich eingeordnet', () =
   const of = (policy) => Object.keys(HOUSEHOLD_CHANNEL_POLICY).filter((type) => HOUSEHOLD_CHANNEL_POLICY[type] === policy).sort();
   assert.deepEqual(of('personal'), [
     'cycle_log_nudge', 'cycle_period', 'fasting_goal', 'fasting_next_start',
-    'health_prevention_due', 'schedule_entry', 'schedule_extra_entry', 'shopping_move_returned',
+    'health_prevention_due', 'insurance_expiry', 'medication_expiry', 'schedule_entry', 'schedule_extra_entry', 'shopping_move_returned',
   ]);
   assert.deepEqual(of('household'), ['pantry_item', 'waste_pickup']);
   assert.deepEqual(of('row'), ['document_expiry', ...TARGET_ENTITY_TYPES].sort());
@@ -631,7 +631,7 @@ test('Haushaltskanal: die Einordnung je Herkunft, an der Klausel der Zustellung 
   const expected = new Map();
   const add = (type, entityId, pub) => expected.set(insertReminder(database, owner, type, entityId), [type, pub]);
 
-  for (const type of ['cycle_period', 'cycle_log_nudge', 'health_prevention_due', 'fasting_goal', 'fasting_next_start', 'schedule_entry', 'schedule_extra_entry']) {
+  for (const type of ['cycle_period', 'cycle_log_nudge', 'health_prevention_due', 'fasting_goal', 'fasting_next_start', 'insurance_expiry', 'medication_expiry', 'schedule_entry', 'schedule_extra_entry']) {
     add(type, 1, 0);
   }
   add('pantry_item', 1, 1);

@@ -180,7 +180,8 @@
         "rewards": "Recompensas",
         "pantry": "Despensa",
         "inventory": "Inventário",
-        "schedule": "Turnos"
+        "schedule": "Turnos",
+        "insurance": "Seguro"
     },
     "dashboard": {
         "title": "Painel",
@@ -2366,7 +2367,8 @@
             "dashboard": "Painel",
             "search": "Pesquisar",
             "inventory": "Inventário",
-            "waste": "Coleta de lixo"
+            "waste": "Coleta de lixo",
+            "insurance": "Seguro"
         },
         "ics": {
             "title": "Assinaturas ICS",
@@ -6338,7 +6340,9 @@
         "errorLocationExists": "Este local já existe aqui. Escolha outro nome.",
         "errorLocationGone": "Este local não existe mais.",
         "errorCategoryGone": "Esta categoria não existe mais.",
-        "editItem": "Editar item"
+        "editItem": "Editar item",
+        "barcodeLabel": "Código de barras",
+        "barcodePlaceholder": "Escaneie ou digite um código de barras"
     },
     "join": {
         "title": "Configure sua conta",
@@ -6528,7 +6532,16 @@
         "moreDetailsHint": "Estoque mínimo, notas",
         "errorLocationGone": "Este local de armazenamento não existe mais.",
         "errorLocationExists": "Este local de armazenamento já existe. Escolha outro nome.",
-        "errorLocationLast": "O último local de armazenamento não pode ser excluído. Adicione outro primeiro."
+        "errorLocationLast": "O último local de armazenamento não pode ser excluído. Adicione outro primeiro.",
+        "barcodeLabel": "Código de barras",
+        "barcodePlaceholder": "Escaneie ou digite um código de barras",
+        "barcodeScanHint": "Escaneie com um leitor USB/Bluetooth ou digite o código e pressione Enter.",
+        "barcodeCameraAction": "Escanear com a câmera",
+        "barcodeCameraStarting": "Iniciando a câmera…",
+        "barcodeCameraUnsupported": "A leitura pela câmera não está disponível aqui (requer HTTPS e BarcodeDetector). Digite o código de barras manualmente.",
+        "barcodeCameraError": "Não foi possível abrir a câmera. Verifique a permissão ou digite o código manualmente.",
+        "barcodeNotFound": "Esta casa ainda não tem registro deste código de barras.",
+        "errorBarcodeTaken": "Este código de barras já pertence a outro produto."
     },
     "rewards": {
         "title": "Recompensas",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "Login com SSO vinculado.",
         "oidc_unlinked": "Vínculo com SSO removido.",
         "byAdmin": "Por um administrador"
+    },
+    "insurance": {
+        "title": "Seguro",
+        "add": "Adicionar apólice",
+        "edit": "Editar apólice",
+        "empty": "Ainda não há apólices.",
+        "loadError": "Não foi possível carregar as apólices.",
+        "saveFailed": "Não foi possível salvar a apólice.",
+        "deleteFailed": "Não foi possível excluir a apólice.",
+        "deleteConfirm": "Excluir esta apólice?",
+        "deleted": "Apólice excluída.",
+        "search": "Buscar número da apólice",
+        "noResults": "Nenhuma apólice correspondente.",
+        "all": "Todos",
+        "optional": "Opcional",
+        "days": "dias",
+        "status": {
+            "expired": "Vencida",
+            "expiring": "Vencendo em breve",
+            "valid": "Válida",
+            "noEndDate": "Sem data de término"
+        },
+        "field": {
+            "name": "Nome",
+            "policyNumber": "Número da apólice",
+            "insurer": "Seguradora",
+            "policyType": "Tipo de apólice",
+            "holderName": "Titular",
+            "insuredName": "Segurado",
+            "coverageAmount": "Cobertura",
+            "premium": "Prêmio",
+            "paymentFrequency": "Frequência de pagamento",
+            "startDate": "Início",
+            "endDate": "Fim",
+            "renewalReminderDays": "Dias de aviso",
+            "note": "Nota",
+            "document": "Documento",
+            "documentHelp": "ID do documento do módulo Documentos"
+        },
+        "filter": {
+            "status": "Status",
+            "insurer": "Seguradora",
+            "type": "Tipo de apólice"
+        }
     }
 }

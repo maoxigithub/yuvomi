@@ -19,6 +19,8 @@ import { careAwareClause, readableClause, writableChild, writableClause } from '
 import { validateRequest } from '../../api/validate-request.ts';
 import { sqlInList } from '../../utils/sql-in-list.ts';
 import { MAX_SCHEDULES_ON_CREATE } from '../../services/health-fields.js';
+import { reminderDateBefore, reminderIsInThePast, REMINDER_TIME_SUFFIX } from '../../utils/reminder-schedule.js';
+import { todayKey } from '../../utils/timezone.js';
 
 const router = express.Router();
 
@@ -37,6 +39,80 @@ const router = express.Router();
 
 /** Zeitpunkt eines Dosis-Eintrags fuer Filter und Reihenfolge (GET .../logs). */
 const LOG_WHEN = 'COALESCE(scheduled_at, taken_at, created_at)';
+
+// FR-01: the expiry reminder fires this many days before `expires_on` unless
+// the medication says otherwise (0-365).
+const EXPIRY_REMINDER_MIN_DAYS = 0;
+const EXPIRY_REMINDER_MAX_DAYS = 365;
+const EXPIRY_REMINDER_DEFAULT_DAYS = 30;
+
+/**
+ * `expiry_reminder_days` is optional: `null`/`""` means the default of 30
+ * (not "no reminder" - the date is the switch).
+ * @param {unknown} value
+ * @returns {{ value: number | null | undefined, error: string | null }}
+ */
+function expiryReminderDaysCheck(value) {
+  if (value === undefined) return { value: undefined, error: null };
+  if (value === null || value === '') return { value: null, error: null };
+  const parsed = v.num(value, 'expiry_reminder_days');
+  if (parsed.error) return parsed;
+  const days = parsed.value;
+  if (days === null || !Number.isInteger(days) || days < EXPIRY_REMINDER_MIN_DAYS || days > EXPIRY_REMINDER_MAX_DAYS) {
+    return { value: null, error: `expiry_reminder_days must be an integer between ${EXPIRY_REMINDER_MIN_DAYS} and ${EXPIRY_REMINDER_MAX_DAYS}.` };
+  }
+  return { value: days, error: null };
+}
+
+/**
+ * Erinnerungs-Sync fuer den Ablauf eines Medikaments nach dem Muster von
+ * server/routes/documents/items.ts#syncDocumentExpiryReminder: erst loeschen,
+ * dann - falls die Bedingungen greifen - neu anlegen. Steht aber schon genau
+ * EINE Zeile mit dem gewollten Termin, bleibt sie unangetastet: ein PATCH, der
+ * nur den Namen aendert, darf dismissed/pushed_at nicht zuruecksetzen (sonst
+ * kaeme dieselbe Meldung noch einmal).
+ * Eigentuemer ist `created_by` = die Person des Medikaments (`user_id`).
+ *
+ * Der Vorlauf ist `expiry_reminder_days`, ohne Angabe 30. Liegt der Termin
+ * (`expires_on` minus Vorlauf, 09:00) schon in der Vergangenheit, wird er auf
+ * den heutigen 09:00 geklemmt (wie pantry-reminders); ein bereits abgelaufenes
+ * Datum bekommt keine Erinnerung.
+ * @param {{ id: number, user_id: number, expires_on: string | null, expiry_reminder_days: number | null }} med
+ */
+function syncMedicationExpiryReminder(med) {
+  const database = db.get();
+  const existing = database.prepare(`
+    SELECT id, remind_at FROM reminders
+    WHERE entity_type = 'medication_expiry' AND entity_id = ?
+    ORDER BY id
+  `).all(med.id);
+
+  let remindAt = null;
+  if (med.expires_on && med.user_id) {
+    const lead = typeof med.expiry_reminder_days === 'number' ? med.expiry_reminder_days : EXPIRY_REMINDER_DEFAULT_DAYS;
+    remindAt = reminderDateBefore(med.expires_on, lead);
+    if (reminderIsInThePast(remindAt)) {
+      // Der Vorlauf liegt schon hinter uns, das Datum aber noch nicht: eine
+      // Ablaufwarnung ist eine Morgenfrage, kein Sofortalarm - der Termin wird
+      // auf den heutigen 09:00 geklemmt statt verworfen (wie pantry-reminders).
+      // Ein bereits abgelaufenes Medikament bekommt keine Erinnerung.
+      const today = todayKey(database);
+      remindAt = med.expires_on < today ? null : `${today}${REMINDER_TIME_SUFFIX}`;
+    }
+  }
+
+  if (remindAt !== null && existing.length === 1 && existing[0].remind_at === remindAt) return;
+
+  database.prepare(`
+    DELETE FROM reminders WHERE entity_type = 'medication_expiry' AND entity_id = ?
+  `).run(med.id);
+  if (remindAt === null) return;
+
+  database.prepare(`
+    INSERT INTO reminders (entity_type, entity_id, remind_at, created_by)
+    VALUES ('medication_expiry', ?, ?, ?)
+  `).run(med.id, remindAt, med.user_id);
+}
 
 /**
  * Zieht `qty` vom erfassten Bestand ab, nie unter 0. Ohne erfassten Bestand
@@ -253,7 +329,10 @@ router.post('/medications', validateRequest(), (req, res) => {
   const stockUnit  = v.str(b.stock_unit, 'stock_unit', { max: MAX_UNIT, required: false });
   const note       = v.str(b.note, 'note', { max: v.MAX_TEXT, required: false });
 
-  const errors = v.collectErrors([name, dosageText, form, stockUnit, note]);
+  const expiresOn = v.date(b.expires_on, 'expires_on');
+  const expiryReminderDays = expiryReminderDaysCheck(b.expiry_reminder_days);
+
+  const errors = v.collectErrors([name, dosageText, form, stockUnit, note, expiresOn, expiryReminderDays]);
 
   // Optionaler Einnahmeplan (#2054): das Formular legt ein neues Medikament
   // und seine Zeitfenster in EINEM Request an. Vorher waren es mehrere, und
@@ -289,14 +368,16 @@ router.post('/medications', validateRequest(), (req, res) => {
   const medId = withTx(db.get(), () => {
     const result = db.get().prepare(`
       INSERT INTO medications (user_id, name, dosage_text, form, active, prn, stock_qty, stock_unit, refill_threshold, note, visibility,
-                               min_interval_hours, prn_dose_qty)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                               min_interval_hours, prn_dose_qty, expires_on, expiry_reminder_days)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(owner.ownerId, name.value, dosageText.value, form.value,
            active === undefined ? 1 : active, prn === undefined ? 0 : prn,
            b.stock_qty ?? null, stockUnit.value, b.refill_threshold ?? null, note.value,
            b.visibility || defaultVisibilityFor(db.get(), owner.ownerId, 'meds'),
-           b.min_interval_hours ?? null, b.prn_dose_qty ?? null);
+           b.min_interval_hours ?? null, b.prn_dose_qty ?? null,
+           expiresOn.value ?? null, expiryReminderDays.value ?? null);
     for (const sched of schedules) insertSchedule(result.lastInsertRowid, sched);
+    syncMedicationExpiryReminder(db.get().prepare('SELECT * FROM medications WHERE id = ?').get(result.lastInsertRowid));
     return result.lastInsertRowid;
   });
 
@@ -337,12 +418,19 @@ router.patch('/medications/:id', validateRequest(), (req, res) => {
   if (b.prn !== undefined)              fields.prn = toBit(b.prn);
   if (b.min_interval_hours !== undefined) fields.min_interval_hours = b.min_interval_hours;
   if (b.prn_dose_qty !== undefined)       fields.prn_dose_qty = b.prn_dose_qty;
+  if (b.expires_on !== undefined)         { const r = v.date(b.expires_on, 'expires_on'); checks.push(r); if (!r.error) fields.expires_on = r.value; }
+  if (b.expiry_reminder_days !== undefined) { const r = expiryReminderDaysCheck(b.expiry_reminder_days); checks.push(r); if (!r.error) fields.expiry_reminder_days = r.value; }
 
   const errors = v.collectErrors(checks);
   if (errors.length) return badRequest(res, errors);
 
-  applyUpdate('medications', id, fields);
-  res.json({ data: db.get().prepare('SELECT * FROM medications WHERE id = ?').get(id) });
+  const updated = withTx(db.get(), () => {
+    applyUpdate('medications', id, fields);
+    const row = db.get().prepare('SELECT * FROM medications WHERE id = ?').get(id);
+    syncMedicationExpiryReminder(row);
+    return row;
+  });
+  res.json({ data: updated });
 });
 
 // DELETE /medications/:id
@@ -354,7 +442,10 @@ router.delete('/medications/:id', validateRequest(), (req, res) => {
   const existing = medicationWritable(id, viewer);
   if (!existing) return res.status(404).json({ error: 'Medication not found.', code: 404, reason: 'health_medication_not_found' });
 
-  db.get().prepare('DELETE FROM medications WHERE id = ?').run(id);
+  withTx(db.get(), () => {
+    db.get().prepare("DELETE FROM reminders WHERE entity_type = 'medication_expiry' AND entity_id = ?").run(id);
+    db.get().prepare('DELETE FROM medications WHERE id = ?').run(id);
+  });
   res.status(204).end();
 });
 

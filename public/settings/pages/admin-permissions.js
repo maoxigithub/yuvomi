@@ -39,6 +39,7 @@ import {
 
 // ── Statik ───────────────────────────────────────────────────────────────────
 
+/** @type {Record<string, string>} */
 const MODULE_ACCENT = {
   calendar: 'var(--module-calendar)',
   schedule: 'var(--module-schedule)',
@@ -55,6 +56,7 @@ const MODULE_ACCENT = {
   waste: 'var(--module-waste)',
   rewards: 'var(--module-rewards)',
   health: 'var(--module-health)',
+  insurance: 'var(--module-insurance)',
 };
 
 const WIDGET_LABEL_KEYS = {

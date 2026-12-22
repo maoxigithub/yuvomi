@@ -122,6 +122,7 @@ function itemProperties({ create }) {
     brand: text(MAX_SHORT, true),
     model: text(MAX_SHORT, true),
     serial_number: text(MAX_SHORT, true),
+    barcode: text(MAX_SHORT, true, 'The item\'s barcode (a code the household typed or scanned); may repeat.'),
     vendor: text(MAX_SHORT, true),
     account_username: text(MAX_SHORT, true, 'The account the item is registered under (an address or user name, never a password).'),
     notes: text(MAX_TEXT, true),

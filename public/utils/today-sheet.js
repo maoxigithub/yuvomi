@@ -68,6 +68,7 @@ const WASTE_PUT_OUT_SORT = '18:00';
  * `widget` das Widget, dessen Sperre die Erinnerung stumm schaltet (nur wo das
  * Modul eine Kachel hat - sonst gilt allein das Modulrecht).
  */
+/** @type {Record<string, any>} */
 const REMINDER_SHEET_ORIGINS = {
   task:                   { module: 'tasks',     widget: 'tasks',    tone: 'task',      icon: MODULE_ICON.tasks,     route: '/tasks',     kind: 'task',  echo: 'tasks' },
   event:                  { module: 'calendar',  widget: 'calendar', tone: 'event',     icon: MODULE_ICON.calendar,  route: '/calendar',  kind: 'event', echo: 'calendar' },
@@ -76,6 +77,8 @@ const REMINDER_SHEET_ORIGINS = {
   inventory_tracked_date: { module: 'inventory',                     tone: 'inventory', icon: MODULE_ICON.inventory, route: '/inventory' },
   document_expiry:        { module: 'documents',                     tone: 'documents', icon: MODULE_ICON.documents, route: '/documents' },
   health_prevention_due:  { module: 'health',    widget: 'health',   tone: 'health',    icon: MODULE_ICON.health,    route: '/health' },
+  medication_expiry:      { module: 'health',    widget: 'health',   tone: 'health',    icon: MODULE_ICON.health,    route: '/health/meds' },
+  insurance_expiry:       { module: 'insurance',                     tone: 'insurance', icon: MODULE_ICON.insurance, route: '/insurance' },
 };
 
 function openDoseCount(health) {

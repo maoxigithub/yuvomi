@@ -122,6 +122,8 @@ export const REMINDER_ORIGINS = {
   health_prevention_due:  { titleKey: 'health.tabs.prevention', url: '/health/prevention' },
   fasting_goal:           { titleKey: 'health.fasting.title',   url: '/health/fasting' },
   fasting_next_start:     { titleKey: 'health.fasting.title',   url: '/health/fasting' },
+  medication_expiry:      { titleKey: 'health.tabs.meds',       url: '/health/meds' },
+  insurance_expiry:       { titleKey: 'nav.insurance',          url: '/insurance' },
   // #1912: der Sprung geht auf die Liste, auf die der Artikel zurueckging
   // (reminderPayload), sonst auf den Einkauf.
   shopping_move_returned: { titleKey: 'nav.shopping',           url: '/shopping' },
@@ -228,6 +230,26 @@ function documentExpiryBody(reminder) {
 }
 
 /**
+ * Body of a medication expiry reminder: the medication name and its expiry
+ * date - same reasoning as documentExpiryBody above.
+ * @param {any} reminder
+ */
+function medicationExpiryBody(reminder) {
+  if (!reminder.medication_expires_on) return reminder.entity_title;
+  return `${reminder.entity_title} - ${reminder.medication_expires_on}`;
+}
+
+/**
+ * Body of an insurance expiry reminder: the policy name and its end date -
+ * same reasoning as documentExpiryBody above.
+ * @param {any} reminder
+ */
+function insuranceExpiryBody(reminder) {
+  if (!reminder.insurance_expires_on) return reminder.entity_title;
+  return `${reminder.entity_title} - ${reminder.insurance_expires_on}`;
+}
+
+/**
  * Body of a preventive-care reminder: the type/record name, PLUS the subject's
  * name - but only on an INHERITED row (`assigned_from IS NOT NULL`, a
  * caregiver's copy). D6: without the name a caregiver of two people cannot
@@ -281,6 +303,10 @@ function reminderPayload(reminder, locale, dateFormat) {
     body = wastePickupBody(reminder);
   } else if (reminder.entity_type === 'document_expiry' && reminder.entity_title) {
     body = documentExpiryBody(reminder);
+  } else if (reminder.entity_type === 'medication_expiry' && reminder.entity_title) {
+    body = medicationExpiryBody(reminder);
+  } else if (reminder.entity_type === 'insurance_expiry' && reminder.entity_title) {
+    body = insuranceExpiryBody(reminder);
   } else if (reminder.entity_type === 'health_prevention_due' && reminder.entity_title) {
     body = preventionDueBody(reminder);
   } else if (reminder.entity_type === 'fasting_goal' || reminder.entity_type === 'fasting_next_start') {
@@ -494,6 +520,8 @@ function prepareDueReminderReader(activeDb, nowIso, fastingSyncFailed) {
           WHERE e.id = r.entity_id
         )
         WHEN 'document_expiry' THEN (SELECT name FROM family_documents WHERE id = r.entity_id)
+        WHEN 'medication_expiry' THEN (SELECT name FROM medications WHERE id = r.entity_id)
+        WHEN 'insurance_expiry' THEN (SELECT name FROM insurance_policies WHERE id = r.entity_id)
         WHEN 'health_prevention_due' THEN (
           SELECT COALESCE(t.name, pr.name) FROM health_prevention_records pr
           LEFT JOIN health_prevention_types t ON t.id = pr.type_id
@@ -542,6 +570,10 @@ function prepareDueReminderReader(activeDb, nowIso, fastingSyncFailed) {
         END AS sub_next_payment_date,
       CASE WHEN r.entity_type = 'document_expiry'
         THEN (SELECT expires_at FROM family_documents WHERE id = r.entity_id) END AS doc_expires_at,
+      CASE WHEN r.entity_type = 'medication_expiry'
+        THEN (SELECT expires_on FROM medications WHERE id = r.entity_id) END AS medication_expires_on,
+      CASE WHEN r.entity_type = 'insurance_expiry'
+        THEN (SELECT end_date FROM insurance_policies WHERE id = r.entity_id) END AS insurance_expires_on,
       -- NUR fuer den Subjekt-Namen (D6) gebraucht - reminderPayload() zeigt ihn
       -- ausschliesslich, wenn assigned_from gesetzt ist (geerbte Zeile).
       CASE WHEN r.entity_type = 'health_prevention_due' THEN (

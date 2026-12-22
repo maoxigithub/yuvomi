@@ -20,6 +20,7 @@ export interface PantryItem {
   category: string;
   expires_on: string | null;
   min_quantity: number | null;
+  barcode?: string | null;
   notes?: string | null;
   product_id: number | null;
   [key: string]: any;
@@ -32,6 +33,7 @@ export interface PantryProduct {
   unit: string;
   category: string;
   min_quantity: number | null;
+  barcode?: string | null;
   batch_count?: number;
   total_quantity?: number;
   [key: string]: any;
@@ -179,6 +181,7 @@ export interface PantryItemPayload {
   expires_on: string | null;
   notes: string | null;
   min_quantity?: number | null;
+  barcode?: string | null;
 }
 
 /** The options rowMarkup() takes; rowOptions() fills all four, other callers fewer. */

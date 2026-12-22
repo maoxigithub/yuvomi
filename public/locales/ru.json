@@ -198,7 +198,8 @@
         "rewards": "Награды",
         "pantry": "Запасы",
         "inventory": "Инвентарь",
-        "schedule": "График смен"
+        "schedule": "График смен",
+        "insurance": "Страхование"
     },
     "dashboard": {
         "title": "Обзор",
@@ -2548,7 +2549,8 @@
             "dashboard": "Обзор",
             "search": "Поиск",
             "inventory": "Инвентарь",
-            "waste": "Вывоз мусора"
+            "waste": "Вывоз мусора",
+            "insurance": "Страхование"
         },
         "ics": {
             "title": "ICS-подписки",
@@ -6998,7 +7000,16 @@
         "moreDetailsHint": "Минимальный запас, заметки",
         "errorLocationGone": "Этого места хранения больше нет.",
         "errorLocationExists": "Такое место хранения уже есть. Выберите другое название.",
-        "errorLocationLast": "Последнее место хранения нельзя удалить. Сначала добавьте другое."
+        "errorLocationLast": "Последнее место хранения нельзя удалить. Сначала добавьте другое.",
+        "barcodeLabel": "Штрихкод",
+        "barcodePlaceholder": "Отсканируйте или введите штрихкод",
+        "barcodeScanHint": "Отсканируйте сканером USB/Bluetooth или введите код и нажмите Enter.",
+        "barcodeCameraAction": "Сканировать камерой",
+        "barcodeCameraStarting": "Запуск камеры…",
+        "barcodeCameraUnsupported": "Сканирование камерой здесь недоступно (нужны HTTPS и BarcodeDetector). Введите штрихкод вручную.",
+        "barcodeCameraError": "Не удалось открыть камеру. Проверьте разрешение или введите штрихкод вручную.",
+        "barcodeNotFound": "В этом доме пока нет записи с таким штрихкодом.",
+        "errorBarcodeTaken": "Этот штрихкод уже принадлежит другому продукту."
     },
     "inventory": {
         "title": "Инвентарь",
@@ -7157,7 +7168,9 @@
         "errorLocationExists": "Такое место здесь уже есть. Выберите другое название.",
         "errorLocationGone": "Этого места больше нет.",
         "errorCategoryGone": "Этой категории больше нет.",
-        "editItem": "Изменить предмет"
+        "editItem": "Изменить предмет",
+        "barcodeLabel": "Штрихкод",
+        "barcodePlaceholder": "Отсканируйте или введите штрихкод"
     },
     "documentAttach": {
         "label": "Вложения",
@@ -7541,5 +7554,49 @@
         "oidc_linked": "Вход через SSO связан.",
         "oidc_unlinked": "Связь с SSO удалена.",
         "byAdmin": "Администратором"
+    },
+    "insurance": {
+        "title": "Страхование",
+        "add": "Добавить полис",
+        "edit": "Изменить полис",
+        "empty": "Полисов пока нет.",
+        "loadError": "Не удалось загрузить полисы.",
+        "saveFailed": "Не удалось сохранить полис.",
+        "deleteFailed": "Не удалось удалить полис.",
+        "deleteConfirm": "Удалить этот полис?",
+        "deleted": "Полис удалён.",
+        "search": "Поиск номера полиса",
+        "noResults": "Подходящих полисов нет.",
+        "all": "Все",
+        "optional": "Необязательно",
+        "days": "дни",
+        "status": {
+            "expired": "Просрочен",
+            "expiring": "Скоро истекает",
+            "valid": "Действует",
+            "noEndDate": "Без даты окончания"
+        },
+        "field": {
+            "name": "Название",
+            "policyNumber": "Номер полиса",
+            "insurer": "Страховщик",
+            "policyType": "Тип полиса",
+            "holderName": "Страхователь",
+            "insuredName": "Застрахованный",
+            "coverageAmount": "Страховая сумма",
+            "premium": "Взнос",
+            "paymentFrequency": "Периодичность оплаты",
+            "startDate": "Начало",
+            "endDate": "Конец",
+            "renewalReminderDays": "Дни напоминания",
+            "note": "Заметка",
+            "document": "Документ",
+            "documentHelp": "ID документа из модуля Документы"
+        },
+        "filter": {
+            "status": "Статус",
+            "insurer": "Страховщик",
+            "type": "Тип полиса"
+        }
     }
 }

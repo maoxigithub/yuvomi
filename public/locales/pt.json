@@ -180,7 +180,8 @@
         "rewards": "Recompensas",
         "pantry": "Despensa",
         "inventory": "Inventário",
-        "schedule": "Turnos"
+        "schedule": "Turnos",
+        "insurance": "Seguro"
     },
     "dashboard": {
         "title": "Painel",
@@ -2366,7 +2367,8 @@
             "dashboard": "Painel",
             "search": "Pesquisar",
             "inventory": "Inventário",
-            "waste": "Recolha de lixo"
+            "waste": "Recolha de lixo",
+            "insurance": "Seguro"
         },
         "ics": {
             "title": "Assinaturas ICS",
@@ -6666,7 +6668,16 @@
         "moreDetailsHint": "Stock mínimo, notas",
         "errorLocationGone": "Este local de armazenamento já não existe.",
         "errorLocationExists": "Este local de armazenamento já existe. Escolha outro nome.",
-        "errorLocationLast": "O último local de armazenamento não pode ser eliminado. Adicione outro primeiro."
+        "errorLocationLast": "O último local de armazenamento não pode ser eliminado. Adicione outro primeiro.",
+        "barcodeLabel": "Código de barras",
+        "barcodePlaceholder": "Digitalize ou introduza um código de barras",
+        "barcodeScanHint": "Digitalize com um leitor USB/Bluetooth ou introduza o código e pressione Enter.",
+        "barcodeCameraAction": "Digitalizar com a câmara",
+        "barcodeCameraStarting": "A iniciar a câmara…",
+        "barcodeCameraUnsupported": "A leitura por câmara não está disponível aqui (requer HTTPS e BarcodeDetector). Introduza o código de barras à mão.",
+        "barcodeCameraError": "Não foi possível abrir a câmara. Verifique a permissão ou introduza o código à mão.",
+        "barcodeNotFound": "Esta casa ainda não tem registo deste código de barras.",
+        "errorBarcodeTaken": "Este código de barras já pertence a outro produto."
     },
     "inventory": {
         "title": "Inventário",
@@ -6815,7 +6826,9 @@
         "errorLocationExists": "Esta localização já existe aqui. Escolha outro nome.",
         "errorLocationGone": "Esta localização já não existe.",
         "errorCategoryGone": "Esta categoria já não existe.",
-        "editItem": "Editar objeto"
+        "editItem": "Editar objeto",
+        "barcodeLabel": "Código de barras",
+        "barcodePlaceholder": "Digitalize ou introduza um código de barras"
     },
     "documentAttach": {
         "label": "Anexos",
@@ -7189,5 +7202,49 @@
         "oidc_linked": "Início de sessão com SSO associado.",
         "oidc_unlinked": "Associação SSO removida.",
         "byAdmin": "Por um administrador"
+    },
+    "insurance": {
+        "title": "Seguro",
+        "add": "Adicionar apólice",
+        "edit": "Editar apólice",
+        "empty": "Ainda não há apólices.",
+        "loadError": "Não foi possível carregar as apólices.",
+        "saveFailed": "Não foi possível guardar a apólice.",
+        "deleteFailed": "Não foi possível eliminar a apólice.",
+        "deleteConfirm": "Eliminar esta apólice?",
+        "deleted": "Apólice eliminada.",
+        "search": "Procurar número de apólice",
+        "noResults": "Nenhuma apólice correspondente.",
+        "all": "Todos",
+        "optional": "Opcional",
+        "days": "dias",
+        "status": {
+            "expired": "Expirada",
+            "expiring": "A expirar",
+            "valid": "Válida",
+            "noEndDate": "Sem data de fim"
+        },
+        "field": {
+            "name": "Nome",
+            "policyNumber": "Número da apólice",
+            "insurer": "Seguradora",
+            "policyType": "Tipo de apólice",
+            "holderName": "Titular",
+            "insuredName": "Segurado",
+            "coverageAmount": "Cobertura",
+            "premium": "Prémio",
+            "paymentFrequency": "Frequência de pagamento",
+            "startDate": "Início",
+            "endDate": "Fim",
+            "renewalReminderDays": "Dias de aviso",
+            "note": "Nota",
+            "document": "Documento",
+            "documentHelp": "ID do documento do módulo Documentos"
+        },
+        "filter": {
+            "status": "Estado",
+            "insurer": "Seguradora",
+            "type": "Tipo de apólice"
+        }
     }
 }
